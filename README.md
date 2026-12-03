@@ -2,6 +2,8 @@
 
 Este repositório é a fonte oficial dos artefatos de planejamento do produto Pertin. Android, PDV e backoffice compartilham requisitos, regras de negócio, arquitetura e épicos. Cada aplicação inclui este repositório como submódulo em `_bmad-output/planning-artifacts`.
 
+O [design system](design-system/README.md) também é compartilhado: tokens, estilos, ícones, logos, guias e protótipos de referência. O pacote exportado foi preservado integralmente; as implementações de produção ficam nas aplicações. As convenções Android do pacote precisam de adaptação explícita para a web.
+
 ## Fontes oficiais
 
 - [PRD](prds/prd-Pertin-2026-10-28/prd.md) e [complemento](prds/prd-Pertin-2026-10-28/addendum.md).
@@ -87,4 +89,4 @@ Pipelines que precisam consultar o planejamento devem fazer checkout dos submód
 
 Os artefatos foram extraídos de `victorers1/market`, a partir da árvore de trabalho de 2026-12-03, cujo HEAD era `d72194a90219550e5643733a90dbea4fdca5f1a8`. A extração inclui as alterações locais do PRD, do complemento e dos épicos, além da pesquisa ainda não versionada. Arquivos `.memlog.md` foram preservados. O histórico anterior continua no repositório Android.
 
-Referências a código, tokens e testes Android apontam para aquele commit do repositório Android. A referência antiga ao inventário `pertin-inventario-impacto-android.md` não tinha arquivo correspondente na origem e foi registrada como indisponível na documentação de experiência.
+Referências a testes Android apontam para aquele commit do repositório Android. Os tokens e demais arquivos do design system foram migrados integralmente de `Pertin - Design System/` para `design-system/`, neste repositório. O empacotamento Android passa a ler essa fonte compartilhada. A referência antiga ao inventário `pertin-inventario-impacto-android.md` não tinha arquivo correspondente na origem e foi registrada como indisponível na documentação de experiência.

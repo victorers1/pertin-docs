@@ -1,0 +1,24 @@
+<!-- @dsCard group="Ações" height=150 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Fab — Pertin</title>
+</head>
+<body>
+<div id="root" class="pt-demo"></div>
+<script>
+var L = window.Pertin, h = React.createElement;
+function cap(t){ return h('div', { className: 'pt-cap' }, t); }
+function row(){ return h.apply(null, ['div', { style: { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' } }].concat([].slice.call(arguments))); }
+ReactDOM.createRoot(document.getElementById('root')).render(
+row(
+  h(L.Fab, { label: 'Novo' }),
+  h(L.Fab, { label: 'Nova venda', extended: true }),
+  h(L.Fab, { label: 'Editar', icon: 'edit', variant: 'tonal' }),
+  h(L.Fab, { label: 'Buscar', icon: 'search', variant: 'surface' }),
+  h(L.Fab, { label: 'Novo', size: 'sm' }),
+  h(L.Fab, { label: 'Novo', state: 'pressed' })
+)
+);
+</script>
+</body>
+</html>

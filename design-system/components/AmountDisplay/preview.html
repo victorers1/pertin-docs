@@ -1,0 +1,19 @@
+<!-- @dsCard group="Entradas" height=200 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>AmountDisplay — Pertin</title>
+</head>
+<body>
+<div id="root" class="pt-stack"></div>
+<script>
+var L = window.Pertin, h = React.createElement;
+function Demo(){
+  return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 24 } },
+    h(L.AmountDisplay, { state: 'empty', value: 'R$ 0,00', hint: 'Saldo atual: R$ 48,90' }),
+    h(L.AmountDisplay, { state: 'filled', value: 'R$ 50,00', hint: 'Saldo atual: R$ 48,90' }),
+    h(L.AmountDisplay, { state: 'below-min', value: 'R$ 5,00', hint: 'O valor mínimo é R$ 10,00.' }));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

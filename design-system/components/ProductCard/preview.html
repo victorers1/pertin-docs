@@ -1,0 +1,19 @@
+<!-- @dsCard group="Exibição" height=330 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ProductCard — Pertin</title>
+</head>
+<body>
+<div id="root" class="pt-stack"></div>
+<script>
+var L = window.Pertin, h = React.createElement;
+function Demo(){
+  return h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 160px)', gap: 24 } },
+    h(L.ProductCard, { icon: 'bottle', name: 'Água mineral', unit: '500 ml', price: 'R$ 2,50', stockText: '36 unidades' }),
+    h(L.ProductCard, { icon: 'bottle', name: 'Café torrado', unit: '250 g', price: 'R$ 15,90', stock: 'low', stockText: '2 unidades' }),
+    h(L.ProductCard, { icon: 'bottle', name: 'Energético', unit: '250 ml', price: 'R$ 8,99', stock: 'out', stockText: 'Sem unidades no momento' }));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

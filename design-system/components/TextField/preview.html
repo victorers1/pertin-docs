@@ -1,0 +1,25 @@
+<!-- @dsCard group="Entradas" height=420 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>TextField — Pertin</title>
+</head>
+<body>
+<div id="root" class="pt-stack"></div>
+<script>
+var L = window.Pertin, h = React.createElement;
+function cap(t){ return h('div', { className: 'pt-cap' }, t); }
+function row(){ return h.apply(null, ['div', { style: { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' } }].concat([].slice.call(arguments))); }
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20, width: '100%' } },
+  h(L.TextField, { label: 'Nome completo', placeholder: 'Ex.: Ana Souza' }),
+  h(L.TextField, { label: 'Bloco', placeholder: 'Ex.: B', optional: true }),
+  h(L.TextField, { label: 'E-mail', leadingIcon: 'mail', defaultValue: 'ana@email.com', helper: 'Usaremos para enviar os relatórios.', state: 'focus' }),
+  h(L.TextField, { label: 'Senha', type: 'password', defaultValue: '123', error: 'Use pelo menos 8 caracteres.', required: true }),
+  h(L.TextField, { label: 'Buscar', leadingIcon: 'search', placeholder: 'Buscar parceiros', state: 'hover' }),
+  h(L.TextField, { label: 'Código do parceiro', defaultValue: 'PRT-0042', disabled: true, helper: 'Gerado automaticamente.' }),
+  h(L.TextField, { label: 'Observações', multiline: true, placeholder: 'Escreva algo…', counter: '0/200' })
+)
+);
+</script>
+</body>
+</html>

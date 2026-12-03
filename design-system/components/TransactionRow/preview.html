@@ -1,0 +1,20 @@
+<!-- @dsCard group="Exibição" height=300 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>TransactionRow — Pertin</title>
+</head>
+<body>
+<div id="root" class="pt-stack"></div>
+<script>
+var L = window.Pertin, h = React.createElement;
+function Demo(){
+  return h('div', { style: { maxWidth: 360 } },
+    h(L.TransactionRow, { kind: 'app', title: 'Quitanda Bloco B', meta: '18 de nov. · 19h40 · 4 itens', value: 'R$ 24,39', onClick: function(){} }),
+    h(L.TransactionRow, { kind: 'totem', title: 'Quitanda Bloco B', meta: '15 de nov. · 08h15 · 2 itens', value: 'R$ 14,78', onClick: function(){} }),
+    h(L.TransactionRow, { kind: 'topup', title: 'Recarga via Pix', meta: '16 de nov. · 10h02', value: '+ R$ 50,00', chevron: false }),
+    h(L.TransactionRow, { kind: 'debit', title: 'Compra na quitanda', meta: '12 de nov. · 20h05', value: '− R$ 41,70', chevron: false }));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(Demo));
+</script>
+</body>
+</html>

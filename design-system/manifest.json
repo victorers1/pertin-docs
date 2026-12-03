@@ -1,0 +1,1738 @@
+{
+  "manifestVersion": 3,
+  "name": "Pertin — Design System Android",
+  "namespace": "Pertin",
+  "files": [
+    "android.md",
+    "assets/Icons-Filled/README.md",
+    "assets/Icons-Outline/README.md",
+    "assets/Logos/README.md",
+    "components/Accordion/README.md",
+    "components/Alert/README.md",
+    "components/AmountDisplay/README.md",
+    "components/Avatar/README.md",
+    "components/Badge/README.md",
+    "components/BalanceCard/README.md",
+    "components/BottomSheet/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/CartItem/README.md",
+    "components/Checkbox/README.md",
+    "components/Chip/README.md",
+    "components/Dialog/README.md",
+    "components/EmptyState/README.md",
+    "components/Fab/README.md",
+    "components/HeroSheet/README.md",
+    "components/Icon/README.md",
+    "components/IconButton/README.md",
+    "components/ListItem/README.md",
+    "components/MenuItem/README.md",
+    "components/NavigationBar/README.md",
+    "components/NotificationItem/README.md",
+    "components/NumericKeypad/README.md",
+    "components/OptionCard/README.md",
+    "components/PaymentOption/README.md",
+    "components/PinInput/README.md",
+    "components/ProductCard/README.md",
+    "components/ProfileCard/README.md",
+    "components/Progress/README.md",
+    "components/QuantityStepper/README.md",
+    "components/Radio/README.md",
+    "components/ScanFrame/README.md",
+    "components/SectionHeader/README.md",
+    "components/Snackbar/README.md",
+    "components/Switch/README.md",
+    "components/Tabs/README.md",
+    "components/TextField/README.md",
+    "components/TopAppBar/README.md",
+    "components/TransactionRow/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Icon",
+      "group": "Iconografia",
+      "summary": "Ícones arredondados em duas versões — contorno (outline) e preenchido (filled) — numa grade de 24×24dp com traço de 2dp, pontas e junções arredondadas e cantos…"
+    },
+    {
+      "name": "Button",
+      "group": "Ações",
+      "summary": "Botão de texto para ações."
+    },
+    {
+      "name": "IconButton",
+      "group": "Ações",
+      "summary": "Ação compacta representada só por um ícone, com área de toque de 48dp e forma circular (radius-full)."
+    },
+    {
+      "name": "Fab",
+      "group": "Ações",
+      "summary": "Floating action button: a ação mais importante da tela, flutuando no canto inferior direito, 16dp das bordas e acima da navigation bar."
+    },
+    {
+      "name": "TextField",
+      "group": "Entradas",
+      "summary": "Campo de texto com label sempre visível acima (padrão Tailwind/shadcn, mais claro que o label flutuante)."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Entradas",
+      "summary": "Seleção múltipla e independente, ou um único sim/não que só vale após confirmar (ex.: aceitar termos)."
+    },
+    {
+      "name": "Radio",
+      "group": "Entradas",
+      "summary": "Escolha única entre 2 a 5 opções que precisam estar todas visíveis."
+    },
+    {
+      "name": "RadioGroup"
+    },
+    {
+      "name": "Switch",
+      "group": "Entradas",
+      "summary": "Liga/desliga uma configuração com efeito imediato (sem botão de salvar)."
+    },
+    {
+      "name": "Chip",
+      "group": "Entradas",
+      "summary": "Elemento compacto (32dp, radius-sm 6dp, texto 14/20 médio) para filtrar, sugerir ações ou representar valores inseridos."
+    },
+    {
+      "name": "Badge",
+      "group": "Exibição",
+      "summary": "Rótulo de status de uma ou duas palavras ao lado de um item."
+    },
+    {
+      "name": "Avatar",
+      "group": "Exibição",
+      "summary": "Representa uma pessoa ou parceiro: foto, iniciais (até 2) ou ícone de usuário como fallback."
+    },
+    {
+      "name": "Card",
+      "group": "Exibição",
+      "summary": "Contêiner para um conteúdo único e independente (um resumo, um item, uma chamada para ação)."
+    },
+    {
+      "name": "ListItem",
+      "group": "Exibição",
+      "summary": "Linha de lista: o bloco mais usado em apps Android (feeds, configurações, contatos)."
+    },
+    {
+      "name": "Progress",
+      "group": "Exibição",
+      "summary": "Indica carregamento ou progresso de uma tarefa."
+    },
+    {
+      "name": "TopAppBar",
+      "group": "Navegação",
+      "summary": "Barra superior com título, navegação e até 3 ações."
+    },
+    {
+      "name": "NavigationBar",
+      "group": "Navegação",
+      "summary": "Navegação inferior entre 3 a 5 destinos de mesmo nível."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navegação",
+      "summary": "Alterna entre visões do mesmo conteúdo (filtros de status, períodos) sem sair da tela."
+    },
+    {
+      "name": "Alert",
+      "group": "Feedback",
+      "summary": "Mensagem contextual persistente dentro da tela (banner inline)."
+    },
+    {
+      "name": "Snackbar",
+      "group": "Feedback",
+      "summary": "Confirmação breve de uma ação, na parte inferior da tela, acima da navigation bar e do FAB."
+    },
+    {
+      "name": "Dialog",
+      "group": "Feedback",
+      "summary": "Interrompe o fluxo para uma decisão importante ou confirmação de ação destrutiva."
+    },
+    {
+      "name": "BottomSheet",
+      "group": "Feedback",
+      "summary": "Painel que sobe da borda inferior para confirmar uma ação, avisar um erro ou oferecer uma escolha curta."
+    },
+    {
+      "name": "PinInput",
+      "group": "Entradas",
+      "summary": "Exibe a senha numérica de 6 dígitos como quadros com pontos."
+    },
+    {
+      "name": "NumericKeypad",
+      "group": "Entradas",
+      "summary": "Teclado numérico do próprio app, usado para digitar a senha."
+    },
+    {
+      "name": "OptionCard",
+      "group": "Entradas",
+      "summary": "Cartão tocável para escolher uma opção numa lista de escolha única, como o condomínio no cadastro."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "Bloco centralizado com ícone em círculo, título, texto e ações."
+    },
+    {
+      "name": "HeroSheet",
+      "group": "Layout",
+      "summary": "Layout de topo com foto e uma folha de conteúdo sobreposta."
+    },
+    {
+      "name": "SectionHeader",
+      "group": "Layout",
+      "summary": "Título de seção numa tela de conteúdo, com uma ação textual opcional à direita."
+    },
+    {
+      "name": "ScanFrame",
+      "group": "Exibição",
+      "summary": "Moldura do leitor de QR Code da porta da quitanda, para usar sobre a câmera em inverse-surface."
+    },
+    {
+      "name": "QuantityStepper",
+      "group": "Entradas",
+      "summary": "Ajusta a quantidade de um item do pedido com diminuir, número e aumentar."
+    },
+    {
+      "name": "CartItem",
+      "group": "Entradas",
+      "summary": "Linha do pedido na tela de leitura dos produtos: miniatura, nome, preço unitário e quantidade."
+    },
+    {
+      "name": "AmountDisplay",
+      "group": "Entradas",
+      "summary": "Valor grande digitado no teclado numérico, na recarga de saldo."
+    },
+    {
+      "name": "PaymentOption",
+      "group": "Seleção",
+      "summary": "Forma de pagamento selecionável: saldo, Pix ou cartão."
+    },
+    {
+      "name": "MenuItem",
+      "group": "Navegação",
+      "summary": "Linha de menu do perfil e das configurações: ícone, título, apoio e chevron."
+    },
+    {
+      "name": "ProductCard",
+      "group": "Exibição",
+      "summary": "Produto do catálogo: foto ou ícone, nome, unidade, preço e estoque."
+    },
+    {
+      "name": "BalanceCard",
+      "group": "Exibição",
+      "summary": "Saldo da carteira com a ação de recarga."
+    },
+    {
+      "name": "ProfileCard",
+      "group": "Exibição",
+      "summary": "Cartão do topo do perfil: iniciais, nome, e-mail, unidade e situação do cadastro."
+    },
+    {
+      "name": "TransactionRow",
+      "group": "Exibição",
+      "summary": "Linha de compra (Home, Histórico) ou de movimentação (Extrato da carteira)."
+    },
+    {
+      "name": "NotificationItem",
+      "group": "Exibição",
+      "summary": "Notificação na lista: ícone, título, hora e prévia."
+    },
+    {
+      "name": "Accordion",
+      "group": "Exibição",
+      "summary": "Pergunta frequente que abre a resposta ao tocar."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "logo-positiva.svg",
+        "simbolo-positivo.svg",
+        "simbolo-negativo.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/logo-positiva.svg",
+          "id": "b5b9ee04228c174d11c1e5ef78609453"
+        },
+        {
+          "path": "assets/Logos/simbolo-positivo.svg",
+          "id": "7f794152f07216a114b6d7008832328d"
+        },
+        {
+          "path": "assets/Logos/simbolo-negativo.svg",
+          "id": "819157870719c1ce4d57336497992e10"
+        }
+      ]
+    },
+    {
+      "name": "Icons-Outline",
+      "tile": "s",
+      "order": [
+        "home.svg",
+        "search.svg",
+        "user.svg",
+        "users.svg",
+        "bell.svg",
+        "sliders.svg",
+        "grid.svg",
+        "plus.svg",
+        "minus.svg",
+        "check.svg",
+        "x.svg",
+        "plus-circle.svg",
+        "minus-circle.svg",
+        "chevron-left.svg",
+        "chevron-right.svg",
+        "chevron-up.svg",
+        "chevron-down.svg",
+        "arrow-left.svg",
+        "arrow-right.svg",
+        "menu.svg",
+        "more-vertical.svg",
+        "more-horizontal.svg",
+        "heart.svg",
+        "star.svg",
+        "trash.svg",
+        "edit.svg",
+        "mail.svg",
+        "chat.svg",
+        "info.svg",
+        "alert-triangle.svg",
+        "check-circle.svg",
+        "x-circle.svg",
+        "clock.svg",
+        "calendar.svg",
+        "lock.svg",
+        "eye.svg",
+        "share.svg",
+        "filter.svg",
+        "map-pin.svg",
+        "smartphone.svg",
+        "swap.svg",
+        "chart.svg",
+        "cart.svg",
+        "cart-plus.svg",
+        "basket.svg",
+        "bag.svg",
+        "store.svg",
+        "tag.svg",
+        "percent.svg",
+        "ticket.svg",
+        "receipt.svg",
+        "barcode.svg",
+        "scan.svg",
+        "qr-code.svg",
+        "credit-card.svg",
+        "cash.svg",
+        "wallet.svg",
+        "package.svg",
+        "truck.svg",
+        "gift.svg",
+        "apple.svg",
+        "bottle.svg",
+        "scale.svg",
+        "help.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons-Outline/home.svg",
+          "id": "265937898f18389613d86ee8699e6bf1"
+        },
+        {
+          "path": "assets/Icons-Outline/search.svg",
+          "id": "c243192b724f5ac6ba1e17992dfdc607"
+        },
+        {
+          "path": "assets/Icons-Outline/user.svg",
+          "id": "26e379561145ca3108d46c31dc46feb9"
+        },
+        {
+          "path": "assets/Icons-Outline/users.svg",
+          "id": "af55220d7bf2dab264bbfb78b0abb86a"
+        },
+        {
+          "path": "assets/Icons-Outline/bell.svg",
+          "id": "26bdc9f77e61e8d1925364d47c74d789"
+        },
+        {
+          "path": "assets/Icons-Outline/sliders.svg",
+          "id": "c51291beaa9ed10b398db4a8bbb1ee47"
+        },
+        {
+          "path": "assets/Icons-Outline/grid.svg",
+          "id": "8e0080abd08004acf68048f8488d0347"
+        },
+        {
+          "path": "assets/Icons-Outline/plus.svg",
+          "id": "446bb1629dc58283e0a02a7e3b07816c"
+        },
+        {
+          "path": "assets/Icons-Outline/minus.svg",
+          "id": "d73309860fbf1d37e0ff09375047d845"
+        },
+        {
+          "path": "assets/Icons-Outline/check.svg",
+          "id": "3d1ecc81b38f4a14f9580370aa4bb8eb"
+        },
+        {
+          "path": "assets/Icons-Outline/x.svg",
+          "id": "da99a1b4703e58c9061236b19c724616"
+        },
+        {
+          "path": "assets/Icons-Outline/plus-circle.svg",
+          "id": "c7e85cf299b56588a76406f5dd52ebb6"
+        },
+        {
+          "path": "assets/Icons-Outline/minus-circle.svg",
+          "id": "6fbd2a9c7f0587e88e749d41cfd69d72"
+        },
+        {
+          "path": "assets/Icons-Outline/chevron-left.svg",
+          "id": "5780e4beb44e6a0fb185a5860e2f41d6"
+        },
+        {
+          "path": "assets/Icons-Outline/chevron-right.svg",
+          "id": "620a94065eacb13999b2c9d1e007854e"
+        },
+        {
+          "path": "assets/Icons-Outline/chevron-up.svg",
+          "id": "251e83c5983d95f95ac8a1729bdddabf"
+        },
+        {
+          "path": "assets/Icons-Outline/chevron-down.svg",
+          "id": "05a0ff0d35b61ed31f750348154166fd"
+        },
+        {
+          "path": "assets/Icons-Outline/arrow-left.svg",
+          "id": "4f438496b36cef75721cad62e2da73e5"
+        },
+        {
+          "path": "assets/Icons-Outline/arrow-right.svg",
+          "id": "feac46cde0d547b4eb5dcd8983cc0c15"
+        },
+        {
+          "path": "assets/Icons-Outline/menu.svg",
+          "id": "23afb15ca282bbc7b60577cfd0c826ec"
+        },
+        {
+          "path": "assets/Icons-Outline/more-vertical.svg",
+          "id": "f97fc3f4c85c298586a6a045cfc52ae8"
+        },
+        {
+          "path": "assets/Icons-Outline/more-horizontal.svg",
+          "id": "d477f5766e33ae9f8bcb438ed63b34ee"
+        },
+        {
+          "path": "assets/Icons-Outline/heart.svg",
+          "id": "63f233b14e478a50460487888595c011"
+        },
+        {
+          "path": "assets/Icons-Outline/star.svg",
+          "id": "ab720e913a8941da05db4d35c6a490af"
+        },
+        {
+          "path": "assets/Icons-Outline/trash.svg",
+          "id": "caa463a507a0e703d1b22194aaa3be22"
+        },
+        {
+          "path": "assets/Icons-Outline/edit.svg",
+          "id": "a256ff8d72aeff669032dc845ab6e477"
+        },
+        {
+          "path": "assets/Icons-Outline/mail.svg",
+          "id": "c1a18db2d41ba96cfa4f527285b3e9cf"
+        },
+        {
+          "path": "assets/Icons-Outline/chat.svg",
+          "id": "cf5a3c798998dc8b08544a54ddc06c13"
+        },
+        {
+          "path": "assets/Icons-Outline/info.svg",
+          "id": "286edf78c01fe3614dd73d32c6dc2aea"
+        },
+        {
+          "path": "assets/Icons-Outline/alert-triangle.svg",
+          "id": "1d3fbeba88fe6be52a8181964fbda546"
+        },
+        {
+          "path": "assets/Icons-Outline/check-circle.svg",
+          "id": "65e1a36fabea6ee6d043b3bbc52a7b50"
+        },
+        {
+          "path": "assets/Icons-Outline/x-circle.svg",
+          "id": "f5b3ef3b4aba756dfbebccea93ea46ac"
+        },
+        {
+          "path": "assets/Icons-Outline/clock.svg",
+          "id": "52e21211e5d403d6b7b1e4ef41bf88ee"
+        },
+        {
+          "path": "assets/Icons-Outline/calendar.svg",
+          "id": "ec990d9f94e9c48c39f45aeaaf1476e4"
+        },
+        {
+          "path": "assets/Icons-Outline/lock.svg",
+          "id": "356b2083472d160cc5db6e8bdedf2206"
+        },
+        {
+          "path": "assets/Icons-Outline/eye.svg",
+          "id": "21958fc42e31c7ad0f8665fa83828a7a"
+        },
+        {
+          "path": "assets/Icons-Outline/share.svg",
+          "id": "4a14ec4cf41801818f4de31222762d95"
+        },
+        {
+          "path": "assets/Icons-Outline/filter.svg",
+          "id": "6c32fe294282837c4e50be5ea6d0e56d"
+        },
+        {
+          "path": "assets/Icons-Outline/map-pin.svg",
+          "id": "127accabb51e1af329823063b5c85480"
+        },
+        {
+          "path": "assets/Icons-Outline/smartphone.svg",
+          "id": "f0bae01df4ecd667097e85a869c9ed6b"
+        },
+        {
+          "path": "assets/Icons-Outline/swap.svg",
+          "id": "f7310502489b2db635b4797e81c75bb5"
+        },
+        {
+          "path": "assets/Icons-Outline/chart.svg",
+          "id": "1926ae1328b046b6101cc3d1985818ec"
+        },
+        {
+          "path": "assets/Icons-Outline/cart.svg",
+          "id": "ef9ec8176ab1ddf6a2fb8f8a50868570"
+        },
+        {
+          "path": "assets/Icons-Outline/cart-plus.svg",
+          "id": "2454630cf0a49c6c3ab23bee3883783f"
+        },
+        {
+          "path": "assets/Icons-Outline/basket.svg",
+          "id": "b4a3ce27e9906dbaf7e2b699fab900f3"
+        },
+        {
+          "path": "assets/Icons-Outline/bag.svg",
+          "id": "2523515dade9680903766e219011f5f6"
+        },
+        {
+          "path": "assets/Icons-Outline/store.svg",
+          "id": "13a392e63a1396fcc0d1cb7a6c28dfcf"
+        },
+        {
+          "path": "assets/Icons-Outline/tag.svg",
+          "id": "405f40832c7c6ec20638627c15841fab"
+        },
+        {
+          "path": "assets/Icons-Outline/percent.svg",
+          "id": "fb26a48af9e6e7e0860a90ce44d45e3c"
+        },
+        {
+          "path": "assets/Icons-Outline/ticket.svg",
+          "id": "af3a57faad82ec732e5b8d5ae6e7cd36"
+        },
+        {
+          "path": "assets/Icons-Outline/receipt.svg",
+          "id": "e68853eb909c58c5ae75de7588be61c6"
+        },
+        {
+          "path": "assets/Icons-Outline/barcode.svg",
+          "id": "561fc7b8037c195cf9fafd5bb915d833"
+        },
+        {
+          "path": "assets/Icons-Outline/scan.svg",
+          "id": "77d7702ae2f2a421b16ca30fd8d47d89"
+        },
+        {
+          "path": "assets/Icons-Outline/qr-code.svg",
+          "id": "61898fb8b3f4abfaee7cbce086289e68"
+        },
+        {
+          "path": "assets/Icons-Outline/credit-card.svg",
+          "id": "5e2d8312d16367ab660beccec435dff0"
+        },
+        {
+          "path": "assets/Icons-Outline/cash.svg",
+          "id": "1210cde5703b5bbbdb232f33b3c4c041"
+        },
+        {
+          "path": "assets/Icons-Outline/wallet.svg",
+          "id": "2ab7ecc8ab094a92be29bc343cdbe33a"
+        },
+        {
+          "path": "assets/Icons-Outline/package.svg",
+          "id": "e8490e318c8c0db1c8144d66ec5fe14a"
+        },
+        {
+          "path": "assets/Icons-Outline/truck.svg",
+          "id": "029bcd002826292331dfc5be7ccb7fe9"
+        },
+        {
+          "path": "assets/Icons-Outline/gift.svg",
+          "id": "76b6348e04f7eacce5b52c04a5a9fe5f"
+        },
+        {
+          "path": "assets/Icons-Outline/apple.svg",
+          "id": "e347277c9510e630907ffa74adfe3403"
+        },
+        {
+          "path": "assets/Icons-Outline/bottle.svg",
+          "id": "37ea8246e904bfb2301fb152e6d5d81e"
+        },
+        {
+          "path": "assets/Icons-Outline/scale.svg",
+          "id": "f58b5c27d9dad099ab9ade921cb8b44d"
+        },
+        {
+          "path": "assets/Icons-Outline/help.svg",
+          "id": "37b4ee3303f7995ab0bf93fe39a6b837"
+        }
+      ]
+    },
+    {
+      "name": "Icons-Filled",
+      "tile": "s",
+      "order": [
+        "home.svg",
+        "search.svg",
+        "user.svg",
+        "users.svg",
+        "bell.svg",
+        "sliders.svg",
+        "grid.svg",
+        "plus.svg",
+        "minus.svg",
+        "check.svg",
+        "x.svg",
+        "plus-circle.svg",
+        "minus-circle.svg",
+        "chevron-left.svg",
+        "chevron-right.svg",
+        "chevron-up.svg",
+        "chevron-down.svg",
+        "arrow-left.svg",
+        "arrow-right.svg",
+        "menu.svg",
+        "more-vertical.svg",
+        "more-horizontal.svg",
+        "heart.svg",
+        "star.svg",
+        "trash.svg",
+        "edit.svg",
+        "mail.svg",
+        "chat.svg",
+        "info.svg",
+        "alert-triangle.svg",
+        "check-circle.svg",
+        "x-circle.svg",
+        "clock.svg",
+        "calendar.svg",
+        "lock.svg",
+        "eye.svg",
+        "share.svg",
+        "filter.svg",
+        "map-pin.svg",
+        "smartphone.svg",
+        "swap.svg",
+        "chart.svg",
+        "cart.svg",
+        "cart-plus.svg",
+        "basket.svg",
+        "bag.svg",
+        "store.svg",
+        "tag.svg",
+        "percent.svg",
+        "ticket.svg",
+        "receipt.svg",
+        "barcode.svg",
+        "scan.svg",
+        "qr-code.svg",
+        "credit-card.svg",
+        "cash.svg",
+        "wallet.svg",
+        "package.svg",
+        "truck.svg",
+        "gift.svg",
+        "apple.svg",
+        "bottle.svg",
+        "scale.svg",
+        "help.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons-Filled/home.svg",
+          "id": "bedc2bc11f12e767e214aece34f80d38"
+        },
+        {
+          "path": "assets/Icons-Filled/search.svg",
+          "id": "78d16a9060932f84f1b7f62729cd7e1a"
+        },
+        {
+          "path": "assets/Icons-Filled/user.svg",
+          "id": "29ea5d00cf31cceddb6c302a24bd7fea"
+        },
+        {
+          "path": "assets/Icons-Filled/users.svg",
+          "id": "653a0853d27b16dfc7ea00ab90b318d6"
+        },
+        {
+          "path": "assets/Icons-Filled/bell.svg",
+          "id": "11514d041fcd03c8c884d04a04097c7c"
+        },
+        {
+          "path": "assets/Icons-Filled/sliders.svg",
+          "id": "ba8deead4c25a044cf260455b9782d04"
+        },
+        {
+          "path": "assets/Icons-Filled/grid.svg",
+          "id": "972b6ad313bc957be7f301602949daa8"
+        },
+        {
+          "path": "assets/Icons-Filled/plus.svg",
+          "id": "1f1724ddf6beb36a1dbc3516e259bc27"
+        },
+        {
+          "path": "assets/Icons-Filled/minus.svg",
+          "id": "fbee974c15f92e20f70c837d0023dfdb"
+        },
+        {
+          "path": "assets/Icons-Filled/check.svg",
+          "id": "01a9ec33233a3060a3c8d70b02d508fc"
+        },
+        {
+          "path": "assets/Icons-Filled/x.svg",
+          "id": "65b04fd40e01f6a88a11348d1f636748"
+        },
+        {
+          "path": "assets/Icons-Filled/plus-circle.svg",
+          "id": "87fd6e6bd5697bf395c419e26941f2a8"
+        },
+        {
+          "path": "assets/Icons-Filled/minus-circle.svg",
+          "id": "1d6f9b77374d0685967020674413c0dd"
+        },
+        {
+          "path": "assets/Icons-Filled/chevron-left.svg",
+          "id": "61f2ee299317f4a36f7e1cffd7ace25c"
+        },
+        {
+          "path": "assets/Icons-Filled/chevron-right.svg",
+          "id": "123fc0a4423dd7dd0872712908b3ade7"
+        },
+        {
+          "path": "assets/Icons-Filled/chevron-up.svg",
+          "id": "55357623334579b1cd4a5265d0a057b8"
+        },
+        {
+          "path": "assets/Icons-Filled/chevron-down.svg",
+          "id": "5f5b92a49ddd6b681f620545a5af7ecd"
+        },
+        {
+          "path": "assets/Icons-Filled/arrow-left.svg",
+          "id": "e93affc8cde647486bb1020346c2a26f"
+        },
+        {
+          "path": "assets/Icons-Filled/arrow-right.svg",
+          "id": "28981c7486ee155a61b74a41f56daf20"
+        },
+        {
+          "path": "assets/Icons-Filled/menu.svg",
+          "id": "f6277483ec2f2457c9bde541972782af"
+        },
+        {
+          "path": "assets/Icons-Filled/more-vertical.svg",
+          "id": "2fc700826d9e0a98d3331fe3a63484a0"
+        },
+        {
+          "path": "assets/Icons-Filled/more-horizontal.svg",
+          "id": "b432e51a1ae75f8aef015406f4303c9d"
+        },
+        {
+          "path": "assets/Icons-Filled/heart.svg",
+          "id": "73f24354a2957de6d4849f16a5e8132d"
+        },
+        {
+          "path": "assets/Icons-Filled/star.svg",
+          "id": "4ff40e666f9090b8ec25e8e8a92b46f5"
+        },
+        {
+          "path": "assets/Icons-Filled/trash.svg",
+          "id": "68773676dd4180e577ed4b69ca7cce85"
+        },
+        {
+          "path": "assets/Icons-Filled/edit.svg",
+          "id": "0d2084d123ee4496d8b723ff4c842567"
+        },
+        {
+          "path": "assets/Icons-Filled/mail.svg",
+          "id": "8e6a4a2f6b5402d0cb00234a0a5e6360"
+        },
+        {
+          "path": "assets/Icons-Filled/chat.svg",
+          "id": "d462989040630795951a51c7fb6f31ae"
+        },
+        {
+          "path": "assets/Icons-Filled/info.svg",
+          "id": "4c69e73f3cc23fc18fa149b14fda3b4f"
+        },
+        {
+          "path": "assets/Icons-Filled/alert-triangle.svg",
+          "id": "fb7b38c5b6df795c6a5c7a659892a10b"
+        },
+        {
+          "path": "assets/Icons-Filled/check-circle.svg",
+          "id": "26485868c269bc55003c3120a9041898"
+        },
+        {
+          "path": "assets/Icons-Filled/x-circle.svg",
+          "id": "3c0f815783a4f1ebe6a578c9580ad82f"
+        },
+        {
+          "path": "assets/Icons-Filled/clock.svg",
+          "id": "f35f70f28e02813bbac96a4a816b2e62"
+        },
+        {
+          "path": "assets/Icons-Filled/calendar.svg",
+          "id": "376ebab24029ac48e93b486bacbdbfe2"
+        },
+        {
+          "path": "assets/Icons-Filled/lock.svg",
+          "id": "c672f78ec00e1173eeb47d1dc6e35860"
+        },
+        {
+          "path": "assets/Icons-Filled/eye.svg",
+          "id": "b01fc37b55d286dba4af38c0c38faefe"
+        },
+        {
+          "path": "assets/Icons-Filled/share.svg",
+          "id": "51b3aeead01d8a141ab00b91219490b2"
+        },
+        {
+          "path": "assets/Icons-Filled/filter.svg",
+          "id": "41f30900a3d576ba432306e3fec6189f"
+        },
+        {
+          "path": "assets/Icons-Filled/map-pin.svg",
+          "id": "76734b300b3cbe5cca03790a6208549d"
+        },
+        {
+          "path": "assets/Icons-Filled/smartphone.svg",
+          "id": "c89321e93efd1a1616885af1af016372"
+        },
+        {
+          "path": "assets/Icons-Filled/swap.svg",
+          "id": "5a4bc090eccea794443adc102b85c296"
+        },
+        {
+          "path": "assets/Icons-Filled/chart.svg",
+          "id": "d8b697f5a464d67dc12fa0319fe38167"
+        },
+        {
+          "path": "assets/Icons-Filled/cart.svg",
+          "id": "94252cfd45867ee88cafa6674b208dab"
+        },
+        {
+          "path": "assets/Icons-Filled/cart-plus.svg",
+          "id": "bbf05862b938ff62ad94d8350f99ae8b"
+        },
+        {
+          "path": "assets/Icons-Filled/basket.svg",
+          "id": "57a7c0748dd829f0cd676b7c537607eb"
+        },
+        {
+          "path": "assets/Icons-Filled/bag.svg",
+          "id": "d8f571f2aa319b7a12f05d5be1b300d2"
+        },
+        {
+          "path": "assets/Icons-Filled/store.svg",
+          "id": "29d43d05d579e00a3743a1c5120a4c9f"
+        },
+        {
+          "path": "assets/Icons-Filled/tag.svg",
+          "id": "ac8be6d4380a97a327b6a51c00ddd1d7"
+        },
+        {
+          "path": "assets/Icons-Filled/percent.svg",
+          "id": "53be5a52233da111eca320ce98d43192"
+        },
+        {
+          "path": "assets/Icons-Filled/ticket.svg",
+          "id": "c60299ee2387ea649a8dd835fb1aa617"
+        },
+        {
+          "path": "assets/Icons-Filled/receipt.svg",
+          "id": "17cb0184e049be72c5c3512917d236b8"
+        },
+        {
+          "path": "assets/Icons-Filled/barcode.svg",
+          "id": "963480b86d31025faa154f8bf3f97ee2"
+        },
+        {
+          "path": "assets/Icons-Filled/scan.svg",
+          "id": "f12726988fefd5ee4eca8a90326e064e"
+        },
+        {
+          "path": "assets/Icons-Filled/qr-code.svg",
+          "id": "22c073bc76138bf6c0faf55109c3cb4e"
+        },
+        {
+          "path": "assets/Icons-Filled/credit-card.svg",
+          "id": "952ff80f736f583373dd3520438649ad"
+        },
+        {
+          "path": "assets/Icons-Filled/cash.svg",
+          "id": "e2b5433b03aaffcdc2cd4d7c2a9f2b09"
+        },
+        {
+          "path": "assets/Icons-Filled/wallet.svg",
+          "id": "00a0dae09d6ebd0d11e3ebac291ffee7"
+        },
+        {
+          "path": "assets/Icons-Filled/package.svg",
+          "id": "86f238c0eec41b7086e23263a35bc19d"
+        },
+        {
+          "path": "assets/Icons-Filled/truck.svg",
+          "id": "07fb575e2b37aaf0bd79161207a05073"
+        },
+        {
+          "path": "assets/Icons-Filled/gift.svg",
+          "id": "a651fecd867eedc4bdecb11046b96cb8"
+        },
+        {
+          "path": "assets/Icons-Filled/apple.svg",
+          "id": "565aa67224f463d07b7470f815c4d14c"
+        },
+        {
+          "path": "assets/Icons-Filled/bottle.svg",
+          "id": "edc211f814effd84086cdeb4c343a900"
+        },
+        {
+          "path": "assets/Icons-Filled/scale.svg",
+          "id": "cfc2fbb16b8b09bcb376c20f0054aa63"
+        },
+        {
+          "path": "assets/Icons-Filled/help.svg",
+          "id": "c763c533bbae5f0c8df9926edcf00741"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Icons-Filled/alert-triangle.svg": {
+        "store": "blob",
+        "id": "fb7b38c5b6df795c6a5c7a659892a10b",
+        "bytes": 608,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/apple.svg": {
+        "store": "blob",
+        "id": "565aa67224f463d07b7470f815c4d14c",
+        "bytes": 561,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/arrow-left.svg": {
+        "store": "blob",
+        "id": "e93affc8cde647486bb1020346c2a26f",
+        "bytes": 455,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/arrow-right.svg": {
+        "store": "blob",
+        "id": "28981c7486ee155a61b74a41f56daf20",
+        "bytes": 446,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/bag.svg": {
+        "store": "blob",
+        "id": "d8f571f2aa319b7a12f05d5be1b300d2",
+        "bytes": 694,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/barcode.svg": {
+        "store": "blob",
+        "id": "963480b86d31025faa154f8bf3f97ee2",
+        "bytes": 1046,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/basket.svg": {
+        "store": "blob",
+        "id": "57a7c0748dd829f0cd676b7c537607eb",
+        "bytes": 894,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/bell.svg": {
+        "store": "blob",
+        "id": "11514d041fcd03c8c884d04a04097c7c",
+        "bytes": 602,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/bottle.svg": {
+        "store": "blob",
+        "id": "edc211f814effd84086cdeb4c343a900",
+        "bytes": 882,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/calendar.svg": {
+        "store": "blob",
+        "id": "376ebab24029ac48e93b486bacbdbfe2",
+        "bytes": 952,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/cart-plus.svg": {
+        "store": "blob",
+        "id": "bbf05862b938ff62ad94d8350f99ae8b",
+        "bytes": 1092,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/cart.svg": {
+        "store": "blob",
+        "id": "94252cfd45867ee88cafa6674b208dab",
+        "bytes": 668,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/cash.svg": {
+        "store": "blob",
+        "id": "e2b5433b03aaffcdc2cd4d7c2a9f2b09",
+        "bytes": 606,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/chart.svg": {
+        "store": "blob",
+        "id": "d8b697f5a464d67dc12fa0319fe38167",
+        "bytes": 419,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/chat.svg": {
+        "store": "blob",
+        "id": "d462989040630795951a51c7fb6f31ae",
+        "bytes": 303,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/check-circle.svg": {
+        "store": "blob",
+        "id": "26485868c269bc55003c3120a9041898",
+        "bytes": 539,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/check.svg": {
+        "store": "blob",
+        "id": "01a9ec33233a3060a3c8d70b02d508fc",
+        "bytes": 356,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/chevron-down.svg": {
+        "store": "blob",
+        "id": "5f5b92a49ddd6b681f620545a5af7ecd",
+        "bytes": 355,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/chevron-left.svg": {
+        "store": "blob",
+        "id": "61f2ee299317f4a36f7e1cffd7ace25c",
+        "bytes": 366,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/chevron-right.svg": {
+        "store": "blob",
+        "id": "123fc0a4423dd7dd0872712908b3ade7",
+        "bytes": 356,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/chevron-up.svg": {
+        "store": "blob",
+        "id": "55357623334579b1cd4a5265d0a057b8",
+        "bytes": 366,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/clock.svg": {
+        "store": "blob",
+        "id": "f35f70f28e02813bbac96a4a816b2e62",
+        "bytes": 476,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/credit-card.svg": {
+        "store": "blob",
+        "id": "952ff80f736f583373dd3520438649ad",
+        "bytes": 573,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/edit.svg": {
+        "store": "blob",
+        "id": "0d2084d123ee4496d8b723ff4c842567",
+        "bytes": 594,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/eye.svg": {
+        "store": "blob",
+        "id": "b01fc37b55d286dba4af38c0c38faefe",
+        "bytes": 343,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/filter.svg": {
+        "store": "blob",
+        "id": "41f30900a3d576ba432306e3fec6189f",
+        "bytes": 323,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/gift.svg": {
+        "store": "blob",
+        "id": "a651fecd867eedc4bdecb11046b96cb8",
+        "bytes": 1019,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/grid.svg": {
+        "store": "blob",
+        "id": "972b6ad313bc957be7f301602949daa8",
+        "bytes": 506,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/heart.svg": {
+        "store": "blob",
+        "id": "73f24354a2957de6d4849f16a5e8132d",
+        "bytes": 350,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/help.svg": {
+        "store": "blob",
+        "id": "c763c533bbae5f0c8df9926edcf00741",
+        "bytes": 2414,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/home.svg": {
+        "store": "blob",
+        "id": "bedc2bc11f12e767e214aece34f80d38",
+        "bytes": 347,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/info.svg": {
+        "store": "blob",
+        "id": "4c69e73f3cc23fc18fa149b14fda3b4f",
+        "bytes": 547,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/lock.svg": {
+        "store": "blob",
+        "id": "c672f78ec00e1173eeb47d1dc6e35860",
+        "bytes": 516,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/mail.svg": {
+        "store": "blob",
+        "id": "8e6a4a2f6b5402d0cb00234a0a5e6360",
+        "bytes": 451,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/map-pin.svg": {
+        "store": "blob",
+        "id": "76734b300b3cbe5cca03790a6208549d",
+        "bytes": 410,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/menu.svg": {
+        "store": "blob",
+        "id": "f6277483ec2f2457c9bde541972782af",
+        "bytes": 562,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/minus-circle.svg": {
+        "store": "blob",
+        "id": "1d6f9b77374d0685967020674413c0dd",
+        "bytes": 406,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/minus.svg": {
+        "store": "blob",
+        "id": "fbee974c15f92e20f70c837d0023dfdb",
+        "bytes": 275,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/more-horizontal.svg": {
+        "store": "blob",
+        "id": "b432e51a1ae75f8aef015406f4303c9d",
+        "bytes": 543,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/more-vertical.svg": {
+        "store": "blob",
+        "id": "2fc700826d9e0a98d3331fe3a63484a0",
+        "bytes": 547,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/package.svg": {
+        "store": "blob",
+        "id": "86f238c0eec41b7086e23263a35bc19d",
+        "bytes": 717,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/percent.svg": {
+        "store": "blob",
+        "id": "53be5a52233da111eca320ce98d43192",
+        "bytes": 697,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/plus-circle.svg": {
+        "store": "blob",
+        "id": "87fd6e6bd5697bf395c419e26941f2a8",
+        "bytes": 577,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/plus.svg": {
+        "store": "blob",
+        "id": "1f1724ddf6beb36a1dbc3516e259bc27",
+        "bytes": 446,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/qr-code.svg": {
+        "store": "blob",
+        "id": "22c073bc76138bf6c0faf55109c3cb4e",
+        "bytes": 1491,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/receipt.svg": {
+        "store": "blob",
+        "id": "17cb0184e049be72c5c3512917d236b8",
+        "bytes": 891,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/scale.svg": {
+        "store": "blob",
+        "id": "cfc2fbb16b8b09bcb376c20f0054aa63",
+        "bytes": 616,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/scan.svg": {
+        "store": "blob",
+        "id": "f12726988fefd5ee4eca8a90326e064e",
+        "bytes": 1177,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/search.svg": {
+        "store": "blob",
+        "id": "78d16a9060932f84f1b7f62729cd7e1a",
+        "bytes": 536,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/share.svg": {
+        "store": "blob",
+        "id": "51b3aeead01d8a141ab00b91219490b2",
+        "bytes": 445,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/sliders.svg": {
+        "store": "blob",
+        "id": "ba8deead4c25a044cf260455b9782d04",
+        "bytes": 586,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/smartphone.svg": {
+        "store": "blob",
+        "id": "c89321e93efd1a1616885af1af016372",
+        "bytes": 435,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/star.svg": {
+        "store": "blob",
+        "id": "4ff40e666f9090b8ec25e8e8a92b46f5",
+        "bytes": 565,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/store.svg": {
+        "store": "blob",
+        "id": "29d43d05d579e00a3743a1c5120a4c9f",
+        "bytes": 620,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/swap.svg": {
+        "store": "blob",
+        "id": "5a4bc090eccea794443adc102b85c296",
+        "bytes": 852,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/tag.svg": {
+        "store": "blob",
+        "id": "ac8be6d4380a97a327b6a51c00ddd1d7",
+        "bytes": 440,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/ticket.svg": {
+        "store": "blob",
+        "id": "c60299ee2387ea649a8dd835fb1aa617",
+        "bytes": 1036,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/trash.svg": {
+        "store": "blob",
+        "id": "68773676dd4180e577ed4b69ca7cce85",
+        "bytes": 804,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/truck.svg": {
+        "store": "blob",
+        "id": "07fb575e2b37aaf0bd79161207a05073",
+        "bytes": 740,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/user.svg": {
+        "store": "blob",
+        "id": "29ea5d00cf31cceddb6c302a24bd7fea",
+        "bytes": 377,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/users.svg": {
+        "store": "blob",
+        "id": "653a0853d27b16dfc7ea00ab90b318d6",
+        "bytes": 957,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/wallet.svg": {
+        "store": "blob",
+        "id": "00a0dae09d6ebd0d11e3ebac291ffee7",
+        "bytes": 638,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/x-circle.svg": {
+        "store": "blob",
+        "id": "3c0f815783a4f1ebe6a578c9580ad82f",
+        "bytes": 595,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Filled/x.svg": {
+        "store": "blob",
+        "id": "65b04fd40e01f6a88a11348d1f636748",
+        "bytes": 533,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/alert-triangle.svg": {
+        "store": "blob",
+        "id": "1d3fbeba88fe6be52a8181964fbda546",
+        "bytes": 775,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/apple.svg": {
+        "store": "blob",
+        "id": "e347277c9510e630907ffa74adfe3403",
+        "bytes": 842,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/arrow-left.svg": {
+        "store": "blob",
+        "id": "4f438496b36cef75721cad62e2da73e5",
+        "bytes": 455,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/arrow-right.svg": {
+        "store": "blob",
+        "id": "feac46cde0d547b4eb5dcd8983cc0c15",
+        "bytes": 446,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/bag.svg": {
+        "store": "blob",
+        "id": "2523515dade9680903766e219011f5f6",
+        "bytes": 749,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/barcode.svg": {
+        "store": "blob",
+        "id": "561fc7b8037c195cf9fafd5bb915d833",
+        "bytes": 1046,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/basket.svg": {
+        "store": "blob",
+        "id": "b4a3ce27e9906dbaf7e2b699fab900f3",
+        "bytes": 1140,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/bell.svg": {
+        "store": "blob",
+        "id": "26bdc9f77e61e8d1925364d47c74d789",
+        "bytes": 746,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/bottle.svg": {
+        "store": "blob",
+        "id": "37ea8246e904bfb2301fb152e6d5d81e",
+        "bytes": 770,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/calendar.svg": {
+        "store": "blob",
+        "id": "ec990d9f94e9c48c39f45aeaaf1476e4",
+        "bytes": 1105,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/cart-plus.svg": {
+        "store": "blob",
+        "id": "2454630cf0a49c6c3ab23bee3883783f",
+        "bytes": 1235,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/cart.svg": {
+        "store": "blob",
+        "id": "ef9ec8176ab1ddf6a2fb8f8a50868570",
+        "bytes": 775,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/cash.svg": {
+        "store": "blob",
+        "id": "1210cde5703b5bbbdb232f33b3c4c041",
+        "bytes": 744,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/chart.svg": {
+        "store": "blob",
+        "id": "1926ae1328b046b6101cc3d1985818ec",
+        "bytes": 704,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/chat.svg": {
+        "store": "blob",
+        "id": "cf5a3c798998dc8b08544a54ddc06c13",
+        "bytes": 536,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/check-circle.svg": {
+        "store": "blob",
+        "id": "65e1a36fabea6ee6d043b3bbc52a7b50",
+        "bytes": 686,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/check.svg": {
+        "store": "blob",
+        "id": "3d1ecc81b38f4a14f9580370aa4bb8eb",
+        "bytes": 356,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/chevron-down.svg": {
+        "store": "blob",
+        "id": "05a0ff0d35b61ed31f750348154166fd",
+        "bytes": 355,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/chevron-left.svg": {
+        "store": "blob",
+        "id": "5780e4beb44e6a0fb185a5860e2f41d6",
+        "bytes": 366,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/chevron-right.svg": {
+        "store": "blob",
+        "id": "620a94065eacb13999b2c9d1e007854e",
+        "bytes": 356,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/chevron-up.svg": {
+        "store": "blob",
+        "id": "251e83c5983d95f95ac8a1729bdddabf",
+        "bytes": 366,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/clock.svg": {
+        "store": "blob",
+        "id": "52e21211e5d403d6b7b1e4ef41bf88ee",
+        "bytes": 619,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/credit-card.svg": {
+        "store": "blob",
+        "id": "5e2d8312d16367ab660beccec435dff0",
+        "bytes": 546,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/edit.svg": {
+        "store": "blob",
+        "id": "a256ff8d72aeff669032dc845ab6e477",
+        "bytes": 655,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/eye.svg": {
+        "store": "blob",
+        "id": "21958fc42e31c7ad0f8665fa83828a7a",
+        "bytes": 431,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/filter.svg": {
+        "store": "blob",
+        "id": "6c32fe294282837c4e50be5ea6d0e56d",
+        "bytes": 440,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/gift.svg": {
+        "store": "blob",
+        "id": "76b6348e04f7eacce5b52c04a5a9fe5f",
+        "bytes": 903,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/grid.svg": {
+        "store": "blob",
+        "id": "8e0080abd08004acf68048f8488d0347",
+        "bytes": 846,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/heart.svg": {
+        "store": "blob",
+        "id": "63f233b14e478a50460487888595c011",
+        "bytes": 580,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/help.svg": {
+        "store": "blob",
+        "id": "37b4ee3303f7995ab0bf93fe39a6b837",
+        "bytes": 3407,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/home.svg": {
+        "store": "blob",
+        "id": "265937898f18389613d86ee8699e6bf1",
+        "bytes": 509,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/info.svg": {
+        "store": "blob",
+        "id": "286edf78c01fe3614dd73d32c6dc2aea",
+        "bytes": 689,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/lock.svg": {
+        "store": "blob",
+        "id": "356b2083472d160cc5db6e8bdedf2206",
+        "bytes": 637,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/mail.svg": {
+        "store": "blob",
+        "id": "c1a18db2d41ba96cfa4f527285b3e9cf",
+        "bytes": 423,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/map-pin.svg": {
+        "store": "blob",
+        "id": "127accabb51e1af329823063b5c85480",
+        "bytes": 554,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/menu.svg": {
+        "store": "blob",
+        "id": "23afb15ca282bbc7b60577cfd0c826ec",
+        "bytes": 562,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/minus-circle.svg": {
+        "store": "blob",
+        "id": "6fbd2a9c7f0587e88e749d41cfd69d72",
+        "bytes": 547,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/minus.svg": {
+        "store": "blob",
+        "id": "d73309860fbf1d37e0ff09375047d845",
+        "bytes": 275,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/more-horizontal.svg": {
+        "store": "blob",
+        "id": "d477f5766e33ae9f8bcb438ed63b34ee",
+        "bytes": 543,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/more-vertical.svg": {
+        "store": "blob",
+        "id": "f97fc3f4c85c298586a6a045cfc52ae8",
+        "bytes": 547,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/package.svg": {
+        "store": "blob",
+        "id": "e8490e318c8c0db1c8144d66ec5fe14a",
+        "bytes": 662,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/percent.svg": {
+        "store": "blob",
+        "id": "fb26a48af9e6e7e0860a90ce44d45e3c",
+        "bytes": 844,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/plus-circle.svg": {
+        "store": "blob",
+        "id": "c7e85cf299b56588a76406f5dd52ebb6",
+        "bytes": 718,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/plus.svg": {
+        "store": "blob",
+        "id": "446bb1629dc58283e0a02a7e3b07816c",
+        "bytes": 446,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/qr-code.svg": {
+        "store": "blob",
+        "id": "61898fb8b3f4abfaee7cbce086289e68",
+        "bytes": 1734,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/receipt.svg": {
+        "store": "blob",
+        "id": "e68853eb909c58c5ae75de7588be61c6",
+        "bytes": 1152,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/scale.svg": {
+        "store": "blob",
+        "id": "f58b5c27d9dad099ab9ade921cb8b44d",
+        "bytes": 1028,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/scan.svg": {
+        "store": "blob",
+        "id": "77d7702ae2f2a421b16ca30fd8d47d89",
+        "bytes": 1177,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/search.svg": {
+        "store": "blob",
+        "id": "c243192b724f5ac6ba1e17992dfdc607",
+        "bytes": 536,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/share.svg": {
+        "store": "blob",
+        "id": "4a14ec4cf41801818f4de31222762d95",
+        "bytes": 658,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/sliders.svg": {
+        "store": "blob",
+        "id": "c51291beaa9ed10b398db4a8bbb1ee47",
+        "bytes": 735,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/smartphone.svg": {
+        "store": "blob",
+        "id": "f0bae01df4ecd667097e85a869c9ed6b",
+        "bytes": 574,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/star.svg": {
+        "store": "blob",
+        "id": "ab720e913a8941da05db4d35c6a490af",
+        "bytes": 791,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/store.svg": {
+        "store": "blob",
+        "id": "13a392e63a1396fcc0d1cb7a6c28dfcf",
+        "bytes": 1168,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/swap.svg": {
+        "store": "blob",
+        "id": "f7310502489b2db635b4797e81c75bb5",
+        "bytes": 852,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/tag.svg": {
+        "store": "blob",
+        "id": "405f40832c7c6ec20638627c15841fab",
+        "bytes": 650,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/ticket.svg": {
+        "store": "blob",
+        "id": "af3a57faad82ec732e5b8d5ae6e7cd36",
+        "bytes": 1261,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/trash.svg": {
+        "store": "blob",
+        "id": "caa463a507a0e703d1b22194aaa3be22",
+        "bytes": 901,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/truck.svg": {
+        "store": "blob",
+        "id": "029bcd002826292331dfc5be7ccb7fe9",
+        "bytes": 1039,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/user.svg": {
+        "store": "blob",
+        "id": "26e379561145ca3108d46c31dc46feb9",
+        "bytes": 518,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/users.svg": {
+        "store": "blob",
+        "id": "af55220d7bf2dab264bbfb78b0abb86a",
+        "bytes": 1127,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/wallet.svg": {
+        "store": "blob",
+        "id": "2ab7ecc8ab094a92be29bc343cdbe33a",
+        "bytes": 750,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/x-circle.svg": {
+        "store": "blob",
+        "id": "f5b3ef3b4aba756dfbebccea93ea46ac",
+        "bytes": 741,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons-Outline/x.svg": {
+        "store": "blob",
+        "id": "da99a1b4703e58c9061236b19c724616",
+        "bytes": 533,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/logo-positiva.svg": {
+        "store": "blob",
+        "id": "b5b9ee04228c174d11c1e5ef78609453",
+        "bytes": 7960,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/simbolo-negativo.svg": {
+        "store": "blob",
+        "id": "819157870719c1ce4d57336497992e10",
+        "bytes": 2019,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/simbolo-positivo.svg": {
+        "store": "blob",
+        "id": "7f794152f07216a114b6d7008832328d",
+        "bytes": 2019,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 101398
+  }
+}

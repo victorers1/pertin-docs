@@ -1,0 +1,23 @@
+<!-- @dsCard group="Exibição" height=380 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ListItem — Pertin</title>
+</head>
+<body>
+<div id="root" class="pt-stack"></div>
+<script>
+var L = window.Pertin, h = React.createElement;
+function cap(t){ return h('div', { className: 'pt-cap' }, t); }
+function row(){ return h.apply(null, ['div', { style: { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' } }].concat([].slice.call(arguments))); }
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', { className: 'pt-phone' },
+  h(L.ListItem, { leading: h(L.Avatar, { name: 'Ana Souza', status: 'online' }), headline: 'Ana Souza', supporting: '@anasouza · 32 vendas', trailing: 'R$ 1.240', interactive: true, divider: true }),
+  h(L.ListItem, { leading: 'wallet', headline: 'Repasses', supporting: 'Próximo em 5 de dezembro', trailing: 'chevron-right', interactive: true, divider: true, state: 'pressed' }),
+  h(L.ListItem, { leading: 'bell', headline: 'Notificações', trailing: h(L.Switch, { 'aria-label': 'Notificações', defaultChecked: true }), divider: true }),
+  h(L.ListItem, { leading: 'chart', headline: 'Relatórios', trailing: 'chevron-right', interactive: true, divider: true }),
+  h(L.ListItem, { leading: 'trash', headline: 'Excluir conta', supporting: 'Indisponível com saldo pendente', disabled: true, interactive: true })
+)
+);
+</script>
+</body>
+</html>

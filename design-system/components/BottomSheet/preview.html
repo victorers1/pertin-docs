@@ -1,0 +1,22 @@
+<!-- @dsCard group="Feedback" height=380 -->
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>BottomSheet — Pertin</title>
+</head>
+<body>
+<div id="root" class="pt-stack"></div>
+<script>
+var L = window.Pertin, h = React.createElement;
+function cap(t){ return h('div', { className: 'pt-cap' }, t); }
+function row(){ return h.apply(null, ['div', { style: { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' } }].concat([].slice.call(arguments))); }
+ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', { className: 'pt-phone', style: { height: 360 } },
+  h(L.BottomSheet, { inline: true, title: 'Compartilhar link de afiliado', actions: [h(L.Button, { key: 1, block: true, leadingIcon: 'check' }, 'Copiar link'), h(L.Button, { key: 2, block: true, variant: 'secondary' }, 'Cancelar')] },
+    h('div', { style: { margin: '0 -24px' } },
+      h(L.ListItem, { leading: 'mail', headline: 'E-mail', interactive: true }),
+      h(L.ListItem, { leading: 'user', headline: 'Contatos', interactive: true })))
+)
+);
+</script>
+</body>
+</html>
