@@ -81,6 +81,20 @@ Abra a conversa na aplicação em que vai trabalhar e carregue os documentos com
 
 O BMAD pode editar o submódulo ao alterar planejamento: crie antes uma branch de documentação e publique as alterações pelo fluxo acima. O PRD final prevalece conforme a decisão registrada nos épicos. Preserve decisões confirmadas e sinalize inconsistências ou pendências sem tratá-las como implementação concluída.
 
+## Futuro repositório do backend
+
+O backend também deve incluir este repositório como submódulo em `_bmad-output/planning-artifacts`, mantendo instalação BMAD e acompanhamento de implementação próprios. Ele pode estar na conta de qualquer membro da equipe: é necessário conceder aos desenvolvedores e ao CI acesso ao repositório de documentação. O proprietário do backend não precisa ser o proprietário de `pertin-docs`.
+
+Na raiz do futuro repositório, com o caminho de destino vazio:
+
+```bash
+git submodule add --name pertin-docs git@github.com:victorers1/pertin-docs.git _bmad-output/planning-artifacts
+git add .gitmodules _bmad-output/planning-artifacts
+git commit -m "docs: vincula planejamento compartilhado do Pertin"
+```
+
+A especificação OpenAPI e seus artefatos versionados continuam sob responsabilidade do backend, conforme a arquitetura. O planejamento compartilhado referencia esses contratos; os clientes fixam a revisão usada. Complementos de planejamento do backend podem usar `platforms/backend/`.
+
 ## CI e repositório privado
 
 Pipelines que precisam consultar o planejamento devem fazer checkout dos submódulos. Em GitHub Actions, `submodules: recursive` no checkout precisa de uma credencial com leitura também neste repositório privado; o token padrão do repositório da aplicação pode não ter esse acesso. Configure a credencial nos secrets, sem versioná-la. Jobs que não precisam da documentação podem dispensar seu checkout.
