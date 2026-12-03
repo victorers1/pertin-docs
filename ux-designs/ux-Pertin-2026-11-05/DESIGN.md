@@ -1,0 +1,107 @@
+---
+name: Pertin
+title: "Design do Pertin"
+status: draft
+created: 2026-11-05
+updated: 2026-11-28
+sources:
+  - "https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=69-3"
+  - "https://github.com/victorers1/market/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System/tokens.json"
+colors:
+  primary: "#055023"
+  on-primary: "#F4F1E9"
+  accent: "#B8D427"
+  on-accent: "#055023"
+  background: "#FFFFFF"
+  beige: "#F4F1E9"
+  text: "#20251F"
+  danger: "#9A3B2E"
+  warning: "#8A5A00"
+typography:
+  display-lg: {fontFamily: Fredoka, fontSize: 36sp, fontWeight: 700, lineHeight: 44sp}
+  display-md: {fontFamily: Fredoka, fontSize: 30sp, fontWeight: 700, lineHeight: 38sp}
+  headline-lg: {fontFamily: Fredoka, fontSize: 24sp, fontWeight: 600, lineHeight: 32sp}
+  headline-md: {fontFamily: Fredoka, fontSize: 20sp, fontWeight: 600, lineHeight: 28sp}
+  headline-sm: {fontFamily: Fredoka, fontSize: 18sp, fontWeight: 600, lineHeight: 26sp}
+  body-lg: {fontFamily: Inter, fontSize: 16sp, fontWeight: 400, lineHeight: 24sp}
+  body-md: {fontFamily: Inter, fontSize: 14sp, fontWeight: 400, lineHeight: 20sp}
+  body-sm: {fontFamily: Inter, fontSize: 12sp, fontWeight: 400, lineHeight: 16sp}
+  label-lg: {fontFamily: Inter, fontSize: 14sp, fontWeight: 600, lineHeight: 20sp}
+  label-md: {fontFamily: Inter, fontSize: 12sp, fontWeight: 500, lineHeight: 16sp}
+  label-sm: {fontFamily: Inter, fontSize: 11sp, fontWeight: 500, lineHeight: 16sp}
+rounded:
+  field: 8dp
+  card: 11dp
+  dialog: 15dp
+  sheet: 18dp
+  full: 9999dp
+spacing:
+  grid: 4dp
+  compact-gutter: 16dp
+  wide-gutter: 24dp
+  form-gap: 20dp
+  section-gap: 32dp
+  touch-target: 48dp
+components:
+  primary-button: {backgroundColor: "{colors.primary}", textColor: "{colors.on-primary}", rounded: "{rounded.card}"}
+  scanner-action: {backgroundColor: "{colors.accent}", textColor: "{colors.on-accent}", rounded: "{rounded.full}"}
+  summary-card: {backgroundColor: "{colors.beige}", textColor: "{colors.text}", rounded: "{rounded.card}"}
+---
+
+# Design do Pertin
+
+Este documento registra as decisões visuais do app Android para planejamento e implementação em Compose. O cabeçalho YAML reúne os tokens usados nesta especificação. O [guia do sistema visual Pertin](https://github.com/victorers1/market/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System/README.md) detalha a paleta, os estados, o movimento, a iconografia e os componentes.
+
+## Brand & Style
+
+“Conveniência de perto.” A abertura combina fotografia de uma moradora com suas compras, logotipo vetorial e painel branco com ações empilhadas. Use os ativos de marca do sistema. [Boas-vindas no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=74-897)
+
+## Colors
+
+O tema claro das telas usa fundo branco, cards bege, texto grafite e verde institucional para ações primárias e valores destacados. O botão central de escaneamento usa lima com ícone verde. Combine cor com ícone, texto ou estado semântico em seleções e alertas. Todas as telas, componentes e estados do app devem oferecer tema claro e escuro. Use os pares semânticos de cada tema definidos no pacote local e valide contraste de texto, ícones, bordas, foco e estados em ambos. Os frames claros consultados servem de referência para a composição das telas. [Home no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=99-1670) · [Tokens locais](https://github.com/victorers1/market/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System/tokens.json)
+
+## Typography
+
+Fredoka dá forma a títulos e valores de destaque. Inter atende campos, ações, navegação, preços em listas e texto corrido. Use números tabulares em valores e quantidades. Preserve a escala de fonte do Android, com quebra de texto e altura de linha flexível.
+
+## Referência visual e assets
+
+Consulte os frames e as variantes de estado no Figma antes de criar ou alterar qualquer interface. Siga o visual e as interações previstos e use os componentes e tokens do Pertin. Crie um padrão novo quando o Figma ainda não cobrir o caso. Registre adaptações exigidas pela plataforma ou por requisitos vigentes.
+
+Exporte vetores para ícones e marcas. Dimensione e comprima imagens raster para o espaço de exibição, mantenha recortes adequados às proporções suportadas e reutilize fontes idênticas. Use variantes ou decodificação dimensionada quando a mesma imagem ocupar áreas diferentes. Compare qualidade visual, tamanho do build e custo de decodificação.
+
+## Layout & Spacing
+
+Os 138 frames consultados têm 390 × 844 no Figma. Em Compose, o conteúdo deve adaptar-se à largura útil do contêiner. A base do sistema usa margens de 16 dp abaixo de 600 dp, 24 dp a partir de 600 dp e prevê barra lateral e colunas a partir de 840 dp. Mantenha formulários e textos corridos com largura de leitura limitada, cerca de 640 dp. O app deve adaptar todas as telas a smartphones e tablets de qualquer tamanho e a dispositivos dobráveis. A distribuição de cada fluxo em janelas redimensionadas e com dobradiça separadora deve ser validada na implementação. [Guia do sistema](https://github.com/victorers1/market/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System/README.md)
+
+## Elevation & Depth
+
+Cards de resumo usam contraste de superfície. O botão de escaneamento sobressai à barra com contorno claro e sombra. O sistema exportado prevê 1 dp para cards elevados, 3 dp para FAB, 6 dp para snackbar e 12 dp para diálogos e painéis elevados.
+
+## Shapes
+
+Use cantos circulares do sistema em inputs, cards e sobreposições. Reserve cápsulas para indicadores, controles circulares e chips conforme a variante. No pagamento, a opção selecionada usa contorno verde e fundo tonal. [Pagamento no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=101-1845)
+
+## Components
+
+| Superfície | Composição visual |
+| --- | --- |
+| Login, cadastro e recuperação | Fotografia e marca na abertura. Formulários com campos rotulados, ações de avanço, indicadores de envio e mensagens junto à entrada quando aplicável. |
+| Scan de entrada | Moldura de câmera, instrução, retorno de leitura e ação de rodapé conforme o estado. |
+| Home | Marca, ícones de ajuda e sino, saudação e localização, card de saldo, lista de compras e barra inferior com scan central. |
+| Catálogo | Busca, categorias em grade, lista de resultados e chamada para sugerir produto. |
+| Compra pelo app | Leitura, lista e total do pedido, cards de escolha de pagamento, QR Pix e comprovante. |
+| Carteira | Card de saldo, cartões mascarados, lista de movimentações e formulários de recarga. |
+| Histórico e perguntas frequentes | Cabeçalho com voltar. Histórico com chips e grupos mensais. Perguntas com busca e acordeões. |
+| Perfil e notificações | Perfil com card de identificação e menu. Notificações com resumo de não lidas, itens agrupados por data e detalhe com imagem opcional. |
+| Erros gerais | Mensagem e ação de recuperação, com tela ou sobreposição de acordo com a variante. |
+| Tutorial | Prévia ilustrada, indicação de etapa, título e explicação, ação “Pular”, indicador de páginas e ação de avanço. |
+
+[Inventário de páginas e estados](EXPERIENCE.md#arquitetura-da-informação) · [Tutorial no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=145-1760)
+
+## Do's and Don'ts
+
+- Use textos e ações com contraste de pelo menos 4,5:1 para texto comum e 3:1 para componentes e indicadores de foco.
+- Valide também os requisitos visuais dos níveis A, AA e AAA aplicáveis da WCAG 2.2 em ambos os temas, incluindo contraste reforçado quando aplicável, foco visível e comunicação independente de cor. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- Preserve área de toque de pelo menos 48 dp, inclusive em ícones compactos.
+- Use os vetores oficiais de marca e as variantes dos ícones correspondentes aos estados.

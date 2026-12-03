@@ -1,0 +1,437 @@
+---
+status: approved
+approvedOn: 2026-12-01
+stepsCompleted: [1, 2, 3]
+inputDocuments:
+  - prds/prd-Pertin-2026-10-28/prd.md
+  - prds/prd-Pertin-2026-10-28/addendum.md
+  - architecture/architecture-Pertin-2026-11-28/stack-tecnica.md
+  - architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md
+  - architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md
+  - architecture/architecture-Pertin-2026-11-28/hospedagem.md
+  - architecture/architecture-Pertin-2026-11-28/monitoramento.md
+  - ux-designs/ux-Pertin-2026-11-05/DESIGN.md
+  - ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md
+scopeDecisions:
+  - "QR impresso e fixo por porta, compra virtual sem foto ou prova de presença e escolha de provedor de pagamento por menor custo efetivo entre os compatíveis."
+  - "2026-12-01 — O PRD final prevalece. A V1 inclui compra virtual durante a visita à quitanda e compra no PDV."
+  - "2026-12-01 — Carteira, recargas e cartões incluídos na V1 pelo responsável pelo produto."
+
+---
+
+# Pertin — preparação dos épicos e histórias
+
+Inventário inicial da V1 para os três produtos integrados: app do morador, PDV físico e backoffice. Os identificadores FR vêm do PRD. As referências CAR registram capacidades de carteira confirmadas para a V1 durante o planejamento. O protótipo Android fornece evidências de UI e testes, inclusive do Scan de entrada. A integração de produção deve ser verificada separadamente para cada história.
+
+## Requisitos funcionais
+
+| ID do PRD | Capacidade |
+|---|---|
+| FR-4.0.1 | Exigir conta e cadastrar o morador associado a condomínio e loja. |
+| FR-4.0.2 | Permitir perfil, catálogo e FAQ durante a análise e restringir entrada e compra conforme a elegibilidade. |
+| FR-4.0.3 | Permitir ao operador aprovar cadastro e liberar o acesso do morador. |
+| FR-4.0.4 | Solicitar exclusão no app, desativar a conta, permitir reversão durante 15 dias e concluir eliminação conforme a política de retenção. |
+| FR-4.0.5 | Apresentar boas-vindas com entrada e criação de conta. |
+| FR-4.0.6 | Autenticar por e-mail e senha numérica no app. |
+| FR-4.0.7 | Lembrar o e-mail e permitir troca de conta. |
+| FR-4.0.8 | Enviar recuperação de senha ao e-mail cadastrado. |
+| FR-4.0.9 | Autenticar operadores no backoffice e restringir operações pelo papel e pelos vínculos. |
+| FR-4.1.1 | Consultar produtos e preços publicados da loja associada. |
+| FR-4.1.2 | Publicar catálogo e preços e disponibilizar as mudanças aos clientes. |
+| FR-4.1.4 | Consultar FAQ do condomínio, mantida pelo operador. |
+| FR-4.2.1 | Autorizar entrada por QR de morador aprovado e registrar visita identificada. Rejeitar QR inválido, desativado ou de outra loja. |
+| FR-4.2.2 | Permitir compra no PDV mesmo quando a pessoa entrou com a porta aberta e sem leitura do QR. |
+| FR-4.2.3 | Permitir saída pelo botão físico. |
+| FR-4.2.4 | Preservar registros de visita mesmo sem compra. |
+| FR-4.3.1 | Iniciar sessão física quando o PDV aceita a primeira leitura de código de barras. |
+| FR-4.3.2 | Registrar itens e quantidades no PDV e apresentar o total para revisão. |
+| FR-4.3.3 | Finalizar no PDV e pagar pelo Pix da maquineta acoplada. |
+| FR-4.3.4 | Disponibilizar comprovante da compra concluída. |
+| FR-4.3.5 | Associar uma transação Pix à compra e, quando houver evidência suficiente, ao morador. Encaminhar casos incertos à revisão operacional. |
+| FR-4.3.6 | Ativar e revogar o PDV por loja e equipamento. |
+| FR-4.3.7 | Ler produtos e montar, revisar ou cancelar o pedido durante a visita pelo app. |
+| FR-4.3.8 | Pagar o pedido presencial pelo app usando saldo ou Pix e compartilhar o comprovante após confirmação. |
+| FR-4.4.1 | Consultar compras próprias e detalhes no app, com filtros Pelo app e No totem. |
+| FR-4.4.2 | Consultar transações das lojas autorizadas no backoffice. |
+| FR-4.4.3 | Atribuir e corrigir dados permitidos de compras no backoffice com evidência e auditoria. |
+| FR-4.4.5 | Permitir relato sobre compra própria e acompanhamento operacional. |
+| FR-4.5.1 | Criar incidentes para revisão operacional. |
+| FR-4.5.3 | Reservar à revisão humana decisões sobre incidentes. |
+| FR-4.5.4 | Comparar manualmente registros de compra com imagens quando houver divergência. |
+| FR-4.7.1 | Enviar sugestão de produto à loja vinculada. |
+| FR-4.7.2 | Avisar sobre produto em falta por item conhecido ou descrição livre. |
+| FR-4.7.3 | Organizar sugestões e avisos por loja e registrar a triagem do operador. |
+| FR-4.8.1 | Configurar e publicar visual e conteúdo white-label por condomínio em um CMS compartilhado. |
+| FR-4.8.4 | Isolar dados e permissões por condomínio. |
+| FR-4.8.5 | Auditar mudanças e publicações do CMS e preservar histórico de versões. |
+
+### Carteira na V1
+
+| ID | Capacidade confirmada |
+|---|---|
+| CAR-01 | Consultar saldo disponível e movimentações da própria carteira. |
+| CAR-02 | Recarregar o saldo por Pix. |
+| CAR-03 | Adicionar e remover cartões e optar por salvar um cartão para outras recargas. |
+| CAR-04 | Recarregar por cartão novo ou salvo e acompanhar o resultado. |
+
+A decomposição em Pix e cartão segue o [fluxo da Carteira no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=103-1673) e o protótipo Android.
+
+## Requisitos não funcionais
+
+- **RNF-01 — Testabilidade e diagnóstico.** Isolar regras de negócio e cálculos monetários, injetar adaptadores substituíveis e controlar a verbosidade de logs por ambiente. Remover credenciais, tokens e dados sensíveis dos logs.
+- **RNF-02 — Acessibilidade e adaptação.** Aplicar WCAG 2.2 AA na web e critérios aplicáveis às interfaces nativas. Considerar critérios AAA aplicáveis nos fluxos financeiros críticos quando viáveis. Validar teclado, foco, leitor de tela, contraste, alvos de toque, escala de fonte e redimensionamento.
+- **RNF-03 — Integridade financeira, segurança e isolamento.** Usar centavos inteiros no BRL, transações ACID e processamento idempotente. Autorizar cada operação no servidor e reforçar o isolamento com RLS. Validar entradas, proteger dados e auditar ações relevantes.
+- **RNF-04 — Compatibilidade e publicações.** Usar API REST versionada e clientes com versão independente. Verificar contratos no CI, ativar funcionalidades conforme capacidades do backend e suportar a transição entre versões maiores. Exibir atualização obrigatória ao retirar o contrato antigo.
+- **RNF-05 — Qualidade e desempenho.** Medir carregamento e interação em dispositivos e condições de rede representativos. Definir orçamentos com base nas medições e usar bibliotecas estáveis suportadas.
+- **RNF-06 — Monitoramento.** Registrar eventos persistentes e exibir saúde dos serviços, último contato de PDVs e revisões pendentes. Alertar sobre indisponibilidade, falhas de backup e cobranças Pix atrasadas. Publicar status externo.
+
+## Requisitos de arquitetura
+
+- Organizar o backend como monólito modular TypeScript/Express, com PostgreSQL e migrações compatíveis. Usar Android nativo para morador e PDV com publicação independente e React/TypeScript para o backoffice.
+- Publicar OpenAPI por versão maior. Gerar clientes Kotlin e TypeScript a partir de uma revisão fixa. Nas alterações incompatíveis, manter o contrato anterior por um mês após o app compatível chegar à loja.
+- Aplicar RLS com credencial de execução sem privilégio de contornar políticas. Separar credenciais por ambiente, usar dados fictícios ou anonimizados em homologação e testar restauração isolada. Após restaurar produção, reconciliar o Pix antes de reativar cobranças.
+- Usar credenciais de operadores individuais, senha temporária com troca obrigatória, permissões vigentes por loja e revogação de sessões. Auditar administração e preservar ao menos um administrador ativo.
+- Vincular a ativação de uso único a tablet e loja. Persistir localmente o carrinho e a revisão antes de exibir a alteração. Recuperar após reinício, sincronizar a última revisão e lidar com repetições, mensagens fora de ordem, cancelamento e inatividade.
+- Finalizar a revisão exibida no PDV. Pedir nova confirmação se o total mudar e recuperar pedido e cobrança após falha ou perda de resposta. Preservar os valores e itens do pedido finalizado e separar confirmação financeira de atribuição.
+- A direção de hospedagem é Cloud Run e Cloud SQL em São Paulo. Dimensionamento, metas de recuperação e retenção serão definidos com dados operacionais.
+
+## Requisitos de UX
+
+- **UX-01 — Referência visual.** Consultar os frames e variantes do Figma antes de implementar UI. Aplicar tokens semânticos, tipografia, ícones e componentes do Pertin em ambos os temas.
+- **UX-02 — Janelas.** Usar classes oficiais do Android e insets. Manter controles fora de dobradiças e preservar etapas, formulários, filtros, seleção e rolagem. Priorizar conteúdo essencial em áreas compactas e validar uma janela compacta e outra expandida.
+- **UX-03 — Assets.** Dimensionar, comprimir, deduplicar e decodificar imagens conforme área útil e densidade. Preservar recorte e nitidez.
+- **UX-04 — Entrada na conta.** Expor a troca de e-mail lembrado, estados de PIN e biometria compatível após autenticação com senha. Mostrar termos e privacidade por abas com carregamento, fallback e nova tentativa.
+- **UX-05 — Scan.** Pedir câmera no contexto, mostrar orientação do QR, indicar registro em andamento e distinguir sucesso, código desconhecido ou desativado, loja incorreta, falha, permissão negada e conta pendente. Após a entrada registrada ou pela opção **A porta está aberta**, abrir o leitor de produtos do app com o pedido vazio.
+- **UX-06 — Catálogo e suporte.** Mostrar categorias, busca, estado vazio, sugestão e aviso de falta. Manter FAQ pesquisável com acordeões e notificações com estado de leitura e destino correspondente.
+- **UX-07 — Compras e atendimento.** Mostrar histórico, detalhe e relato conforme a compra. Distinguir espera, confirmação, expiração, recusa e duplicidade do Pix nos pontos aplicáveis do PDV.
+- **UX-08 — Estados e acessibilidade.** Indicar carregamento, vazio, sucesso e erro por texto e semântica. Bloquear envios repetidos em andamento e preservar dados válidos. Validar leitor de tela, teclado, contraste e texto ampliado.
+- **UX-09 — Perfil e confirmação.** Exibir estados de análise, edição, troca de senha, confirmação de saída e exclusão. No tutorial, preservar indicação de progresso e opção de pular conforme a referência quando essa jornada for priorizada.
+
+## Limites e decisões para revisar no detalhamento
+
+- **Escopo confirmado.** O PRD final prevalece. A V1 inclui a compra virtual no app durante a visita à quitanda (FR-4.3.7 e FR-4.3.8) e a compra no PDV. A compra remota e o início de pedido pelo catálogo ficam fora do escopo.
+- A carteira foi confirmada para a V1. Cartão é meio de **recarga**. O checkout presencial do app descrito no PRD usa saldo ou Pix. A compra no PDV usa Pix na maquineta.
+- A confirmação de pagamento do provedor deve ser requisito para crédito de saldo. Provedor, tokenização, valor mínimo, limites e regras de estorno precisam ser definidos antes de ativar recargas em produção. Os valores e cartões simulados no protótipo servem para testar a UI.
+- O QR da porta é fixo e impresso. Ainda faltam definir seu formato, a interface com a fechadura instalada e os contratos de conciliação do Pix. Isso afeta a preparação de histórias integradas, inclusive de um Scan que já tem UI e testes com repositório local.
+- O nível de acessibilidade requerido para cada fluxo deve ser alinhado entre o PRD e a meta mais ampla descrita em UX. Preserve as exigências aplicáveis do PRD ao escrever os critérios até que essa diferença seja resolvida.
+
+## Épicos propostos e mapa de cobertura
+
+A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX se aplicam conforme o fluxo e devem aparecer nos critérios das histórias correspondentes.
+
+| Épico | Resultado para o usuário | Requisitos |
+|---|---|---|
+| E1 — Conta do morador e aprovação | O morador consegue criar conta, acompanhar a análise e gerenciar o acesso. O operador autorizado decide a aprovação. | FR-4.0.1 a FR-4.0.9 |
+| E2 — Consulta à quitanda | O morador encontra produtos, preços e respostas da loja associada. | FR-4.1.1, FR-4.1.2, FR-4.1.4 |
+| E3 — Acesso e visita | O morador aprovado registra a entrada por QR, pode entrar pela porta aberta e sai pelo botão físico. | FR-4.2.1 a FR-4.2.4 |
+| E4 — Compra no PDV | O morador passa produtos, revisa o pedido, paga por Pix na maquineta e recebe o comprovante quando a compra é atribuída. | FR-4.3.1 a FR-4.3.6 |
+| E5 — Carteira e recargas | O morador consulta saldo e movimentações, gerencia cartões e adiciona crédito por Pix ou cartão. | CAR-01 a CAR-04 |
+| E6 — Compra presencial pelo app | O morador monta o pedido durante a visita, paga por saldo ou Pix e recebe o comprovante. | FR-4.3.7, FR-4.3.8 |
+| E7 — Histórico e atendimento | O morador acompanha compras por canal e relata problemas. O operador consulta e corrige atribuições autorizadas. | FR-4.4.1, FR-4.4.2, FR-4.4.3, FR-4.4.5 |
+| E8 — Operação da loja | O operador acompanha sugestões, avisos de falta e incidentes nas lojas autorizadas. | FR-4.5.1, FR-4.5.3, FR-4.5.4, FR-4.7.1 a FR-4.7.3 |
+| E9 — Publicação por condomínio | O operador publica identidade e conteúdo do próprio ambiente e consulta o histórico dessas mudanças. | FR-4.8.1, FR-4.8.4, FR-4.8.5 |
+
+### Status de entrega da V1
+
+Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que todas as histórias atendem aos critérios de aceite, incluindo as integrações aplicáveis. Os [testes do app Android](https://github.com/victorers1/market/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/_bmad-output/implementation-artifacts/tests/test-summary.md) registram a cobertura do protótipo. Nesta revisão, os nove épicos seguem em aberto.
+
+| Épico | Pendência para concluir |
+|---|---|
+| E1 | Validar o provisionamento e a aprovação no backoffice e o ciclo de exclusão no servidor. |
+| E2 | Validar a publicação de catálogo, preços e FAQ pelo operador e a consulta pelo morador da loja vinculada. |
+| E3 | Validar a autorização com o controlador da porta, a abertura do pedido após a entrada e o encerramento da visita pelo evento de saída. |
+| E4 | Validar o PDV com ativação por loja, recuperação de carrinho, cobrança na maquineta e conciliação. |
+| E5 | Validar recargas com o provedor de pagamentos, incluindo tokenização e crédito único por confirmação. |
+| E6 | Validar o fluxo do pedido durante a visita até o pagamento, a conciliação e o comprovante. |
+| E7 | Validar a consulta por loja, as correções auditadas de atribuição e o atendimento dos relatos pelo operador. |
+| E8 | Validar a fila de sugestões e avisos e a revisão manual de incidentes no backoffice. |
+| E9 | Validar a publicação pelo CMS, o isolamento entre condomínios e a auditoria das mudanças. |
+
+### Sequência e critérios transversais
+
+- **Primeira fatia de integração sugerida:** E1.4 e E1.6 habilitam a aprovação de cadastro. E3.1 leva a entrada por QR do Android ao serviço de autorização e registro de visita. A UI e os testes com repositório local são evidência de protótipo. A aceitação de produção exige validação com o controlador da porta.
+- E6.1 usa os caminhos de entrada de E3.1 e E3.2. E6.2 usa a carteira de E5 no pagamento com saldo. A compra no PDV tem suas próprias histórias de ativação, pedido e Pix em E4.
+- Para histórias com UI, consultar o Figma, usar componentes Pertin e validar tema, estados de erro, semântica acessível, fonte ampliada e janelas compactas e expandidas. Fluxos que dependem de postura precisam de teste da transição em dobrável. Aplicar UX-01 a UX-03 e UX-08 e os requisitos de desempenho e acessibilidade do PRD.
+- Para histórias integradas, definir contratos versionados, estados de falha e verificação de autorização por conta e loja. Para pagamentos, incluir testes de duplicidade, resultado incerto e conciliação. Aplicar RNF-01, RNF-03, RNF-04 e RNF-06 junto ao fluxo correspondente.
+- A preparação da sprint depende dos contratos e validações de cada história. As [propostas para as integrações](research/technical-integracoes-v1-2026-12-01/research.md) registram opções para QR e porta, Pix e cartão, conciliação no PDV e demais decisões operacionais.
+
+## Histórias de usuário
+
+### E1 — Conta do morador e aprovação
+
+#### E1.1 — Criar conta e acompanhar análise
+
+Como novo morador, quero criar minha conta e consultar o que já está disponível para me preparar para usar a quitanda. **FR-4.0.1, FR-4.0.2, FR-4.0.5.**
+
+- **Dado** uma sessão ausente, **quando** abro o app, **então** vejo a marca e as ações Entrar e Ainda não tenho uma conta.
+- **Dado** dados válidos e vínculo confirmado com a loja e o condomínio, **quando** concluo o cadastro, **então** minha conta fica pendente de aprovação.
+- **Dado** uma conta pendente, **quando** uso o app ou tento iniciar uma compra, **então** posso editar perfil, consultar catálogo e FAQ, e o servidor restringe abertura por QR e início de compra.
+
+#### E1.2 — Entrar com PIN e lembrar e-mail
+
+Como morador cadastrado, quero entrar com meu e-mail e PIN para acessar minha conta com segurança. **FR-4.0.6, FR-4.0.7.**
+
+- **Dado** um e-mail com formato válido, **quando** avanço e digito os seis dígitos, **então** o app inicia a autenticação ao último dígito.
+- **Dado** uma credencial incorreta, **quando** tento entrar, **então** vejo um erro genérico, o PIN é limpo e posso corrigir o e-mail.
+- **Dado** um e-mail lembrado, **quando** reabro o app, **então** a etapa de PIN identifica a conta e Trocar descarta o e-mail salvo.
+
+#### E1.3 — Recuperar senha
+
+Como morador, quero solicitar a redefinição do meu PIN para recuperar o acesso. **FR-4.0.8.**
+
+- **Dado** a opção de recuperação na etapa de senha, **quando** confirmo um e-mail válido, **então** vejo a confirmação e posso voltar ao PIN.
+- **Dado** um e-mail cadastrado ou desconhecido, **quando** solicito recuperação, **então** a resposta visível é igual nos dois casos e o link de redefinição é enviado quando houver conta elegível.
+
+#### E1.4 — Provisionar conta e permissões do operador
+
+Como administrador do Pertin, quero provisionar contas de operadores e suas permissões para delegar a operação por loja. **FR-4.0.9.**
+
+- **Dado** uma conta provisionada com senha temporária, **quando** o operador entra pela primeira vez, **então** ele troca a senha antes de acessar funções operacionais.
+- **Dado** uma sessão ativa e mudanças de vínculo ou permissão, **quando** o operador faz nova requisição, **então** o servidor aplica as permissões vigentes e rejeita acesso a lojas não autorizadas.
+- **Dado** uma redefinição de senha ou desativação, **quando** um token anterior tenta operar, **então** o servidor rejeita o acesso e a renovação; a ação administrativa fica auditada sem segredos.
+
+#### E1.5 — Garantir continuidade do acesso administrativo
+
+Como administrador do Pertin, quero manter e recuperar o acesso administrativo para preservar a operação do backoffice. **FR-4.0.9.**
+
+- **Dado** um ambiente ainda não inicializado, **quando** executo a configuração administrativa, **então** o comando cria o primeiro administrador uma única vez.
+- **Dado** uma ou mais contas administrativas ativas, **quando** dois pedidos tentam desativar o último administrador, **então** o sistema preserva ao menos uma conta ativa de forma atômica.
+- **Dado** uma recuperação autorizada no ambiente afetado, **quando** o procedimento cria uma conta individual, **então** a conta é auditada sem a senha temporária e exige troca na primeira entrada.
+
+#### E1.6 — Decidir uma solicitação de cadastro
+
+Como operador autorizado, quero revisar contas pendentes da minha loja para liberar o acesso dos moradores elegíveis. **FR-4.0.3.**
+
+- **Dado** um cadastro pendente da minha loja, **quando** abro a fila e aprovo ou rejeito o cadastro, **então** a decisão é registrada e o morador vê seu novo estado.
+- **Dado** um cadastro aprovado, **quando** o morador volta ao fluxo de entrada, **então** o acesso por QR e a compra pelo app passam a respeitar a aprovação sem exigir novo cadastro.
+- **Dado** um cadastro de loja fora dos meus vínculos, **quando** tento decidir pela UI ou API, **então** a operação é rejeitada.
+
+#### E1.7 — Solicitar ou cancelar a exclusão da conta
+
+Como morador, quero solicitar exclusão e poder revertê-la durante a carência para controlar meus dados. **FR-4.0.4.**
+
+- **Dado** uma conta ativa, **quando** confirmo a solicitação nas configurações, **então** o servidor desativa o uso do mercado e inicia a carência de 15 dias.
+- **Dado** uma exclusão em carência, **quando** autentico e confirmo a reativação, **então** a exclusão é cancelada e o lembrete agendado deixa de ser aplicável.
+- **Dado** uma exclusão ainda pendente, **quando** chegam as últimas 24 horas e depois o prazo final, **então** o serviço envia um único lembrete e, se o pedido permanecer ativo, elimina os dados pessoais e preserva os registros contábeis anonimizados.
+
+### E2 — Consulta à quitanda
+
+#### E2.1 — Consultar catálogo e preços da loja
+
+Como morador autenticado, quero navegar e buscar produtos da loja vinculada para conferir preços antes da visita. **FR-4.1.1.**
+
+- **Dado** uma loja associada com catálogo publicado, **quando** abro o catálogo ou busco um produto, **então** vejo nomes e preços vigentes da loja.
+- **Dado** uma busca sem resultado ou com falha, **quando** o app conclui a consulta, **então** vejo o estado correspondente e posso ajustar a busca ou tentar novamente.
+- **Dado** um produto do catálogo, **quando** abro suas informações, **então** o catálogo permanece informativo, sem reserva, exibição de estoque ou início de compra.
+
+#### E2.2 — Publicar catálogo e preços
+
+Como operador autorizado, quero publicar produtos e preços da minha loja para manter as consultas alinhadas ao preço publicado. **FR-4.1.2.**
+
+- **Dado** um operador autorizado e um catálogo em edição, **quando** publico alterações válidas, **então** o app passa a consultar a versão publicada da mesma loja.
+- **Dado** um rascunho ou uma publicação de outro condomínio, **quando** o morador consulta seu catálogo, **então** os dados retornados pertencem somente à versão publicada da loja vinculada.
+
+#### E2.3 — Consultar e manter perguntas frequentes
+
+Como morador, quero consultar respostas da minha quitanda para resolver dúvidas antes ou durante a visita. **FR-4.1.4.**
+
+- **Dado** uma FAQ publicada, **quando** busco ou expando uma pergunta, **então** vejo a resposta vigente e consigo recolhê-la mantendo o contexto.
+- **Dado** um operador autorizado edita uma resposta, **quando** publica a alteração, **então** os moradores da loja passam a consultar a nova resposta.
+
+#### E2.4 — Acompanhar informações e notificações na Home
+
+Como morador, quero ver as informações mais relevantes da minha conta e abrir notificações para acompanhar o que aconteceu, conforme UX-06.
+
+- **Dado** que tenho saldo e compras recentes, **quando** abro a Home, **então** vejo os resumos disponíveis e posso abrir o histórico completo. Em uma janela compacta, as ações essenciais permanecem visíveis com menos itens simultâneos.
+- **Dado** que recebi uma notificação, **quando** abro sua lista e seleciono o item, **então** vejo o estado de leitura e chego ao conteúdo correspondente.
+
+### E3 — Acesso e visita
+
+#### E3.1 — Autorizar entrada por QR e registrar a visita
+
+Como morador aprovado, quero escanear o QR da porta para entrar na quitanda com a visita registrada. **FR-4.2.1.**
+
+- **Dado** um QR válido da minha loja e uma conta aprovada, **quando** o serviço autoriza a leitura, **então** registra a visita identificada e o app confirma a entrada e abre o pedido vazio.
+- **Dado** um QR inválido, desativado ou de outra loja, ou uma conta pendente, **quando** a tentativa chega ao serviço, **então** a porta não é acionada e o app mostra o resultado correspondente.
+- **Dado** uma falha de serviço ou permissão de câmera, **quando** tento usar o scanner, **então** vejo uma alternativa de recuperação e o app mantém a tentativa distinta de uma entrada autorizada.
+
+#### E3.2 — Entrar pela porta já aberta
+
+Como morador aprovado, quero seguir para a compra com a porta aberta para usar o app ou o PDV sem escanear a porta. **FR-4.2.2.**
+
+- **Dado** uma conta aprovada no fluxo de entrada, **quando** seleciono A porta está aberta, **então** o app abre o pedido vazio da loja associada sem solicitar abertura pelo QR, foto ou outra prova de presença.
+- **Dado** uma entrada sem leitura do QR, **quando** passo o primeiro produto no PDV, **então** a sessão física inicia e a atribuição continua baseada nos dados permitidos do Pix.
+
+#### E3.3 — Sair e registrar o encerramento da visita
+
+Como morador, quero sair usando o botão físico para encerrar a visita com ou sem compra. **FR-4.2.3, FR-4.2.4.**
+
+- **Dado** uma visita ativa, inclusive com pagamento pendente ou sem atribuição, **quando** pressiono o botão físico, **então** a saída é liberada, independentemente do estado financeiro.
+- **Dado** uma visita sem compra concluída atribuída, **quando** o evento de saída encerra a visita, **então** o operador pode consultar a visita sem compra e nenhuma suspeita é criada automaticamente.
+
+### E4 — Compra no PDV
+
+#### E4.1 — Ativar e revogar tablet por loja
+
+Como operador autorizado, quero controlar os tablets da minha loja para impedir o uso de equipamentos sem vínculo válido. **FR-4.3.6.**
+
+- **Dado** um código de uso único gerado para minha loja, **quando** o tablet ativa o PDV, **então** recebe credencial individual e o código não pode ser reutilizado.
+- **Dado** um tablet ativado, **quando** o operador revoga sua credencial, **então** o servidor rejeita novas operações do tablet e preserva pedidos e cobranças já registrados.
+
+#### E4.2 — Montar e recuperar carrinho físico
+
+Como morador na quitanda, quero passar códigos de barras e revisar o pedido para saber o que vou pagar. **FR-4.3.1, FR-4.3.2.**
+
+- **Dado** um PDV ativado aguardando leitura, **quando** o primeiro produto válido é lido, **então** o carrinho recebe um identificador estável e as próximas leituras atualizam itens, quantidades e total.
+- **Dado** um carrinho editado sem conexão, **quando** o tablet reinicia e a conexão volta, **então** o pedido e a revisão pendente são recuperados; reenvios e mensagens fora de ordem não sobrescrevem revisões mais novas.
+- **Dado** um carrinho sem cobrança iniciada, **quando** confirmo cancelamento ou deixo expirar após o aviso de inatividade, **então** o encerramento é gravado e uma revisão anterior não reabre o carrinho.
+
+#### E4.3 — Finalizar pedido e recuperar Pix na maquineta
+
+Como morador na quitanda, quero finalizar e pagar por Pix para concluir a compra no PDV. **FR-4.3.3.**
+
+- **Dado** um pedido revisado e conexão ativa, **quando** finalizo, **então** o servidor cria um único pedido e o PDV gera o Pix na maquineta; se os preços mudaram, vejo o novo total antes da cobrança.
+- **Dado** uma resposta perdida ao finalizar ou iniciar cobrança, **quando** retomo a sessão, **então** o PDV recupera o pedido e o estado da tentativa anterior antes de oferecer uma nova cobrança.
+- **Dado** uma cobrança expirada, cancelada ou confirmada, **quando** consulto seu estado, **então** vejo nova tentativa ou encerramento quando aplicável, e confirmações repetidas não duplicam a compra.
+
+#### E4.4 — Atribuir compra física e disponibilizar comprovante
+
+Como morador, quero receber a confirmação da minha compra física para consultar o que paguei. **FR-4.3.4, FR-4.3.5.**
+
+- **Dado** um Pix confirmado e uma correlação segura com o pedido e minha conta, **quando** o serviço concilia a compra, **então** a transação é vinculada uma única vez e posso consultar o comprovante.
+- **Dado** uma compra paga sem identificação segura, **quando** o provedor confirma a transação, **então** a compra segue para revisão operacional, sem atribuição por proximidade ou ordem temporal.
+- **Dado** uma compra física concluída com opção de envio fiscal, **quando** solicito a nota no PDV, **então** o sistema encaminha a solicitação de envio por e-mail.
+
+### E5 — Carteira e recargas
+
+#### E5.1 — Consultar saldo e extrato
+
+Como morador autenticado, quero consultar meu saldo e minhas movimentações para acompanhar o crédito disponível. **CAR-01.**
+
+- **Dado** que a carteira foi carregada, **quando** abro a tela, **então** vejo o saldo em BRL e o extrato da minha própria conta, com data, valor e identificação de cada lançamento.
+- **Dado** que ainda não tenho movimentações ou que a consulta falhou, **quando** abro o extrato, **então** o app apresenta o estado correspondente e oferece nova tentativa na falha, sem apresentar saldo desconhecido como zero.
+- **Dado** que a V1 restringe recarga a moradores aprovados, **quando** um morador pendente consulta a carteira em um fluxo permitido, **então** vê a restrição da recarga.
+
+#### E5.2 — Adicionar saldo por Pix
+
+Como morador aprovado, quero recarregar por Pix para adicionar crédito à carteira. **CAR-02.**
+
+- **Dado** um valor em centavos que respeita a política de recarga, **quando** escolho Pix, **então** vejo o valor, o QR, a opção de copiar o código e a validade da cobrança.
+- **Dada** uma confirmação do provedor, **quando** a mesma transação é processada ou recebida novamente, **então** existe um único crédito e um único lançamento no extrato.
+- **Dada** uma cobrança expirada ou cancelada, **quando** tento novamente, **então** vejo o estado da tentativa anterior e o serviço verifica seu resultado antes de criar outra cobrança.
+
+#### E5.3 — Gerenciar cartões para recarga
+
+Como morador aprovado, quero adicionar e remover cartões para escolher os meios que posso usar em recargas futuras. **CAR-03.**
+
+- **Dado** um cartão aceito pelo provedor, **quando** escolho salvá-lo, **então** o cartão aparece na lista com dados mascarados e o Pertin conserva somente a referência do provedor e os metadados necessários.
+- **Dado** um cartão salvo, **quando** confirmo sua remoção, **então** ele deixa de ser oferecido em novas recargas. O extrato anterior continua disponível.
+- **Dada** uma falha de validação ou tokenização, **quando** envio o formulário, **então** a interface indica como corrigir ou tentar novamente. O app não persiste nem registra número completo ou código de segurança.
+
+#### E5.4 — Adicionar saldo com cartão
+
+Como morador aprovado, quero recarregar com um cartão novo ou salvo para escolher como pago a recarga. **CAR-04.**
+
+- **Dado** um valor elegível e um cartão selecionado, **quando** confirmo a recarga, **então** vejo o processamento e recebo o resultado confirmado pelo serviço de pagamentos.
+- **Dada** uma recarga aprovada, **quando** a resposta é repetida ou a solicitação é recuperada após uma falha, **então** o saldo recebe apenas um crédito e o extrato tem apenas um lançamento.
+- **Dada** uma recarga recusada ou sem confirmação, **quando** o app mostra o resultado, **então** o saldo permanece sem crédito até que o pagamento seja confirmado. Um cartão novo só fica disponível para recargas futuras se o morador tiver escolhido salvá-lo.
+
+#### Verificação comum às histórias de carteira
+
+- Testar autorização por conta e por status de cadastro, saldos em centavos, confirmações duplicadas e recuperação de falhas.
+- Usar os frames da Carteira no Figma como referência visual e verificar leitura de texto, foco, contraste e ações em janelas compactas e expandidas.
+- Usar confirmação e tokenização de um provedor habilitado em homologação antes de considerar concluída a integração de produção.
+
+### E6 — Compra presencial pelo app
+
+#### E6.1 — Montar o pedido pelo app durante a visita
+
+Como morador aprovado, quero ler os códigos de barras dos produtos no app para revisar minha compra na quitanda. **FR-4.3.7.**
+
+- **Dado** que a entrada foi registrada ou que usei **A porta está aberta**, **quando** inicio a compra pelo app, **então** vejo o leitor de produtos e um pedido vazio da loja da visita.
+- **Dado** um código de barras válido, **quando** o leio, **então** o app atualiza itens, quantidades e total. Se o código for desconhecido, mantém o pedido e informa o erro.
+- **Dado** um pedido vazio, **quando** reviso a compra, **então** o pagamento fica indisponível. Se eu decidir cancelar um pedido em andamento, o app pede confirmação.
+
+#### E6.2 — Pagar o pedido no app com saldo ou Pix
+
+Como morador aprovado, quero pagar meu pedido pelo app para concluir a compra na quitanda. **FR-4.3.8.**
+
+- **Dado** um pedido com produtos, **quando** escolho saldo, **então** o serviço confirma a compra e atualiza o saldo uma única vez se houver crédito suficiente. Se faltar saldo, o app oferece Pix.
+- **Dado** que escolhi Pix, **quando** inicio a cobrança, **então** vejo o valor, o QR, o código copia e cola e a validade de 10 minutos. Se expirar, posso gerar outro código para o mesmo pedido.
+- **Dado** um Pix ainda válido, **quando** troco a forma de pagamento, **então** o app avisa que o código continua válido até expirar. Apenas a primeira confirmação conclui a compra, e qualquer pagamento posterior é registrado para conciliação.
+
+#### E6.3 — Consultar o comprovante da compra pelo app
+
+Como morador, quero consultar e compartilhar o comprovante para conferir o que paguei. **FR-4.3.8 e FR-4.4.1.**
+
+- **Dada** uma compra paga, **quando** o serviço confirma a transação, **então** vejo o resumo, posso consultar e compartilhar o comprovante e recebo a orientação de saída pelo botão físico.
+- **Dada** uma compra confirmada pelo app, **quando** consulto o histórico da minha conta, **então** encontro essa compra no filtro **Pelo app**. Os pedidos pendentes ficam fora das compras concluídas.
+
+### E7 — Histórico e atendimento
+
+#### E7.1 — Consultar compras próprias por canal
+
+Como morador, quero filtrar e consultar minhas compras para conferir os detalhes de cada pagamento. **FR-4.4.1.**
+
+- **Dado** compras concluídas no app e no PDV, **quando** uso os filtros Pelo app e No totem, **então** vejo apenas as compras da minha conta no canal escolhido, com acesso a data, loja, total e itens.
+- **Dado** um pedido pendente, cancelado, recusado ou pago no PDV sem atribuição, **quando** consulto compras concluídas, **então** o pedido fica fora da lista.
+
+#### E7.2 — Pesquisar transações por loja
+
+Como operador autorizado, quero filtrar transações das minhas lojas para encontrar compras para suporte e conciliação. **FR-4.4.2.**
+
+- **Dado** acesso autorizado e transações registradas, **quando** busco por loja, morador, data, identificador ou status, **então** recebo apenas as compras das lojas e dos filtros autorizados.
+- **Dado** uma loja sem vínculo de acesso, **quando** tento consultar diretamente sua transação, **então** o backend rejeita o acesso.
+
+#### E7.3 — Corrigir atribuição e dados operacionais da compra
+
+Como operador autorizado, quero corrigir uma compra com evidência para associar o pagamento ao morador certo. **FR-4.4.3.**
+
+- **Dado** uma compra paga e evidência de correlação com conta no mesmo condomínio, **quando** confirmo a atribuição com motivo, **então** o vínculo atualiza o histórico da conta correta e o servidor audita os valores anteriores e novos.
+- **Dado** uma compra finalizada, **quando** tento alterar produtos, quantidade, preço unitário ou total, **então** a operação é rejeitada.
+
+#### E7.4 — Enviar e acompanhar relato de compra
+
+Como morador, quero reportar um problema no detalhe da minha compra para acompanhar o atendimento. **FR-4.4.5.**
+
+- **Dado** uma compra minha, **quando** envio a descrição do problema, **então** o relato fica vinculado à compra e o detalhe confirma o envio e mostra o andamento.
+- **Dado** um relato recebido, **quando** um operador da loja autorizado atualiza o atendimento, **então** o sistema registra operador, motivo e data, preserva a descrição original e o registro financeiro.
+
+### E8 — Operação da loja
+
+#### E8.1 — Sugerir produto ou avisar falta
+
+Como morador, quero enviar sugestões e avisos para minha loja para ajudar o operador a revisar a oferta. **FR-4.7.1, FR-4.7.2.**
+
+- **Dado** uma conta vinculada à loja, **quando** envio sugestão com dados do produto ou aviso por item conhecido ou descrição livre, **então** a solicitação aparece na fila da loja e o app confirma o envio.
+- **Dado** um aviso de falta recebido, **quando** consulto o catálogo, **então** preço e estoque publicado só mudam após ação autorizada do operador.
+
+#### E8.2 — Organizar e responder à fila de sugestões
+
+Como operador, quero revisar e agrupar sugestões e faltas para priorizar melhorias da loja. **FR-4.7.3.**
+
+- **Dado** uma fila de loja autorizada, **quando** abro os itens recebidos, **então** vejo a ordem de recebimento e posso agrupar duplicatas e registrar decisão e justificativa.
+- **Dado** uma sugestão agrupada, **quando** um morador acompanha sua solicitação, **então** o sistema não expõe quem mais sugeriu o produto nem cria votação pública.
+
+#### E8.3 — Abrir e revisar incidentes manualmente
+
+Como operador autorizado, quero revisar registros e imagens de um incidente para registrar uma conclusão fundamentada. **FR-4.5.1, FR-4.5.3, FR-4.5.4.**
+
+- **Dado** um contexto operacional da minha loja, **quando** inicio uma revisão manual, **então** o incidente fica Aguardando revisão sem acusação ou suspensão automática.
+- **Dado** um incidente em revisão, **quando** comparo compras, quantidades, valores e o intervalo autorizado da gravação, **então** posso registrar notas, evidência e uma conclusão humana justificada.
+
+### E9 — Publicação por condomínio
+
+#### E9.1 — Configurar e publicar identidade e conteúdo
+
+Como operador autorizado, quero publicar a identidade e o conteúdo do meu condomínio para personalizar a experiência dos moradores. **FR-4.8.1.**
+
+- **Dado** um ambiente autorizado, **quando** edito visual, textos ou conteúdo no CMS, **então** o rascunho é preservado até a publicação.
+- **Dado** uma publicação válida, **quando** o morador da loja abre o app, **então** as configurações publicadas são aplicadas à sua conta na base compartilhada.
+
+#### E9.2 — Isolar administração e auditar publicação
+
+Como administrador autorizado, quero acompanhar mudanças por condomínio para rastrear erros e manter as operações isoladas. **FR-4.8.4, FR-4.8.5.**
+
+- **Dado** uma conta sem autorização para um condomínio, **quando** tenta acessar dados, imagens, configuração ou publicação dele, **então** as consultas e alterações são negadas pelo servidor.
+- **Dado** uma configuração publicada por operador autorizado, **quando** consulto a auditoria, **então** vejo autor, condomínio, data, ação e valores anterior e novo, vinculados à publicação.

@@ -1,0 +1,100 @@
+---
+title: "Adendo: PRD Pertin"
+status: draft
+created: 2026-10-28
+updated: 2026-12-01
+---
+
+## Entradas confirmadas do produto
+
+- Catálogo e preços são somente informativos fora do mercado.
+- O morador é criado já associado ao condomínio e à loja correspondente, sem seleção manual na consulta inicial.
+- O morador escaneia os produtos em um Ponto de Venda físico já instalado.
+- O Ponto de Venda existente escaneia produtos e a maquineta acoplada processa o pagamento por Pix.
+- O app Android apresenta o histórico de compras do morador.
+- A V1 também oferece compra virtual pelo app durante a visita à quitanda, com leitura de produtos e pagamento por saldo ou Pix. O [PRD final](prd.md) prevalece em caso de divergência.
+- Operadores comparam manualmente registros de compras e imagens das câmeras ao investigar suspeitas de furto.
+- O morador pode sugerir novos produtos ou informar produtos em falta na loja associada à sua conta.
+
+## Funcionalidades futuras
+
+Funcionalidades de interação social entre moradores serão avaliadas em uma versão posterior ao MVP 1.
+
+## Sugestões e avisos de falta
+
+- Uma sugestão pode conter nome, marca, apresentação, categoria e comentário opcional.
+- Um aviso de falta deve se referir ao produto conhecido ou permitir descrição livre quando não houver correspondência exata.
+- O operador recebe os dados agrupados por loja e pode atualizar status ou registrar ação manual.
+- O relatório não deve afirmar automaticamente que o produto está ou não está disponível.
+- Um aviso não altera o catálogo nem estoque sem uma ação explícita do operador.
+- A V1 não inclui votação pública nem ranking de sugestões entre moradores.
+
+## Detalhes técnicos e decisões em aberto
+
+- Fornecedor, SDK ou API e esquema de eventos do Ponto de Venda.
+- Fornecedor da câmera e API usada apenas para investigação humana de incidentes.
+- QR de entrada fixo, impresso na frente da porta, sem prova de presença. Falta identificar o equipamento instalado que recebe o comando de destravar e sua interface de integração.
+- Selecionar o provedor de Pix e cartão de menor custo efetivo entre os que suportam recargas e cartões salvos.
+- Semântica de status, eventos e webhooks da transação Pix.
+- Dados permitidos da transação Pix disponíveis para identificar e correlacionar o pagador com o cadastro do morador.
+- Modelo de perfis para administradores, supervisores e revisores do operador.
+- Classificação e retenção de imagens e históricos de compras.
+
+## Identificação da compra no Ponto de Venda pelo Pix
+
+No Ponto de Venda, a compra começa pela primeira leitura de código de barras no Ponto de Venda. Não há QR code próprio do Ponto de Venda nem reconhecimento facial nesse fluxo.
+
+Decisões confirmadas:
+
+- A primeira leitura inicia uma Sessão de compra física associada ao equipamento e ao pedido físico.
+- O morador passa os produtos, pressiona o botão de finalizar pedido e inicia o pagamento na maquineta acoplada.
+- A maquineta apresenta o QR code Pix da transação e processa o pagamento como uma maquineta convencional.
+- Os dados permitidos da transação Pix são usados para identificar o pagador, como CPF, chave Pix ou token fornecido pela infraestrutura.
+- A transação é vinculada uma única vez à compra correspondente e ao histórico seguro do morador.
+- Pagamentos sem correlação segura permanecem não atribuídos para revisão operacional.
+- A saída ocorre por um botão físico instalado na porta ou próximo a ela; não há QR code, aplicativo ou reconhecimento facial na saída.
+
+Riscos que precisam ser decididos:
+
+- Formato final do identificador Pix disponível pela maquineta e mecanismo de correlação com o cadastro.
+- Regras de privacidade, tokenização, retenção mínima e LGPD para os dados usados na atribuição.
+- Comportamento para Pix recusado, cancelado, expirado ou incompleto.
+- Tratamento de falha de rede entre app, Ponto de Venda, maquineta e serviço.
+- Proteção contra duplicidade, cobrança, reprocessamento ou transações simultâneas em equipamentos próximos.
+- Correção manual pelo operador de uma transação não atribuída.
+
+Alternativas rejeitadas:
+
+- Exigir QR code impresso ou escaneado pelo app para iniciar o pedido.
+- Usar reconhecimento facial no Ponto de Venda.
+- Iniciar a compra pela entrada ou pelo momento do pagamento.
+- Atribuir pela ordem temporal ou pela proximidade do morador ao equipamento.
+- Bloquear a saída ou aplicar sanções por uma transação não atribuída.
+
+## Compra no Ponto de Venda
+
+- O morador entra no mercado por qualquer meio disponível, inclusive porta aberta ou QR de entrada.
+- O morador pega os produtos e passa cada código de barras no Ponto de Venda.
+- O Ponto de Venda inicia o pedido com a primeira leitura e aguarda o botão de finalização.
+- A maquineta acoplada apresenta o QR Pix para pagamento.
+- Após o pagamento, a compra é atribuída pelos dados permitidos da transação Pix.
+- O morador sai apertando o botão físico de saída.
+- O Ponto de Venda físico já instalado escaneia os produtos; a maquineta existente processa Pix.
+
+## White-label e CMS
+
+- A plataforma vende o mesmo app Android como uma solução white-label para clientes e condomínios diferentes.
+- Cada cliente é representado por um Tenant com identidade visual, usuários, loja, catálogo e conteúdo próprios.
+- O CMS controla cores, logotipo, imagens, textos, catálogo, nomes de produtos, preços e perguntas frequentes.
+- Publicações são separadas por Tenant; uma alteração não é propagada para outros clientes sem ação explícita.
+- Administradores só podem visualizar, editar ou publicar recursos dentro dos Tenants autorizados.
+- O conteúdo usa estados de rascunho, publicado e desativado, com histórico de versões.
+- Customizações exclusivas de fluxo não serão implementadas por versões separadas na V1.
+
+Decisões em aberto:
+
+- Quem administra globalmente os Tenants: Pertin, operador ou ambos.
+- Quais perfis podem alterar visual, catálogo, preço e FAQ.
+- Se exigirá aprovação em dois níveis para publicar preços ou identidade visual.
+- Limites de arquivos, imagens, textos, versões e tamanho por Tenant.
+- Estratégia de pré-visualização antes da publicação.
