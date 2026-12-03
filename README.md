@@ -2,7 +2,7 @@
 
 Este repositório é a fonte oficial dos artefatos de planejamento do produto Pertin. Android, PDV e backoffice compartilham requisitos, regras de negócio, arquitetura e épicos. Cada aplicação inclui este repositório como submódulo em `_bmad-output/planning-artifacts`.
 
-O [design system](design-system/README.md) também é compartilhado: tokens, estilos, ícones, logos, guias e protótipos de referência. O pacote exportado foi preservado integralmente; as implementações de produção ficam nas aplicações. As convenções Android do pacote precisam de adaptação explícita para a web.
+O [design system](design-system/README.md) também é compartilhado: diretrizes, especificações de componentes e tokens de referência. Imagens, ícones SVG, fontes, folhas de estilo, bundles e protótipos executáveis ficam em cada aplicação que os utiliza. O pacote Android permanece integralmente no repositório Android; o backoffice manterá seus próprios assets. Os builds não devem depender de assets deste submódulo. As convenções Android do pacote precisam de adaptação explícita para a web.
 
 ## Fontes oficiais
 
@@ -103,4 +103,4 @@ Pipelines que precisam consultar o planejamento devem fazer checkout dos submód
 
 Os artefatos foram extraídos de `victorers1/market`, a partir da árvore de trabalho de 2026-12-03, cujo HEAD era `d72194a90219550e5643733a90dbea4fdca5f1a8`. A extração inclui as alterações locais do PRD, do complemento e dos épicos, além da pesquisa ainda não versionada. Arquivos `.memlog.md` foram preservados. O histórico anterior continua no repositório Android.
 
-Referências a testes Android apontam para aquele commit do repositório Android. Os tokens e demais arquivos do design system foram migrados integralmente de `Pertin - Design System/` para `design-system/`, neste repositório. O empacotamento Android passa a ler essa fonte compartilhada. A referência antiga ao inventário `pertin-inventario-impacto-android.md` não tinha arquivo correspondente na origem e foi registrada como indisponível na documentação de experiência.
+Referências a testes Android apontam para aquele commit do repositório Android. As diretrizes e os tokens de referência do design system foram extraídos de `Pertin - Design System/` para `design-system/`, neste repositório. O pacote completo e os assets utilizados pelo Android permanecem no repositório Android, com o caminho original de empacotamento. Mudanças de tokens aprovadas precisam ser aplicadas e validadas em cada plataforma; a inclusão do submódulo não atualiza automaticamente os temas e assets das aplicações. A referência antiga ao inventário `pertin-inventario-impacto-android.md` não tinha arquivo correspondente na origem e foi registrada como indisponível na documentação de experiência.

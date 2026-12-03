@@ -1,5 +1,7 @@
 # Pertin
 
+> Esta pasta compartilha a documentação e os tokens de referência. SVGs, CSS, bundles e previews citados no guia pertencem ao pacote de implementação de cada aplicação. O pacote original Android está em [Pertin - Design System](https://github.com/victorers1/market/tree/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System). As medidas e convenções Android descritas abaixo precisam de adaptação explícita para a web.
+
 Pertin é o design system do app Pertin — autoatendimento para quitandas e pontos de conveniência dentro do condomínio. Construído a partir do **brandbook Pertin** (cores, tipografia, voz e personalidade) sobre a base do Lumen: dimensões Android (dp, sp, 48dp de toque), cantos contínuos estilo iOS e ícones arredondados.
 
 **Essência:** conveniência de perto. Use como filtro: se uma decisão deixa a experiência mais distante, complicada ou impessoal, ela não reforça a Pertin.
