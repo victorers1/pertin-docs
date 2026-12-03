@@ -133,7 +133,7 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 
 ### Status de entrega da V1
 
-Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que todas as histórias atendem aos critérios de aceite, incluindo as integrações aplicáveis. Os [testes do app Android](https://github.com/victorers1/market/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/_bmad-output/implementation-artifacts/tests/test-summary.md) registram a cobertura do protótipo. Nesta revisão, os nove épicos seguem em aberto.
+Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que todas as histórias atendem aos critérios de aceite, incluindo as integrações aplicáveis. Os [testes do app Android](https://github.com/victorers1/pertin-android/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/_bmad-output/implementation-artifacts/tests/test-summary.md) registram a cobertura do protótipo. Nesta revisão, os nove épicos seguem em aberto.
 
 | Épico | Pendência para concluir |
 |---|---|

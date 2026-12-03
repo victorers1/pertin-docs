@@ -23,7 +23,7 @@ A instalação BMAD (`_bmad/` e skills), o código, o acompanhamento de sprint, 
 Cada desenvolvedor precisa de acesso ao repositório da aplicação e a `victorers1/pertin-docs`. Exemplos:
 
 ```bash
-git clone --recurse-submodules git@github.com:victorers1/market.git app
+git clone --recurse-submodules git@github.com:victorers1/pertin-android.git app
 git clone --recurse-submodules git@github.com:victorers1/pertin-backoffice.git backoffice
 ```
 
