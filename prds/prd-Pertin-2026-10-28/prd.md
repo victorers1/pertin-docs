@@ -2,7 +2,7 @@
 title: "PRD: Pertin — Mini-Mercado Autônomo Condominial"
 status: final
 created: 2026-10-28
-updated: 2026-12-01
+updated: 2026-12-12
 ---
 
 ## 1. Visão
@@ -502,7 +502,7 @@ Devolução de produtos está fora do escopo do produto. A possibilidade de reem
 
 - Represente valores em unidades monetárias inteiras, usando centavos para BRL. Use aritmética inteira de ponta a ponta, com arredondamento explícito onde houver divisão ou conversão.
 - Use transações ACID para gravar alterações financeiras que devam ocorrer juntas. Valide que reenvios, eventos duplicados e falhas parciais preservem a consistência de pedidos, pagamentos e saldos.
-- Valide autenticação e autorização no servidor. Restrinja o acesso conforme papel, condomínio e vínculo com a conta ou recurso. O desenho da persistência deve contemplar políticas de acesso por linha (RLS) como camada adicional de isolamento.
+- Valide autenticação e autorização no servidor. Restrinja o acesso conforme papel, condomínio e vínculo com a conta ou recurso. Na persistência MySQL adotada, o isolamento combina identidade e permissões recompostas por requisição, filtros de escopo em todas as operações, chaves estrangeiras compostas, privilégios mínimos por tabela e testes de acesso entre lojas e contas. Essa decisão substitui a premissa anterior de RLS, conforme a [arquitetura oficial](../../architecture/architecture-Pertin-2026-11-28/stack-tecnica.md#isolamento-no-mysql).
 - Valide entradas e eventos de integração, proteja credenciais e dados em trânsito e mantenha trilha de auditoria para ações financeiras e administrativas relevantes.
 
 ### RNF-04 · Compatibilidade e publicações independentes

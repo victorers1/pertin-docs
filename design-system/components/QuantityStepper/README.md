@@ -8,7 +8,7 @@ Dois `IconButton` `standard` `sm` (40dp, ícone 20dp `text-muted`) com o número
 ## Estados
 | Quantidade | Botão da esquerda |
 | --- | --- |
-| 1 unidade | lixeira: remove o item |
+| 1 unidade | lixeira em `danger` (`IconButton` `tone="danger"`): remove o item |
 | várias | menos: diminui 1 |
 
 ## Props

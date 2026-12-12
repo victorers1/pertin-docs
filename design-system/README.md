@@ -1,8 +1,15 @@
 # Pertin
 
-> Esta pasta compartilha a documentação e os tokens de referência. SVGs, CSS, bundles e previews citados no guia pertencem ao pacote de implementação de cada aplicação. O pacote original Android está em [Pertin - Design System](https://github.com/victorers1/pertin-android/tree/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System). As medidas e convenções Android descritas abaixo precisam de adaptação explícita para a web.
+Esta é a documentação oficial do design system compartilhado pelo Android e pelo backoffice. Diretrizes, componentes, contratos e tokens de referência são mantidos somente nesta pasta. Os arquivos de `pertin-design` são artefatos do Claude usados para revisão e atualização, com origem e diferenças registradas no [changelog](CHANGELOG.md).
 
-Pertin é o design system do app Pertin — autoatendimento para quitandas e pontos de conveniência dentro do condomínio. Construído a partir do **brandbook Pertin** (cores, tipografia, voz e personalidade) sobre a base do Lumen: dimensões Android (dp, sp, 48dp de toque), cantos contínuos estilo iOS e ícones arredondados.
+- [Contrato visual](DESIGN.md): composição das telas, adaptação e acessibilidade.
+- [Tokens oficiais](tokens.json) e [catálogo de tokens](api/tokens.md).
+- [Guia Android](android.md) e [índice de componentes](components/README.md).
+- [Padrão de compra pelo app](patterns/compra.md): composição e estados do fluxo de compra.
+
+SVGs, fontes, CSS, bundles e previews usados em execução permanecem nas aplicações. O pacote Android de origem está registrado nesta [revisão histórica](https://github.com/victorers1/pertin-android/tree/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System). Seus recursos locais precisam ser atualizados explicitamente a partir das decisões oficiais; esta revisão documental não altera a UI em execução. As medidas Android exigem adaptação explícita para a web.
+
+Pertin é o design system do app Pertin — autoatendimento para quitandas e pontos de conveniência dentro do condomínio. Construído a partir do **brandbook Pertin** (cores, tipografia, voz e personalidade) sobre a base do Lumen: dimensões Android (dp, sp, 48dp de toque), cantos circulares e ícones arredondados.
 
 **Essência:** conveniência de perto. Use como filtro: se uma decisão deixa a experiência mais distante, complicada ou impessoal, ela não reforça a Pertin.
 
@@ -50,14 +57,14 @@ Não estão no brandbook e foram derivados da marca: tons de hover/pressed, `bor
 
 - **Status:** sucesso = Verde Pertin; erro = terracota `#9A3B2E` (o vermelho do “Em vez de” no brandbook); aviso = âmbar quente `#8A5A00`.
 - **Tema escuro:** superfícies grafite-esverdeadas (`#141813` → `#20251F` → `#2A3029`), texto bege, e um verde mais claro (`#4C9A63`) no lugar do Verde Pertin para manter contraste sobre fundo escuro. Lima não muda.
-- **Claro · fundo branco** (`data-theme="branco"`): igual ao Claro, com `bg` branco (`#FFFFFF`). É o tema das telas do app. Campos, botões secondary, chips, checkbox, bottom sheet e app bar usam `bg` e ficam brancos. Cards que precisam continuar bege usam `bege` direto (`#F4F1E9`). No Figma é o modo "Claro · fundo branco" da coleção Cor, aplicado no frame da tela.
+- **Claro · fundo branco** (`data-theme="branco"`): igual ao Claro, com `bg` branco (`#FFFFFF`). É o tema das telas do app. Campos, botões secondary, chips, checkbox, bottom sheet e app bar usam `bg` e ficam brancos. Cards que precisam continuar bege usam `bege` direto (`#F4F1E9`). No artefato de origem, esse tema é aplicado ao contêiner da tela. O tema escuro continua obrigatório na implementação.
 
 ## Tipografia
 
 *Expressão na marca. Clareza na experiência.*
 
 - **Fredoka** — títulos e números de destaque (display, headline). Arredondada e expressiva. Pesos 600 e 700.
-- **Inter** — texto e interface (body, label): descrições, preços, botões e navegação. Neutra e funcional. Pesos 400, 500 e 600.
+- **Inter** — texto e interface (body, label): descrições, preços, botões e navegação. Neutra e funcional. Pesos 400, 500 e 600; peso 700 para seleções e bandeiras de cartão.
 
 Tamanhos em **sp** — respeitam a escala de fonte do usuário; teste a 200%.
 
@@ -74,6 +81,10 @@ Tamanhos em **sp** — respeitam a escala de fonte do usuário; teste a 200%.
 | `label-lg` | Inter | 14 / 20 | 600 | Botões, tabs |
 | `label-md` | Inter | 12 / 16 | 500 | Labels, chips, navigation bar |
 | `label-sm` | Inter | 11 / 16 | 500 | Badges, overlines |
+| `option-title` | Inter | 16 / 24 | 600 | CategoryItem, CalloutCard, Accordion e preço do ProductCard |
+| `selection-title` | Inter | 16 / 24 | 500 | OptionCard e PaymentOption não selecionados |
+| `selection-title-active` | Inter | 16 / 24 | 700 | OptionCard e PaymentOption selecionados |
+| `card-brand` | Inter | 10 / 12 | 700 | Nome curto de bandeira no CardBrand |
 
 Preços e quantidades em Inter com números tabulares (`font-variant-numeric: tabular-nums` / `fontFeatureSettings = "tnum"`). O logotipo é vetorizado — nunca recrie em Fredoka.
 
@@ -89,7 +100,7 @@ Grid de **4dp** (`space-1` = 4 … `space-16` = 64).
 
 ## Raios e cantos
 
-Cantos circulares, com **os mesmos valores no código, no Figma e no Android**. O Figma não desenha o canto contínuo (squircle) do CSS, então o sistema usa arco circular em todos os lugares: o que está no Figma é exatamente o que vai para o app.
+Cantos circulares, com os mesmos valores na especificação oficial, na web e no Android. Use arco circular em todas as plataformas, sem squircle.
 
 | Token | Valor | Uso |
 | --- | --- | --- |
@@ -101,7 +112,7 @@ Cantos circulares, com **os mesmos valores no código, no Figma e no Android**. 
 | `radius-2xl` | 18 | Bottom sheet, molduras de tela |
 | `radius-full` | 9999 | Cápsulas: switch, avatar, icon button, badge, nav indicator |
 
-- **Sem suavização:** no Figma, *Corner smoothing* 0% em todo retângulo com raio. Na web, `border-radius` simples (sem `corner-shape`). No Android, `RoundedCornerShape` — veja a seção Android.
+- **Sem suavização:** em arquivos de design, use *Corner smoothing* 0% em todo retângulo com raio. Na web, `border-radius` simples (sem `corner-shape`). No Android, `RoundedCornerShape` — veja a seção Android.
 - **Concêntricos:** elemento dentro de outro usa raio interno = raio externo − padding (ex.: card 11 com padding 8 → miniatura interna 3–4, use `radius-xs`).
 
 ## Elevação
@@ -144,7 +155,7 @@ Todo componente interativo implementa os mesmos estados:
 Duas categorias: **Geral** (40, com `help` para ajuda e FAQ) e **Compras** (24 — carrinho, cesta, sacola, loja, etiqueta, desconto, cupom, nota, código de barras, scan, QR, cartão, dinheiro, carteira, pacote, entrega, presente, fruta, laticínios, balança). Tamanhos `icon-sm` 16 · `icon-md` 20 · `icon-lg` 24. Ícones de ação pequenos lado a lado (ajuda, notificações no topo) usam todos `IconButton` `standard`, na mesma cor e tamanho. Cada SVG é um único path em `currentColor`: no Android importe como Vector Drawable e aplique `tint`. Arquivos em **Assets › Icons-Outline / Icons-Filled**; o componente `Icon` traz o mesmo conjunto.
 
 ## Logo
-Os arquivos do brandbook estão em **Assets › Logos**: logo positiva (verde, porta lima, sobre bege), símbolo positivo e símbolo negativo (branco, porta lima, sobre Verde Pertin). O ícone do app é o símbolo negativo sobre Verde Pertin, com cantos contínuos.
+Os arquivos do brandbook estão em **Assets › Logos**: logo positiva (verde, porta lima, sobre bege), símbolo positivo e símbolo negativo (branco, porta lima, sobre Verde Pertin). O ícone do app é o símbolo negativo sobre Verde Pertin, com cantos circulares.
 
 ## Voz e textos (pt-BR)
 
@@ -167,6 +178,11 @@ Exemplos: “Encontre o que precisa por aqui.” · “Adicione ao carrinho.” 
 Sentence case em botões, títulos e tabs. Valores `R$ 12,90`, datas `5 de dez.`, horas `14h30`.
 
 ## Componentes
-Ações: Button (inclui `accent` em Lima), IconButton, Fab · Entradas: TextField, Checkbox, Radio/RadioGroup, Switch, Chip · Exibição: Badge, Avatar, Card, ListItem, Progress · Navegação: TopAppBar, NavigationBar, Tabs · Feedback: Alert, Snackbar, Dialog, BottomSheet · Iconografia: Icon.
 
-Os componentes vivem em `components/bundle.js` como `window.Pertin` (React 18) para protótipos web; a seção **Android (Jetpack Compose)** traz o mesmo sistema em Kotlin, pronto para o `Theme.kt` do app.
+O [índice de componentes](components/README.md) reúne anatomia, estados, props e regras. Ações: Button, IconButton e Fab; entradas: TextField, Checkbox, Radio/RadioGroup, Switch e Chip; navegação: TopAppBar, NavigationBar e Tabs; feedback: Alert, Snackbar, Dialog e BottomSheet; padrões do app incluem CartItem, QuantityStepper, ProductCard, OptionCard, PaymentOption, CardBrand, CategoryItem, CalloutCard e PageIndicator.
+
+Seleção em OptionCard e PaymentOption usa borda, fundo, cor de conteúdo e peso do título: 500 em repouso e 700 quando selecionado, sem radio ou check desenhado. Preserve semântica de seleção e anúncio do estado em leitores de tela; teclado e toque devem permitir a mesma escolha.
+
+Nomes de produto em listas e carrinho ocupam uma linha com reticências; preserve o nome completo para tecnologias assistivas. A lixeira de remoção usa IconButton com `tone="danger"` e rótulo que identifica o item. Bandeiras de cartão usam CardBrand, sem inventar crédito/débito. Categorias usam CategoryItem, sugestões usam CalloutCard e o tutorial usa PageIndicator.
+
+O bundle React do Claude é uma implementação de referência para revisar o contrato. Adapte o comportamento aos componentes nativos de cada plataforma; o [guia Android](android.md) descreve a tradução para Compose. Não faça o build consumir arquivos de `pertin-docs` ou `pertin-design` diretamente.

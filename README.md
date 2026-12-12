@@ -1,91 +1,52 @@
 # Pertin Docs
 
-Documentação compartilhada do Pertin. Android e backoffice usam este repositório como **submódulo Git**: um repositório dentro de outro.
+Repositório oficial de toda documentação BMAD do Pertin: requisitos, arquitetura, UX, histórias e registros de implementação. Toda documentação de design system fica em [design-system](design-system/README.md).
 
-Nas duas aplicações, essa pasta é `_bmad-output/planning-artifacts`. Cada aplicação guarda uma referência a um commit específico de `pertin-docs`. Por isso, publicar uma alteração aqui **não atualiza automaticamente as aplicações**: é preciso atualizar e salvar essa referência em cada uma.
+## Organização
 
-Para os passos abaixo, tenha uma chave SSH configurada no GitHub, com acesso aos repositórios privados envolvidos.
+- [prds](prds/): requisitos e decisões de produto.
+- [epics.md](epics.md): épicos, histórias e critérios de aceite.
+- [architecture](architecture/): decisões técnicas compartilhadas.
+- [ux-designs](ux-designs/): jornadas e experiência do produto.
+- [design-system](design-system/README.md): guia, contrato visual, componentes, APIs e tokens oficiais.
+- [platforms](platforms/README.md): complementos e registros de implementação de cada plataforma.
+- [_bmad](_bmad/): instalação BMAD centralizada; as integrações de skills ficam em `.agents/` e `.claude/`.
 
-## 1. Clonar
+`pertin-design` guarda os artefatos de origem do Claude. Eles servem para comparar e atualizar o design system oficial; as diferenças incorporadas estão no [changelog](design-system/CHANGELOG.md). Código, assets de execução, bundles e relatórios gerados permanecem nas aplicações.
 
-**Para trabalhar só na documentação**, faça um clone separado:
+## Clonar e atualizar
+
+Na pasta que contém os repositórios do Pertin, clone a documentação como repositório independente:
 
 ```bash
-git clone git@github.com:victorers1/pertin-docs.git
-cd pertin-docs
+git clone git@github.com:victorers1/pertin-docs.git pertin-docs
 ```
 
-**Para trabalhar em uma aplicação com a documentação incluída**, escolha o repositório desejado:
+Mantenha `app/`, `backoffice/` e `pertin-docs/` lado a lado. Android e backoffice consultam este clone, sem submódulos nem cópias internas da documentação. A documentação não precisa de build ou servidor.
+
+Dentro de `pertin-docs`, com suas alterações locais salvas:
 
 ```bash
-# Android
-git clone --recurse-submodules git@github.com:victorers1/pertin-android.git app
-
-# Backoffice
-git clone --recurse-submodules git@github.com:victorers1/pertin-backoffice.git backoffice
-```
-
-A opção `--recurse-submodules` também baixa a documentação. Se você já clonou a aplicação sem essa opção, entre na pasta dela e execute:
-
-```bash
-git submodule update --init --recursive
-```
-
-Os arquivos estarão em `_bmad-output/planning-artifacts`.
-
-## 2. Atualizar a documentação
-
-Abra a pasta na sua IDE e altere como um repositório normal. Dentro dele, atualize `main` e crie uma branch para sua alteração:
-
-```bash
-git checkout main
+git switch main
 git pull --ff-only
-git checkout -b docs/ajuste-planejamento
+git switch -c docs/ajuste-documentacao
 ```
 
-Edite os arquivos e confira as alterações antes de publicá-las:
+Edite, revise e publique os arquivos desejados:
 
 ```bash
-git add NOMEARQUIVO.md
-git commit -m "docs: esclarece uso da documentação"
-git push -u origin docs/ajuste-planejamento
+git diff --check
+git add CAMINHO_DO_ARQUIVO
+git commit -m "docs: atualiza documentação Pertin"
+git push -u origin docs/ajuste-documentacao
 ```
 
-No GitHub, abra um **pull request** da sua branch para `main` e aguarde a revisão e o merge.
+Abra um pull request para `main`. Depois do merge, atualize este clone com `git switch main` e `git pull --ff-only`. Não há referência de submódulo para atualizar em Android ou backoffice.
 
-## 3. Baixar atualização da documentação em um projeto
+## Usar BMAD
 
-Depois do merge da documentação, entre na **raiz da aplicação**, fora de `_bmad-output/planning-artifacts`. Com suas alterações locais salvas, crie uma branch e baixe a versão aprovada:
+Execute os workflows a partir deste repositório. O planejamento usa a própria raiz; os registros de implementação usam `platforms/<plataforma>/implementation-artifacts/`. A configuração padrão aponta para Android. Para backoffice, selecione explicitamente seu diretório de implementação antes de gerar artefatos. Código e comandos de build/teste devem usar o repositório da aplicação correspondente.
 
-```bash
-git checkout -b docs/atualiza-planejamento
-git submodule update --init --recursive
-git -C _bmad-output/planning-artifacts fetch origin
-git -C _bmad-output/planning-artifacts checkout --detach origin/main
-```
+## Migração de 2026-12-12
 
-`git -C` executa o comando dentro da pasta indicada sem você precisar entrar nela. O `checkout` seleciona a versão publicada em `main` da documentação.
-
-Agora salve essa escolha **no repositório da aplicação**:
-
-```bash
-git add _bmad-output/planning-artifacts
-git commit -m "docs: atualiza revisão do planejamento Pertin"
-git push -u origin docs/atualiza-planejamento
-```
-
-Abra um pull request dessa branch para `main` da aplicação. Esse commit registra qual versão da documentação ela usa; os arquivos continuam pertencendo a `pertin-docs`.
-
-Faça isso para o App, o backoffice e backend.
-
-## 4. Pull do projeto com a documentação junto
-
-Depois que o pull request da aplicação for integrado, quem já tem um clone deve executar na **raiz da aplicação**, com suas alterações locais salvas:
-
-```bash
-git checkout main
-git pull --ff-only
-git submodule update --init --recursive
-```
-
-O `git pull` recebe a referência registrada pela equipe; o segundo comando atualiza os arquivos da documentação para essa referência. Ele não escolhe a versão mais recente de `pertin-docs`: usa a versão aprovada e salva na aplicação.
+A instalação e as skills BMAD saíram do Android para este repositório. Os quatro registros locais foram preservados em [platforms/android/implementation-artifacts](platforms/android/implementation-artifacts/). As cópias de documentação e os vínculos de submódulo foram removidos de Android e backoffice. O contrato visual passou de `ux-designs/` para [design-system/DESIGN.md](design-system/DESIGN.md).

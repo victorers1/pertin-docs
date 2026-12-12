@@ -1,6 +1,6 @@
 # Android (Jetpack Compose)
 
-O design system Pertin traduzido para Compose + Material 3. Copie estes arquivos para `ui/theme/` do app. Unidades: `px` dos tokens = `dp`; tamanhos de texto = `sp`.
+O design system Pertin traduzido para Compose + Material 3. Adapte estes exemplos à estrutura de tema existente no app, mantendo uma única implementação local. Unidades: `px` dos tokens = `dp`; tamanhos de texto = `sp`.
 
 ## 1. Color.kt — cores do brandbook
 
@@ -201,6 +201,7 @@ val Inter = FontFamily(
     Font(GoogleFont("Inter"), provider, FontWeight.Normal),
     Font(GoogleFont("Inter"), provider, FontWeight.Medium),
     Font(GoogleFont("Inter"), provider, FontWeight.SemiBold),
+    Font(GoogleFont("Inter"), provider, FontWeight.Bold),
 )
 
 private fun style(family: FontFamily, size: Int, line: Int, weight: FontWeight, tracking: Double = 0.0) = TextStyle(
@@ -224,9 +225,24 @@ val PertinTypography = Typography(
 )
 ```
 
+### Estilos de componente
+
+Use estes estilos além da tipografia Material 3, conforme os [tokens oficiais](tokens.json):
+
+```kotlin
+val OptionTitle = style(Inter, 16, 24, FontWeight.SemiBold)
+val SelectionTitle = style(Inter, 16, 24, FontWeight.Medium)
+val SelectionTitleActive = style(Inter, 16, 24, FontWeight.Bold)
+val CardBrandText = style(Inter, 10, 12, FontWeight.Bold)
+```
+
+OptionCard e PaymentOption escolhem o estilo conforme `selected`, com `selectable` e semântica de escolha única, sem desenhar radio ou check. Exponha o estado selecionado ao TalkBack. IconButton de remoção usa a cor semântica `danger`, área de toque mínima de 48dp e descrição contextual. CartItem e nomes de produto usam `maxLines = 1` e `TextOverflow.Ellipsis`, preservando o nome completo na semântica.
+
+Traduza CardBrand, CategoryItem, CalloutCard e PageIndicator conforme suas [especificações](components/README.md). O indicador de página anuncia a etapa e não recebe ação de toque. O tamanho de referência de 390×844 não limita o layout nativo: preserve temas, fonte ampliada, insets e adaptação à janela.
+
 ## 4. Shape.kt e Dimens.kt
 
-Cantos circulares com `RoundedCornerShape`, com os mesmos valores do Figma e da web. Use `PertinShape` nos componentes; `PertinShapes` (M3) usa os mesmos raios para os componentes Material.
+Cantos circulares com `RoundedCornerShape`, com os mesmos valores dos tokens oficiais e da web. Use `PertinShape` nos componentes; `PertinShapes` (M3) usa os mesmos raios para os componentes Material.
 
 ```kotlin
 package app.ui.theme

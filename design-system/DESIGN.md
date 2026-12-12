@@ -3,10 +3,10 @@ name: Pertin
 title: "Design do Pertin"
 status: draft
 created: 2026-11-05
-updated: 2026-11-28
+updated: 2026-12-12
 sources:
-  - "https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=69-3"
-  - "../../design-system/tokens.json"
+  - "https://github.com/thiagodz/pertin-design/tree/15e53afc194d7e9337d5bf98b4f453955456295c"
+  - "tokens.json"
 colors:
   primary: "#055023"
   on-primary: "#F4F1E9"
@@ -29,6 +29,10 @@ typography:
   label-lg: {fontFamily: Inter, fontSize: 14sp, fontWeight: 600, lineHeight: 20sp}
   label-md: {fontFamily: Inter, fontSize: 12sp, fontWeight: 500, lineHeight: 16sp}
   label-sm: {fontFamily: Inter, fontSize: 11sp, fontWeight: 500, lineHeight: 16sp}
+  option-title: {fontFamily: Inter, fontSize: 16sp, fontWeight: 600, lineHeight: 24sp}
+  selection-title: {fontFamily: Inter, fontSize: 16sp, fontWeight: 500, lineHeight: 24sp}
+  selection-title-active: {fontFamily: Inter, fontSize: 16sp, fontWeight: 700, lineHeight: 24sp}
+  card-brand: {fontFamily: Inter, fontSize: 10sp, fontWeight: 700, lineHeight: 12sp}
 rounded:
   field: 8dp
   card: 11dp
@@ -50,7 +54,7 @@ components:
 
 # Design do Pertin
 
-Este documento registra as decisões visuais do app Android para planejamento e implementação em Compose. O cabeçalho YAML reúne os tokens usados nesta especificação. O [guia do sistema visual Pertin](../../design-system/README.md) detalha a paleta, os estados, o movimento, a iconografia e os componentes.
+Este contrato integra o design system oficial e registra as decisões visuais do app Android para planejamento e implementação em Compose. O handoff do Claude de 2026-12-12 foi incorporado conforme o [changelog](CHANGELOG.md); links antigos do Figma permanecem como registro histórico. O cabeçalho YAML reúne os tokens usados nesta especificação. O [guia do sistema visual Pertin](README.md) detalha a paleta, os estados, o movimento, a iconografia e os componentes.
 
 ## Brand & Style
 
@@ -58,7 +62,7 @@ Este documento registra as decisões visuais do app Android para planejamento e 
 
 ## Colors
 
-O tema claro das telas usa fundo branco, cards bege, texto grafite e verde institucional para ações primárias e valores destacados. O botão central de escaneamento usa lima com ícone verde. Combine cor com ícone, texto ou estado semântico em seleções e alertas. Todas as telas, componentes e estados do app devem oferecer tema claro e escuro. Use os pares semânticos de cada tema definidos no pacote local e valide contraste de texto, ícones, bordas, foco e estados em ambos. Os frames claros consultados servem de referência para a composição das telas. [Home no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=99-1670) · [Tokens locais](../../design-system/tokens.json)
+O tema claro das telas usa fundo branco, cards bege, texto grafite e verde institucional para ações primárias e valores destacados. O botão central de escaneamento usa lima com ícone verde. Combine cor com ícone, texto ou estado semântico em seleções e alertas. Todas as telas, componentes e estados do app devem oferecer tema claro e escuro. Use os pares semânticos de cada tema definidos nos tokens oficiais e valide contraste de texto, ícones, bordas, foco e estados em ambos. Os frames claros consultados servem de referência para a composição das telas. [Home no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=99-1670) · [Tokens locais](tokens.json)
 
 ## Typography
 
@@ -66,13 +70,13 @@ Fredoka dá forma a títulos e valores de destaque. Inter atende campos, ações
 
 ## Referência visual e assets
 
-Consulte os frames e as variantes de estado no Figma antes de criar ou alterar qualquer interface. Siga o visual e as interações previstos e use os componentes e tokens do Pertin. Crie um padrão novo quando o Figma ainda não cobrir o caso. Registre adaptações exigidas pela plataforma ou por requisitos vigentes.
+Consulte os componentes e tokens oficiais e a [comparação dos artefatos](CHANGELOG.md) antes de criar ou alterar qualquer interface. Use o handoff do Claude como entrada para atualizar este contrato. Registre adaptações exigidas pela plataforma ou por requisitos vigentes; links históricos do Figma não substituem as decisões incorporadas aqui.
 
 Exporte vetores para ícones e marcas. Dimensione e comprima imagens raster para o espaço de exibição, mantenha recortes adequados às proporções suportadas e reutilize fontes idênticas. Use variantes ou decodificação dimensionada quando a mesma imagem ocupar áreas diferentes. Compare qualidade visual, tamanho do build e custo de decodificação.
 
 ## Layout & Spacing
 
-Os 138 frames consultados têm 390 × 844 no Figma. Em Compose, o conteúdo deve adaptar-se à largura útil do contêiner. A base do sistema usa margens de 16 dp abaixo de 600 dp, 24 dp a partir de 600 dp e prevê barra lateral e colunas a partir de 840 dp. Mantenha formulários e textos corridos com largura de leitura limitada, cerca de 640 dp. O app deve adaptar todas as telas a smartphones e tablets de qualquer tamanho e a dispositivos dobráveis. A distribuição de cada fluxo em janelas redimensionadas e com dobradiça separadora deve ser validada na implementação. [Guia do sistema](../../design-system/README.md)
+O handoff do Claude usa 390 × 844 como tamanho de referência. Em Compose, o conteúdo deve adaptar-se à largura útil do contêiner. A base do sistema usa margens de 16 dp abaixo de 600 dp, 24 dp a partir de 600 dp e prevê barra lateral e colunas a partir de 840 dp. Mantenha formulários e textos corridos com largura de leitura limitada, cerca de 640 dp. O app deve adaptar todas as telas a smartphones e tablets de qualquer tamanho e a dispositivos dobráveis. A distribuição de cada fluxo em janelas redimensionadas e com dobradiça separadora deve ser validada na implementação. [Guia do sistema](README.md)
 
 ## Elevation & Depth
 
@@ -80,7 +84,7 @@ Cards de resumo usam contraste de superfície. O botão de escaneamento sobressa
 
 ## Shapes
 
-Use cantos circulares do sistema em inputs, cards e sobreposições. Reserve cápsulas para indicadores, controles circulares e chips conforme a variante. No pagamento, a opção selecionada usa contorno verde e fundo tonal. [Pagamento no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=101-1845)
+Use cantos circulares do sistema em inputs, cards e sobreposições. Reserve cápsulas para indicadores, controles circulares e chips conforme a variante. No pagamento, a opção selecionada usa contorno verde, fundo tonal e título em peso 700; a opção em repouso usa peso 500, sem radio ou check visual. [Pagamento no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=101-1845)
 
 ## Components
 
@@ -89,15 +93,15 @@ Use cantos circulares do sistema em inputs, cards e sobreposições. Reserve cá
 | Login, cadastro e recuperação | Fotografia e marca na abertura. Formulários com campos rotulados, ações de avanço, indicadores de envio e mensagens junto à entrada quando aplicável. |
 | Scan de entrada | Moldura de câmera, instrução, retorno de leitura e ação de rodapé conforme o estado. |
 | Home | Marca, ícones de ajuda e sino, saudação e localização, card de saldo, lista de compras e barra inferior com scan central. |
-| Catálogo | Busca, categorias em grade, lista de resultados e chamada para sugerir produto. |
+| Catálogo | Busca, categorias em lista com CategoryItem, lista de resultados e CalloutCard para sugerir produto. |
 | Compra pelo app | Leitura, lista e total do pedido, cards de escolha de pagamento, QR Pix e comprovante. |
-| Carteira | Card de saldo, cartões mascarados, lista de movimentações e formulários de recarga. |
+| Carteira | Card de saldo, cartões mascarados com CardBrand, lista de movimentações e formulários de recarga. |
 | Histórico e perguntas frequentes | Cabeçalho com voltar. Histórico com chips e grupos mensais. Perguntas com busca e acordeões. |
 | Perfil e notificações | Perfil com card de identificação e menu. Notificações com resumo de não lidas, itens agrupados por data e detalhe com imagem opcional. |
 | Erros gerais | Mensagem e ação de recuperação, com tela ou sobreposição de acordo com a variante. |
 | Tutorial | Prévia ilustrada, indicação de etapa, título e explicação, ação “Pular”, indicador de páginas e ação de avanço. |
 
-[Inventário de páginas e estados](EXPERIENCE.md#arquitetura-da-informação) · [Tutorial no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=145-1760)
+[Inventário de páginas e estados](../ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md#arquitetura-da-informação) · [Tutorial no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=145-1760)
 
 ## Do's and Don'ts
 

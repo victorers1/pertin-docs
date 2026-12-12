@@ -2,12 +2,14 @@
 
 ## Registro de eventos
 
-- O backend mantém uma tabela de logs operacionais persistentes no PostgreSQL. Os eventos incluem operações de negócio, mudanças de estado, falhas de serviço e integração e sinais de execução dos componentes monitorados. A verbosidade dos logs de diagnóstico é configurável por ambiente.
+- O backend mantém uma tabela de logs operacionais persistentes no MySQL, conforme a [stack adotada](stack-tecnica.md). Os eventos incluem operações de negócio, mudanças de estado, falhas de serviço e integração e sinais de execução dos componentes monitorados. A verbosidade dos logs de diagnóstico é configurável por ambiente.
 - Registre data e hora, ambiente, componente, tipo de evento, severidade e resultado. Inclua os identificadores de correlação, loja e recurso quando aplicável. Exclua senhas, tokens, credenciais, dados bancários e conteúdo sensível de requisições.
 - As trilhas de auditoria de compras e de administração preservam os campos definidos para cada operação. Eventos de diagnóstico podem referenciar esses registros por identificador de correlação.
 - A política de retenção e a capacidade da tabela serão dimensionadas antes da operação em produção.
 
 ## Saúde dos serviços e alertas
+
+Os itens desta seção e das seções de monitoramento externo e página de status são requisitos de operação a implementar/configurar. Esta revisão não comprova que os painéis, monitores, alarmes ou a página já estejam publicados.
 
 - O painel do backoffice mostra online, degradado, offline ou sem informação recente para servidores, serviços e integrações relevantes. Exiba o horário da última verificação para que o operador possa reconhecer uma leitura desatualizada.
 - O operador vê a saúde dos serviços que afetam sua operação, o último contato dos PDVs das suas lojas e as compras que precisam de revisão. O administrador tem visão geral dos componentes monitorados.

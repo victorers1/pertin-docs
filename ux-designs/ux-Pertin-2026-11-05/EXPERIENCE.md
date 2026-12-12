@@ -9,11 +9,13 @@ sources:
 
 # Experiência do Pertin
 
+> Referência atual: o [design system oficial](../../design-system/README.md) incorpora o handoff do Claude conforme o [changelog](../../design-system/CHANGELOG.md). O inventário e os links do Figma abaixo preservam a revisão histórica de UX.
+
 > Nota da migração: o inventário `pertin-inventario-impacto-android.md`, citado anteriormente como fonte, não estava disponível no repositório de origem em 2026-12-03.
 
 ## Fundação
 
-Aplicativo Android para moradores, em Jetpack Compose e Material 3, com [DESIGN.md](DESIGN.md) como referência visual compartilhada. O ponto de venda físico, seu leitor e a maquineta também integram a jornada de compra. O Figma mostra compra pelo app após o fluxo de entrada e um histórico que distingue app e totem. O morador aprovado pode comprar pelo app durante a visita, conforme o PRD final.
+Aplicativo Android para moradores, em Jetpack Compose e Material 3, com [contrato visual oficial](../../design-system/DESIGN.md) como referência visual compartilhada. O ponto de venda físico, seu leitor e a maquineta também integram a jornada de compra. O Figma mostra compra pelo app após o fluxo de entrada e um histórico que distingue app e totem. O morador aprovado pode comprar pelo app durante a visita, conforme o PRD final.
 
 ## Arquitetura da informação
 

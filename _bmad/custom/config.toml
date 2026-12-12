@@ -1,0 +1,9 @@
+# Configuração da documentação centralizada; preservada pelo instalador BMAD.
+[core]
+project_name = "Pertin"
+output_folder = "{project-root}"
+
+[modules.bmm]
+planning_artifacts = "{project-root}"
+implementation_artifacts = "{project-root}/platforms/android/implementation-artifacts"
+project_knowledge = "{project-root}/architecture"

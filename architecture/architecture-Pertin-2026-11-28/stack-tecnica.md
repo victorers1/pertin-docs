@@ -2,35 +2,45 @@
 
 As escolhas abaixo orientam o MVP. Os requisitos de qualidade e os critérios de validação estão nos [requisitos não funcionais do PRD](../../prds/prd-Pertin-2026-10-28/prd.md#7-requisitos-não-funcionais).
 
+Revisão de 2026-12-12: os ADRs aceitos do [backend a32684d](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr) e o código existente substituem as referências anteriores a Express, Prisma e PostgreSQL/RLS. As invariantes compartilhadas estão na [arquitetura central](ARCHITECTURE-SPINE.md); o lockfile e os schemas do backend mantêm as versões e o contrato executável.
+
 | Área | Direção técnica | Decisões em aberto |
 | --- | --- | --- |
-| Android | Kotlin e Jetpack Compose, com Clean Architecture, MVVM e portas e adaptadores. Uma base para os flavors de morador e PDV, com publicação independente. Android nativo é a plataforma móvel do MVP. | Estratégia de estado e injeção de dependências. |
+| Android | Kotlin e Jetpack Compose, com Clean Architecture, MVVM e portas e adaptadores. Uma base Android para cliente, backoffice Android e PDV; a diferenciação usa flavors quando essas variantes forem implementadas. A interface atual é a do cliente. | Configuração dos futuros flavors e integrações por produto. |
 | Web e backoffice | React, TypeScript e Redux Toolkit. | Framework web e estratégia de renderização. |
-| Backend | Monólito modular em TypeScript, Express para HTTP, Axios nas integrações HTTP de saída e Prisma para acesso a dados e migrações. | Organização de módulos e adaptadores no repositório do backend. |
-| API | REST compartilhada pelos apps e pelo backoffice. O prefixo `/app/api` da referência é uma proposta. Com ele, uma rota versionada ficaria `/app/api/v1/pedidos`. | Confirmar o prefixo público. |
-| Persistência | PostgreSQL com transações ACID, políticas RLS para isolamento e migrações com Prisma Migrate. | Versão do banco, capacidade e regras detalhadas das políticas RLS. |
-| Autenticação | JWT para web e Android. O backend valida a identidade e autoriza a operação sobre cada recurso. A identificação do cliente nos cabeçalhos serve para diagnóstico. | Provedor, biblioteca, renovação, revogação e armazenamento de credenciais por plataforma. |
+| Backend | Monólito modular TypeScript com Fastify, Zod e `fastify-type-provider-zod` no HTTP; Drizzle ORM e mysql2 na persistência. Módulos hexagonais e composição manual de dependências. | Contratos das integrações externas ainda não homologadas. |
+| API | REST compartilhada por Android e web. O checkout existente usa `API_PREFIX=/app/api` e acrescenta `/v1`; saúde e prontidão ficam fora da versão. | Implementação do anúncio de capacidades e das transições previstas pela política de compatibilidade. |
+| Persistência | MySQL 8.4, transações ACID, migrações SQL geradas por drizzle-kit e aplicadas pelo migrator Drizzle. Isolamento por autorização, filtros por loja, FKs compostas, privilégios mínimos e testes. | Dimensionamento, mecanismo gerenciado e preparação dos ambientes de produção. |
+| Autenticação | JWT e refresh rotativo. O backend recompõe a identidade e as permissões atuais em cada requisição. O desenho existente está no ADR 0004. | Integração final dos clientes e reconciliação das decisões de UX da autenticação. |
 | Pagamentos | Contrato interno de pagamento e adaptadores para provedores. O PDV pode usar um adaptador simulado durante o desenvolvimento. | Provedor Pix e confirmação das capacidades reais de conciliação. |
 
 ## Organização interna do backend
 
-- O backend é um monólito modular em Express, publicado como uma unidade. Identidade e acesso, catálogo, compras, pagamentos e atendimento têm regras e interfaces internas próprias.
-- Cada módulo controla as gravações dos dados sob sua responsabilidade. Um fluxo entre módulos chama suas interfaces internas. O módulo de pagamentos valida e registra a confirmação Pix. O módulo de compras atualiza o estado do pedido.
-- Quando as alterações precisarem ocorrer juntas, o fluxo coordena as operações dos módulos em uma transação PostgreSQL compartilhada. Chamadas a provedores externos passam por adaptadores.
+- O backend é um monólito modular Fastify, publicado como uma unidade. Cada módulo separa `domain`, `application`, `infrastructure` e `http`. O domínio não depende de framework ou banco; a aplicação usa portas; os adaptadores implementam essas portas. A composição fica em `src/main/container.ts`, e as dependências são verificadas pelo dependency-cruiser.
+- Cada módulo controla as gravações dos dados sob sua responsabilidade. Um fluxo entre módulos chama suas interfaces internas. Para a integração de produção, pagamentos deve validar e registrar a confirmação Pix e compras deve atualizar o pedido com a atomicidade exigida.
+- Na revisão inspecionada, `payments` e `pos` são módulos a implementar, `orders` oferece consultas e `wallet` usa `FakePaymentGateway`. Os contratos de produção desta seção não comprovam esses fluxos implementados nem homologados.
+- Módulos se comunicam pela API pública de `index.ts`, preservando o encapsulamento dos repositórios. A plataforma não depende dos módulos.
+- Cada fato de negócio tem um proprietário canônico único. Tabelas reexportadas para FKs não podem ser usadas por outro módulo para consultar ou gravar esses fatos; use os serviços públicos do proprietário. Projeções e snapshots permanecem derivados, inclusive os itens congelados de um pedido.
+- Quando alterações de negócio precisarem ser atômicas, o fluxo deve coordená-las em uma única transação MySQL. A porta `UnitOfWork` mantém a aplicação independente de Drizzle. Repetições de transações não podem repetir efeitos externos; chamadas a provedores ficam nos adaptadores, fora da função repetível. A implementação dos fluxos financeiros futuros continua sujeita aos contratos e às políticas de produto pendentes.
 
 ## Contrato oficial da API
 
-- O repositório do backend mantém uma especificação OpenAPI por versão maior da API. Ela define rotas, cabeçalhos, formatos de dados, respostas e erros compartilhados com Android e backoffice.
-- O CI do backend publica cada revisão do contrato como artefato identificável. Android e backoffice podem fixar uma revisão no próprio pipeline, conforme a versão maior usada.
-- O CI do backend compara a proposta de alteração com o último contrato publicado de cada versão maior suportada e verifica se a implementação entrega as respostas documentadas nos fluxos cobertos.
+- Os schemas Fastify/Zod das rotas são a fonte do contrato executável. O backend gera `openapi/v1.json` com OpenAPI 3.1, além dos derivados de documentação. Edite os schemas e regenere os arquivos; não mantenha uma segunda definição manual das rotas.
+- O prefixo padrão verificado é `/app/api/v1`. `X-Client-Type` e `X-Client-Version` identificam o cliente; erros seguem `{ error: { code, message, requestId, details? } }`. Os consumidores interpretam `code`, sem depender do texto da mensagem.
+- O CI deve publicar cada revisão do contrato como artefato identificável. Android e backoffice devem fixar uma revisão no próprio pipeline, conforme a versão maior usada.
+- O CI deve comparar a proposta de alteração com o último contrato publicado de cada versão maior suportada e verificar se a implementação entrega as respostas documentadas nos fluxos cobertos. A revisão inspecionada ainda não publica esse artefato nem compara revisões publicadas; essa entrega precisa de implementação e evidência.
 
 ## Clientes HTTP gerados
+
+As regras desta seção são requisitos da integração dos clientes. A existência do OpenAPI não comprova que a geração e a pinagem já estejam configuradas em cada aplicação.
 
 - Android e backoffice geram tipos e chamadas HTTP em Kotlin e TypeScript, respectivamente, a partir de uma revisão fixa do OpenAPI publicado pelo backend.
 - No Android, o código gerado fica no adaptador de rede. No backoffice, fica na camada de acesso à API. Essas camadas convertem dados do contrato para os modelos usados pelos casos de uso e pela interface.
 - Cada repositório versiona a referência ao artefato OpenAPI e a configuração da geração. As versões das ferramentas ficam para a preparação dos respectivos repositórios.
 
 ## Publicação e encerramento de versões da API
+
+Esta é a política de evolução aprovada. O backend inspecionado registra `/v1`; coexistência, anúncio de capacidades e retirada coordenada de versões precisam de implementação e validação antes da transição correspondente.
 
 - Primeiro, publique o backend que atende simultaneamente o contrato vigente e o novo. Depois, publique o app compatível com o novo contrato. Durante a convivência, cada cliente declara o contrato que utiliza.
 - A versão anterior permanece disponível após o deploy do backend. A janela de um mês para atualização começa quando o app compatível com a nova versão está disponível na loja.
@@ -40,15 +50,16 @@ As escolhas abaixo orientam o MVP. Os requisitos de qualidade e os critérios de
 - O PDV é um equipamento gerenciado. O fluxo operacional prevê atualizar os tablets para o app compatível com a nova API após o deploy do backend e antes do encerramento do contrato anterior. A tela de atualização obrigatória descrita acima é requisito do app do morador.
 - As atualizações do backoffice ocorrem de madrugada, fora do horário de uso. Se uma aba aberta receber o código de atualização obrigatória, exibe **Atualizar página** para carregar a versão vigente e avisa sobre alterações de formulário ainda pendentes antes de recarregar.
 
-## Isolamento no PostgreSQL
+## Isolamento no MySQL
 
-- A API usa uma credencial sujeita às políticas de RLS, sem propriedade das tabelas nem privilégio de contornar as políticas. Migrações e recuperação administrativa usam credenciais próprias, com privilégios adequados a cada procedimento.
-- O backend verifica a identidade, a loja e a permissão vigente da ação. As políticas no banco reforçam o isolamento por loja, condomínio e vínculo com a conta onde se aplicam. O acesso global de administradores é autorizado pelas regras da aplicação e auditado.
-- Os testes de isolamento usam os privilégios da aplicação e verificam o acesso autorizado, a rejeição de acesso entre lojas e contas e o acesso global previsto para administradores.
+- Conforme o [ADR 0002 aceito](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0002-mysql-sem-rls.md), o isolamento não depende de RLS. O backend recompõe o `Principal` a cada requisição e verifica papel, situação da conta, aprovação e permissões vigentes.
+- Toda consulta ou mutação aplica o escopo autorizado da conta e da loja. Um identificador fornecido pelo cliente nunca concede autorização por si só. Operações globais de administradores exigem caso de uso autorizado e auditoria; não tornam globais as consultas comuns dos operadores ou moradores.
+- FKs compostas preservam a coerência de loja e condomínio. A credencial `pertin_app` recebe DML mínimo por tabela, sem DDL; a auditoria permite somente inserção e leitura. Esses privilégios protegem operações por tabela e não filtram linhas por tenant.
+- Migrações e CLIs administrativas usam `pertin_migrator` com privilégios próprios. Toda tabela entra na política central de privilégios, e os testes verificam a rejeição de acesso cruzado por loja/conta com a credencial da aplicação no MySQL real.
 
 ## Hospedagem de produção
 
-- A escolha atual é Cloud Run para a API e Cloud SQL para PostgreSQL na região de São Paulo. Consulte a [decisão de hospedagem](hospedagem.md) para o escopo e os pontos de dimensionamento.
+- A escolha anterior de Google Cloud e a proposta AWS do backend têm status diferentes e estão em reconciliação. A adoção de MySQL substitui a premissa do PostgreSQL, sem comprovar escolha ou implantação de nuvem. Consulte o [registro de hospedagem](hospedagem.md) antes de preparar os ambientes.
 
 ## Ambientes e dados de homologação
 
@@ -65,14 +76,15 @@ As escolhas abaixo orientam o MVP. Os requisitos de qualidade e os critérios de
 
 ## Migrações compatíveis
 
-- Mudanças incompatíveis de esquema são publicadas em etapas com Prisma Migrate. Primeiro, adicione a nova estrutura mantendo a anterior. Depois, migre os dados e publique o backend compatível com a transição.
+- Mudanças incompatíveis de esquema MySQL são publicadas em etapas: expansão, migração dos dados e remoção da estrutura antiga. Use migrações SQL revisáveis geradas por drizzle-kit e o migrator Drizzle em uma etapa única do pipeline, com a credencial administrativa. As instâncias da API não executam DDL na inicialização.
 - Durante a coexistência de versões do backend, preserve a consistência das gravações e a compatibilidade com os contratos de API suportados. Valide a migração de dados antes de depender exclusivamente da nova estrutura.
 - Remova a estrutura anterior em uma migração posterior, somente quando nenhuma versão do backend em execução ou elegível para rollback depender dela.
 
 ## Representação de dinheiro
 
-- O PostgreSQL armazena valores em unidades monetárias inteiras, em centavos para BRL. O backend usa `bigint` no TypeScript para cálculos monetários.
-- A API REST transporta o valor em JSON no formato `{"amountMinor":"1299","currency":"BRL"}` para R$ 12,99. `amountMinor` é uma string decimal de unidades monetárias inteiras, e `currency` identifica a moeda.
+- O requisito vigente usa unidades monetárias inteiras, em centavos para BRL. A persistência adotada é MySQL, com colunas `BIGINT`. O helper `platform/kernel/money.ts` implementa cálculos em `bigint` e o DTO `{"amountMinor":"1299","currency":"BRL"}` previsto anteriormente.
+- Existe uma divergência adicional no checkout: rotas e repositórios de carteira usam campos numéricos `*Cents`. O helper não demonstra conformidade de todos os módulos. Antes de concluir histórias financeiras, reconcilie representação, limites e serialização com a revisão fixa do OpenAPI e com os clientes; não altere o protocolo publicado implicitamente durante esta revisão documental.
+- A convenção monetária de `bigint` e `MoneyDto` não foi revogada por esta atualização. Os campos numéricos observados são uma divergência a resolver, sem adoção silenciosa como nova regra global.
 - Os clientes preservam a precisão ao interpretar, calcular e formatar os valores. Os limites aceitos e o tipo correspondente no Android ficam para o detalhamento do contrato.
 
 ## Configuração de diagnóstico

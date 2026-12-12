@@ -5,17 +5,19 @@ stepsCompleted: [1, 2, 3]
 inputDocuments:
   - prds/prd-Pertin-2026-10-28/prd.md
   - prds/prd-Pertin-2026-10-28/addendum.md
+  - architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md
   - architecture/architecture-Pertin-2026-11-28/stack-tecnica.md
   - architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md
   - architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md
   - architecture/architecture-Pertin-2026-11-28/hospedagem.md
   - architecture/architecture-Pertin-2026-11-28/monitoramento.md
-  - ux-designs/ux-Pertin-2026-11-05/DESIGN.md
+  - design-system/DESIGN.md
   - ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md
 scopeDecisions:
   - "QR impresso e fixo por porta, compra virtual sem foto ou prova de presença e escolha de provedor de pagamento por menor custo efetivo entre os compatíveis."
   - "2026-12-01 — O PRD final prevalece. A V1 inclui compra virtual durante a visita à quitanda e compra no PDV."
   - "2026-12-01 — Carteira, recargas e cartões incluídos na V1 pelo responsável pelo produto."
+architectureReviewedOn: 2026-12-12
 
 ---
 
@@ -80,24 +82,24 @@ A decomposição em Pix e cartão segue o [fluxo da Carteira no Figma](https://w
 
 - **RNF-01 — Testabilidade e diagnóstico.** Isolar regras de negócio e cálculos monetários, injetar adaptadores substituíveis e controlar a verbosidade de logs por ambiente. Remover credenciais, tokens e dados sensíveis dos logs.
 - **RNF-02 — Acessibilidade e adaptação.** Aplicar WCAG 2.2 AA na web e critérios aplicáveis às interfaces nativas. Considerar critérios AAA aplicáveis nos fluxos financeiros críticos quando viáveis. Validar teclado, foco, leitor de tela, contraste, alvos de toque, escala de fonte e redimensionamento.
-- **RNF-03 — Integridade financeira, segurança e isolamento.** Usar centavos inteiros no BRL, transações ACID e processamento idempotente. Autorizar cada operação no servidor e reforçar o isolamento com RLS. Validar entradas, proteger dados e auditar ações relevantes.
+- **RNF-03 — Integridade financeira, segurança e isolamento.** Usar centavos inteiros no BRL, transações ACID e processamento idempotente. Autorizar cada operação no servidor; aplicar escopo por loja/conta, FKs compostas, privilégios mínimos por tabela e testes de isolamento no MySQL. Validar entradas, proteger dados e auditar ações relevantes.
 - **RNF-04 — Compatibilidade e publicações.** Usar API REST versionada e clientes com versão independente. Verificar contratos no CI, ativar funcionalidades conforme capacidades do backend e suportar a transição entre versões maiores. Exibir atualização obrigatória ao retirar o contrato antigo.
 - **RNF-05 — Qualidade e desempenho.** Medir carregamento e interação em dispositivos e condições de rede representativos. Definir orçamentos com base nas medições e usar bibliotecas estáveis suportadas.
 - **RNF-06 — Monitoramento.** Registrar eventos persistentes e exibir saúde dos serviços, último contato de PDVs e revisões pendentes. Alertar sobre indisponibilidade, falhas de backup e cobranças Pix atrasadas. Publicar status externo.
 
 ## Requisitos de arquitetura
 
-- Organizar o backend como monólito modular TypeScript/Express, com PostgreSQL e migrações compatíveis. Usar Android nativo para morador e PDV com publicação independente e React/TypeScript para o backoffice.
+- Organizar o backend como monólito modular TypeScript/Fastify, com Zod, MySQL e migrações SQL pelo Drizzle. Preservar domínio e aplicação independentes dos adaptadores HTTP e de banco. Usar Android nativo em base compartilhada para as variantes de produto e React/TypeScript para o backoffice web.
 - Publicar OpenAPI por versão maior. Gerar clientes Kotlin e TypeScript a partir de uma revisão fixa. Nas alterações incompatíveis, manter o contrato anterior por um mês após o app compatível chegar à loja.
-- Aplicar RLS com credencial de execução sem privilégio de contornar políticas. Separar credenciais por ambiente, usar dados fictícios ou anonimizados em homologação e testar restauração isolada. Após restaurar produção, reconciliar o Pix antes de reativar cobranças.
+- Aplicar os filtros de escopo autorizados e as permissões vigentes em cada operação. A credencial da API recebe somente os privilégios DML previstos por tabela; migrações e administração usam credenciais próprias. Testar acesso entre lojas e contas no MySQL real. Separar credenciais por ambiente, usar dados fictícios ou anonimizados em homologação e testar restauração isolada. Após restaurar produção, reconciliar o Pix antes de reativar cobranças.
 - Usar credenciais de operadores individuais, senha temporária com troca obrigatória, permissões vigentes por loja e revogação de sessões. Auditar administração e preservar ao menos um administrador ativo.
 - Vincular a ativação de uso único a tablet e loja. Persistir localmente o carrinho e a revisão antes de exibir a alteração. Recuperar após reinício, sincronizar a última revisão e lidar com repetições, mensagens fora de ordem, cancelamento e inatividade.
 - Finalizar a revisão exibida no PDV. Pedir nova confirmação se o total mudar e recuperar pedido e cobrança após falha ou perda de resposta. Preservar os valores e itens do pedido finalizado e separar confirmação financeira de atribuição.
-- A direção de hospedagem é Cloud Run e Cloud SQL em São Paulo. Dimensionamento, metas de recuperação e retenção serão definidos com dados operacionais.
+- O [registro de hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) distingue a escolha anterior de Google Cloud da proposta AWS existente no backend. A adoção de MySQL não confirma a nuvem de produção. Dimensionamento, metas de recuperação e retenção dependem da decisão de infraestrutura.
 
 ## Requisitos de UX
 
-- **UX-01 — Referência visual.** Consultar os frames e variantes do Figma antes de implementar UI. Aplicar tokens semânticos, tipografia, ícones e componentes do Pertin em ambos os temas.
+- **UX-01 — Referência visual.** Consultar o [design system oficial](design-system/README.md) e o [contrato visual](design-system/DESIGN.md) antes de implementar UI. Aplicar tokens semânticos, tipografia, ícones e componentes do Pertin em ambos os temas.
 - **UX-02 — Janelas.** Usar classes oficiais do Android e insets. Manter controles fora de dobradiças e preservar etapas, formulários, filtros, seleção e rolagem. Priorizar conteúdo essencial em áreas compactas e validar uma janela compacta e outra expandida.
 - **UX-03 — Assets.** Dimensionar, comprimir, deduplicar e decodificar imagens conforme área útil e densidade. Preservar recorte e nitidez.
 - **UX-04 — Entrada na conta.** Expor a troca de e-mail lembrado, estados de PIN e biometria compatível após autenticação com senha. Mostrar termos e privacidade por abas com carregamento, fallback e nova tentativa.
@@ -133,7 +135,7 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 
 ### Status de entrega da V1
 
-Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que todas as histórias atendem aos critérios de aceite, incluindo as integrações aplicáveis. Os [testes do app Android](https://github.com/victorers1/pertin-android/blob/d72194a90219550e5643733a90dbea4fdca5f1a8/_bmad-output/implementation-artifacts/tests/test-summary.md) registram a cobertura do protótipo. Nesta revisão, os nove épicos seguem em aberto.
+Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que todas as histórias atendem aos critérios de aceite, incluindo as integrações aplicáveis. Os [testes do app Android](platforms/android/implementation-artifacts/tests/test-summary.md) registram a cobertura do protótipo. Nesta revisão, os nove épicos seguem em aberto.
 
 | Épico | Pendência para concluir |
 |---|---|
@@ -151,7 +153,7 @@ Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que t
 
 - **Primeira fatia de integração sugerida:** E1.4 e E1.6 habilitam a aprovação de cadastro. E3.1 leva a entrada por QR do Android ao serviço de autorização e registro de visita. A UI e os testes com repositório local são evidência de protótipo. A aceitação de produção exige validação com o controlador da porta.
 - E6.1 usa os caminhos de entrada de E3.1 e E3.2. E6.2 usa a carteira de E5 no pagamento com saldo. A compra no PDV tem suas próprias histórias de ativação, pedido e Pix em E4.
-- Para histórias com UI, consultar o Figma, usar componentes Pertin e validar tema, estados de erro, semântica acessível, fonte ampliada e janelas compactas e expandidas. Fluxos que dependem de postura precisam de teste da transição em dobrável. Aplicar UX-01 a UX-03 e UX-08 e os requisitos de desempenho e acessibilidade do PRD.
+- Para histórias com UI, consultar o design system oficial, usar componentes Pertin e validar tema, estados de erro, semântica acessível, fonte ampliada e janelas compactas e expandidas. Fluxos que dependem de postura precisam de teste da transição em dobrável. Aplicar UX-01 a UX-03 e UX-08 e os requisitos de desempenho e acessibilidade do PRD.
 - Para histórias integradas, definir contratos versionados, estados de falha e verificação de autorização por conta e loja. Para pagamentos, incluir testes de duplicidade, resultado incerto e conciliação. Aplicar RNF-01, RNF-03, RNF-04 e RNF-06 junto ao fluxo correspondente.
 - A preparação da sprint depende dos contratos e validações de cada história. As [propostas para as integrações](research/technical-integracoes-v1-2026-12-01/research.md) registram opções para QR e porta, Pix e cartão, conciliação no PDV e demais decisões operacionais.
 
@@ -339,7 +341,7 @@ Como morador aprovado, quero recarregar com um cartão novo ou salvo para escolh
 #### Verificação comum às histórias de carteira
 
 - Testar autorização por conta e por status de cadastro, saldos em centavos, confirmações duplicadas e recuperação de falhas.
-- Usar os frames da Carteira no Figma como referência visual e verificar leitura de texto, foco, contraste e ações em janelas compactas e expandidas.
+- Usar o contrato visual e os componentes oficiais da Carteira como referência visual e verificar leitura de texto, foco, contraste e ações em janelas compactas e expandidas.
 - Usar confirmação e tokenização de um provedor habilitado em homologação antes de considerar concluída a integração de produção.
 
 ### E6 — Compra presencial pelo app

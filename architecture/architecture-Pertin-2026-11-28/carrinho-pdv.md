@@ -1,5 +1,7 @@
 # Carrinho físico do PDV
 
+Este é o contrato arquitetural para a implementação do PDV. O backend de referência ainda marca `pos` e a integração `payments` como módulos a implementar; as regras abaixo não constituem evidência de execução do fluxo físico.
+
 ## Identidade do tablet
 
 - O backend consome o código de ativação uma única vez e associa a credencial emitida a um tablet e à loja escolhida pelo operador. O backend usa esse vínculo para autorizar o acesso ao catálogo, aos rascunhos e às cobranças.

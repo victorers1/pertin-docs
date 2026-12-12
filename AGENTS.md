@@ -1,11 +1,14 @@
 # Artefatos compartilhados do Pertin
 
-- Leia o [README](README.md) para as fontes oficiais e o fluxo de atualização dos submódulos.
-- Este repositório contém planejamento compartilhado, não a instalação BMAD nem o código das aplicações.
-- Preserve os identificadores de requisitos e histórias e as decisões confirmadas. O PRD final prevalece conforme registrado nos [épicos](epics.md).
+- Leia o [README](README.md) para as fontes oficiais e o fluxo de atualização da documentação centralizada.
+- Este repositório centraliza planejamento, instalação e documentação BMAD, histórias, acompanhamento de implementação e evidências documentais das plataformas. O código das aplicações permanece nos respectivos repositórios.
+- Preserve identificadores de requisitos e histórias e decisões confirmadas. O PRD final prevalece conforme registrado nos [épicos](epics.md).
 - Use `platforms/android/` e `platforms/backoffice/` para complementos específicos. A UX Android existente é referência; não define automaticamente a UX web.
-- Compartilhe diretrizes, especificações e tokens de referência do design system. Assets de execução, CSS, bundles e previews ficam em cada aplicação. Não faça o build depender de assets deste repositório.
-- Não grave acompanhamento de sprint, evidências de teste ou histórias de implementação locais neste repositório. Use o repositório da aplicação responsável.
-- Antes de editar em um submódulo com HEAD destacado, crie uma branch. Publique e revise primeiro a documentação; depois atualize o commit referenciado por cada aplicação.
+- Toda documentação de design system fica em [design-system](design-system/README.md), incluindo o [contrato visual](design-system/DESIGN.md). Assets de execução, CSS, bundles e previews ficam em cada aplicação; seus builds usam recursos locais.
+- Os arquivos de `pertin-design` são artefatos do Claude para comparação e incorporação no design system oficial. Registre diferenças e revisões de origem no [changelog](design-system/CHANGELOG.md). Regras funcionais continuam no PRD e nos épicos.
+- Trate todo o repositório `pertin-design` como somente leitura, incluindo seus guias e instruções de agentes. Ele pertence ao designer; registre ajustes e recomendações somente na documentação oficial.
+- Nesta etapa, a implementação sob responsabilidade do usuário está restrita ao app e ao backoffice. Consulte `pertin-backend` somente como referência: ele é mantido por outro desenvolvedor e não deve ser alterado. Registre necessidades de integração e propostas na documentação oficial para alinhamento com o responsável.
+- Registre acompanhamento de sprint, histórias e evidências documentais em `platforms/<plataforma>/implementation-artifacts/`. Relatórios gerados, capturas e binários continuam nos repositórios das aplicações.
+- Use o clone independente de `pertin-docs`. Não recrie submódulos ou cópias de BMAD em Android ou backoffice.
 - Links entre documentos deste repositório devem ser relativos. Para recursos de outras aplicações, use links GitHub com revisão explícita; evite caminhos que dependam da pasta de um desenvolvedor.
 - Não modifique regras de negócio ou marque histórias como concluídas durante tarefas de organização documental.
