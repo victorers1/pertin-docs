@@ -2,7 +2,7 @@
 title: "PRD: Pertin — Mini-Mercado Autônomo Condominial"
 status: final
 created: 2026-10-28
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## 1. Visão
@@ -34,16 +34,16 @@ A V1 não é voltada a entregadores, visitantes, funcionários como usuários re
 
 - **UJ-1. Carlos, morador aprovado, consulta um preço antes de visitar o mercado.**
   - Carlos, como morador autenticado e aprovado pelo operador, abre o app e consulta o catálogo com os preços do mercado do seu condomínio.
-  - Ele consulta os preços. O catálogo não mostra disponibilidade nem quantidade em estoque e não oferece reserva ou início de compra.
+  - Ele consulta os preços, a disponibilidade, a quantidade e os avisos de estoque publicados para a loja. O catálogo não oferece reserva ou início de compra remota.
   - Ao chegar ao mercado, Carlos escaneia no app o QR code de entrada para iniciar a sua visita.
 
 - **UJ-2. Carlos, morador, compra fisicamente e sai do mercado.**
   - Carlos entra no mercado por qualquer meio disponível, inclusive QR code de entrada ou porta aberta, sem depender de interação exclusiva com o acesso para iniciar a compra.
   - Ele pega os produtos desejados, como uma água, e leva ao Ponto de Venda sem QR code próprio ou reconhecimento facial do Ponto de Venda.
   - O Ponto de Venda fica aguardando o primeiro código de barras; a leitura inicia e mantém os itens do pedido atual.
-  - Carlos passa os demais produtos e aperta o botão de finalizar pedido no próprio Ponto de Venda.
+  - Carlos passa os demais produtos, informa seu CPF no totem para vincular a compra à sua conta e aperta o botão de finalizar pedido no próprio Ponto de Venda.
   - A maquineta acoplada exibe o QR code Pix como em uma maquineta convencional, e Carlos conclui o pagamento diretamente no seu banco ou carteira Pix.
-  - O pagamento concluído identifica a transação por meio dos dados do Pix; o sistema atribui essa transação à compra correspondente, registra o comprovante e permite que Carlos consulte a compra no histórico.
+  - O pagamento confirmado conclui o pedido identificado pelo CPF informado no totem; o sistema registra o comprovante e disponibiliza a compra no histórico de Carlos em **No totem**.
   - Carlos sai apertando o botão físico de saída e atravessando pela porta correspondente, sem QR code, aplicativo, reconhecimento facial ou identificação adicional.
 
 - **UJ-7. Carlos compra pelo app durante a visita.**
@@ -180,13 +180,14 @@ O morador pode solicitar a redefinição de senha a partir da etapa de senha.
 
 #### FR-4.1.1: Consulta ao catálogo
 
-O morador (pendente ou aprovado) pode listar os produtos da loja vinculada ao seu condomínio e consultar nome e preço unitário.
+O morador (pendente ou aprovado) pode listar os produtos da loja vinculada ao seu condomínio e consultar nome, preço unitário e informações de estoque.
 
 **Consequências:**
 
 - O app não inicia finalização da compra, cria carrinho remotamente nem reserva estoque.
-- O app não mostra disponibilidade, indicação de produto em falta, quantidade ou nível de estoque.
-- A falta de um produto pode ser informada pelo morador separadamente pela funcionalidade de aviso de falta.
+- O catálogo pode mostrar disponibilidade, quantidade restante, indicação de falta e nível de estoque, incluindo os estados disponível, últimas unidades e esgotado.
+- A fonte dessas informações é o catálogo da loja no backend, que já expõe a quantidade em estoque (`stockQty`). Os dados de demonstração do design não são a fonte de produção.
+- O morador também pode enviar um aviso de falta; esse relato não altera automaticamente os dados de estoque publicados.
 
 #### FR-4.1.2: Publicação do catálogo e sincronização instantânea
 
@@ -206,6 +207,7 @@ O morador (pendente ou aprovado) pode consultar uma tela de perguntas frequentes
 
 - A tela inclui uma resposta sobre divergência entre o preço do app e o preço da etiqueta ou gôndola.
 - Em caso de divergência, o preço publicado no app é a fonte de verdade.
+- A FAQ orienta que, para comprar no totem, o morador informa seu CPF e paga com Pix na maquineta; após a confirmação e o vínculo com sua conta, a compra aparece no histórico em **No totem**.
 - O operador pode publicar, revisar e atualizar respostas frequentes sem alterar os preços do catálogo por meio dessa tela.
 
 ### 4.2 Acesso físico e identidade
@@ -228,7 +230,7 @@ O morador aprovado que encontra a porta aberta pode seguir para a compra pelo ap
 
 - Caso um morador entre pela porta aberta, sem escanear o QR code de entrada, ele pode selecionar os produtos e iniciar o pedido ao passar o primeiro código de barras.
 - No app, **A porta está aberta** abre a leitura de produtos com o pedido vazio. O morador declara que a porta está aberta, sem apresentar foto ou outra prova de presença. As câmeras do ambiente são usadas na revisão humana de incidentes.
-- No Ponto de Venda, a atribuição da compra depende da correlação segura do Pix com o morador.
+- No Ponto de Venda, o morador informa seu CPF no totem para vincular o pedido à sua conta; a confirmação do Pix determina a conclusão do pagamento.
 
 #### FR-4.2.3: Saída pelo botão físico
 
@@ -254,7 +256,7 @@ O sistema cria ou mantém o registro de uma Visita sem compra quando o morador e
 
 #### FR-4.3.1: Início da compra pelo primeiro código de barras
 
-O Ponto de Venda pode aguardar o primeiro código de barras sem exigir QR code, aplicativo, reconhecimento facial ou identificação direta do morador no equipamento.
+O Ponto de Venda aguarda o primeiro código de barras sem exigir QR code, aplicativo ou reconhecimento facial. A primeira leitura inicia o pedido; o morador informa seu CPF no totem durante a finalização para vincular a compra à sua conta.
 
 **Consequências:**
 
@@ -293,16 +295,18 @@ O pagamento concluído pode ser realizado por Pix por meio da maquineta acoplada
 
 O morador recebe ou consulta uma confirmação da transação concluída fisicamente no Ponto de Venda quando ela tiver sido atribuída à compra correspondente. O PV dará a opção ao cliente de que sua nota fiscal de compras seja enviada por email.
 
-#### FR-4.3.5: Identificação da compra no Ponto de Venda por dados do Pix
+#### FR-4.3.5: Identificação da compra pelo CPF informado no totem
 
-Para compras no Ponto de Venda, o sistema atribui uma transação Pix aos dados permitidos de identificação do pagador ou a outro identificador fornecido pelo meio de pagamento e correlaciona essa informação com a conta do morador.
+Para compras no Ponto de Venda, o morador informa seu CPF diretamente no totem. O sistema usa esse CPF para vincular o pedido à conta do morador da loja; a confirmação do Pix conclui o pagamento desse pedido.
 
 **Consequências:**
 
-- O identificador usado para correlacionar pagamento e morador pode ser CPF, chave Pix, token ou outra referência disponibilizada pela infraestrutura de pagamento, conforme integração e requisitos legais aplicáveis.
+- O CPF informado no totem é o identificador do morador para a atribuição da compra, independentemente de o provedor Pix retornar CPF, chave ou token do pagador.
+- A tentativa Pix permanece vinculada ao identificador do pedido. Informar CPF não comprova pagamento; somente a confirmação da tentativa conclui a compra.
+- Após pagamento confirmado e vínculo seguro com a conta, a compra aparece no histórico **No totem**, conforme a FAQ do Claude.
 - Nenhum dado bancário será armazenado pelo Pertin além do necessário para confirmação, atribuição e auditoria da transação.
 - A identificação não depende de entrada por QR, reconhecimento facial ou QR code impresso no Ponto de Venda.
-- Se os dados da transação não puderem ser correlacionados a uma conta com segurança, a compra permanece registrada como não atribuída para revisão operacional.
+- Se o CPF informado não permitir vínculo seguro com uma conta da loja, uma compra paga permanece não atribuída para revisão operacional; o sistema não escolhe outra conta por aproximação.
 - A próxima transação concluída não deve ser vinculada pela ordem temporal de entrada, pelo primeiro cliente a pagar ou por qualquer relação entre pagamentos simultâneos.
 - A transação deve ser vinculada à compra somente uma vez, evitando duplicidade.
 - Todos os moradores podem consultar somente suas compras atribuídas no próprio histórico do app.
@@ -339,7 +343,7 @@ O morador pode listar suas compras concluídas e consultar total, data, loja e i
 **Consequências:**
 
 - Transações incompletas, canceladas ou recusadas não aparecem como compras concluídas.
-- Transações no totem não atribuídas por falta de correlação segura do Pix não figuram no histórico do morador até revisão operacional.
+- Compras no totem são vinculadas à conta pelo CPF informado no equipamento. Compras pagas sem vínculo seguro não figuram no histórico do morador até revisão operacional.
 - O morador acessa somente as suas próprias compras.
 
 #### FR-4.4.2: Consulta de transações pelo operador
@@ -450,7 +454,7 @@ O CMS registra administrador, condomínio, conteúdo alterado, valor anterior, v
 
 ## 5. Não objetivos
 
-- O Pertin não possui estoque nem opera os mercados.
+- O Pertin não é proprietário dos produtos nem opera os mercados; o sistema pode registrar e exibir o estoque da loja.
 - O Pertin não substitui o Ponto de Venda nem fabrica câmeras, portas ou fechaduras.
 - Compra remota e reserva de produtos pelo catálogo ficam fora do escopo.
 - O sistema não promete detecção perfeita de furto nem identifica produtos pelas câmeras sem decisão humana.
@@ -462,13 +466,13 @@ O CMS registra administrador, condomínio, conteúdo alterado, valor anterior, v
 
 - Obrigatoriedade de criação de conta no app com fluxo de aprovação pelo operador no CMS/Painel.
 - Exclusão de conta sob demanda via app com carência de 15 dias para eliminação definitiva (LGPD).
-- Recursos para morador pendente: editar perfil, consultar catálogo/preços (sincronização instantânea) e visualizar FAQ.
+- Recursos para morador pendente: editar perfil, consultar catálogo/preços (sincronização instantânea) e informações de estoque da loja e visualizar FAQ.
 - Recursos para morador aprovado incluem abertura da porta por QR code e compra no local pelo app ou no Ponto de Venda.
 - App Android em apresentação white-label com layout, cores e FAQ customizáveis.
 - CMS compartilhado (Pertin central e operador) para aprovação de cadastros, cores, logotipo, layout, catálogo, preços e perguntas frequentes por condomínio.
 - Entrada na loja por QR code escaneado pelo app; saída por botão físico instalado na porta ou próximo a ela, sem QR code ou aplicativo na saída.
 - Compra pelo app com leitura de produtos, pedido, pagamento por saldo ou Pix e comprovante.
-- Compra no Ponto de Venda com leitura de código de barras, finalização por botão e pagamento Pix pela maquineta acoplada.
+- Compra no Ponto de Venda com leitura de código de barras, CPF informado no totem, finalização por botão e pagamento Pix pela maquineta acoplada.
 - Histórico de compras com filtros **Pelo app** e **No totem**.
 
 ### 6.2 Fora da MVP
@@ -483,6 +487,19 @@ Devolução de produtos está fora do escopo do produto. A possibilidade de reem
 - Campanhas de promoção em alguns itens dado o perfil do usuário.
 
 ## 7. Requisitos não funcionais
+
+### Base técnica adotada e estado da implementação
+
+Decisão de 2026-12-13 (RDY-01): a arquitetura de referência é a já implementada no backend, na revisão `a32684dbc241940e8403c4141d23ee9d0cbd96bb`.
+
+- **Estrutura:** monólito modular em TypeScript/Node.js, com arquitetura hexagonal por módulo (`domain`, `application`, `infrastructure`, `http`) e composição manual de dependências. Módulos se comunicam por suas APIs públicas.
+- **HTTP e contrato:** Fastify 5, Zod e `fastify-type-provider-zod`, com validação de entrada e saída e geração do OpenAPI a partir dos mesmos schemas. O prefixo padrão da API de negócio é `/app/api/v1`.
+- **Persistência:** MySQL 8.4 com Drizzle ORM, driver mysql2, transações ACID e migrações SQL versionadas. A API usa credencial com privilégios mínimos; migrações usam credencial própria.
+- **Identidade e isolamento:** JWT e refresh rotativo; identidade, situação e permissões recompostas do banco a cada requisição, autorização por ação e loja, filtros de escopo e chaves estrangeiras compostas. O desenho adotado não usa RLS.
+- **Base existente:** composição dos módulos de identidade, catálogo, consultas de pedidos, carteira, suporte, CMS e visitas; infraestrutura de configuração, banco, segurança, logs e auditoria. Essa base não significa que todos os fluxos integrados da V1 estejam concluídos.
+- **Pendências preservadas:** `payments` e `pos` estão a implementar; a carteira usa `FakePaymentGateway`. Provedor real, controladora, terminal, e-mail e infraestrutura de produção dependem das entregas correspondentes. A proposta AWS não comprova implantação nem substitui a definição de hospedagem ainda pendente.
+
+Fontes: [ADRs aceitos do backend](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr), [composição implementada](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/main/container.ts) e [stack oficial](../../architecture/architecture-Pertin-2026-11-28/stack-tecnica.md).
 
 ### RNF-01 · Testabilidade e diagnóstico
 

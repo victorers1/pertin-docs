@@ -1,6 +1,7 @@
 ---
 title: "Prontidão de implementação — Pertin"
 date: 2026-12-12
+updated: 2026-12-13
 workflow: bmad-sprint-planning
 intent: readiness
 verdict: FAIL
@@ -9,17 +10,29 @@ scope: "Planejamento integrado da V1: morador, PDV, backoffice e backend"
 
 # Prontidão de implementação do Pertin
 
-**Veredito: FAIL para iniciar a implementação integrada da V1 com o planejamento atual.** Há conflitos funcionais e arquiteturais que exigiriam decisões do desenvolvedor durante a implementação. A atualização visual está incorporada, mas ainda faltam reconciliar regras de produto, completar critérios de aceite e definir os contratos das integrações.
+**Veredito: FAIL para iniciar a implementação integrada da V1 com o planejamento atual.** Ainda há decisões funcionais, contratos de integração e critérios de aceite em aberto. RDY-01 a RDY-03 foram reconciliados documentalmente em 2026-12-13; RDY-04 a RDY-11 permanecem abertos. A atualização visual está incorporada, mas ainda faltam reconciliar regras de produto, completar critérios de aceite e definir os contratos das integrações.
 
 Esta auditoria entrega o diagnóstico de prontidão. Preserva requisitos, histórias, decisões e status existentes. O acompanhamento de sprint permanece sem geração.
 
-## Atualização durante bmad-architecture — 2026-12-12
+## Decisões confirmadas — 2026-12-13
+
+| Achado | Estado | Decisão incorporada |
+| --- | --- | --- |
+| RDY-01 | **Concluída** | A arquitetura oficial é a base existente do backend: monólito modular TypeScript, Fastify/Zod, Drizzle/mysql2 e MySQL. O PRD registra o que já existe e distingue integrações e infraestrutura pendentes. |
+| RDY-02 | **Concluída** | Removidas as proibições de disponibilidade, falta, quantidade e nível de estoque no catálogo. PRD, EXPERIENCE e E2.1 passam a permitir esses dados da loja, mantendo o catálogo informativo. |
+| RDY-03 | **Concluída** | O morador informa CPF no totem para vincular o pedido à sua conta, conforme a FAQ do Claude. Pix confirma o pagamento do pedido; o vínculo não depende do CPF retornado pelo provedor. |
+
+Fontes atualizadas: [PRD](prds/prd-Pertin-2026-10-28/prd.md), [adendo](prds/prd-Pertin-2026-10-28/addendum.md), [EXPERIENCE](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md), [épicos e andamento](epics.md#andamento-das-tasks) e [contrato do PDV](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md).
+
+Os três conflitos estão resolvidos no planejamento. Isso não comprova conclusão das histórias nem homologação do terminal ou dos pagamentos. A hospedagem de produção continua como pendência própria de infraestrutura, conforme [hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md); adotar o código existente não aprova nem comprova infraestrutura AWS. Os oito demais achados continuam abertos e o gate global não foi reexecutado.
+
+## Registro histórico de bmad-architecture — 2026-12-12
 
 A execução posterior de `bmad-architecture` encontrou os ADRs 0001–0003 aceitos no backend e incorporou Fastify/Zod/Drizzle/MySQL e o isolamento sem RLS à [arquitetura central](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md), à [stack](architecture/architecture-Pertin-2026-11-28/stack-tecnica.md), ao RNF-03 do PRD e às referências dos épicos. O corpo dos achados abaixo preserva o diagnóstico original; as antigas referências a PostgreSQL/RLS, Express e Prisma foram substituídas nos documentos normativos afetados.
 
-**RDY-01 está parcialmente reconciliado.** A [hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) ainda registra a decisão histórica de Google Cloud e a proposta AWS, aguardando a escolha solicitada ao usuário. A arquitetura permanece em revisão, sem presumir aprovação ou implantação de AWS.
+**Situação em 12/12, superada pela decisão de stack em 13/12: RDY-01 estava parcialmente reconciliado.** A [hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) ainda registra a decisão histórica de Google Cloud e a proposta AWS, aguardando a escolha solicitada ao usuário. A arquitetura permanece em revisão, sem presumir aprovação ou implantação de AWS.
 
-A revisão também distinguiu requisitos planejados de CI/clientes/versões das capacidades já verificadas e registrou a divergência entre a convenção monetária `bigint`/`MoneyDto` e os campos numéricos de carteira observados. Essa divergência exige reconciliação antes das histórias financeiras e não foi corrigida no código. Os demais achados do readiness continuam abertos; nenhuma nova execução do gate global ou geração de sprint foi realizada.
+A revisão também distinguiu requisitos planejados de CI/clientes/versões das capacidades já verificadas e registrou a divergência entre a convenção monetária `bigint`/`MoneyDto` e os campos numéricos de carteira observados. Essa divergência exige reconciliação antes das histórias financeiras e não foi corrigida no código. Naquela revisão, os demais achados do readiness continuavam abertos; não houve nova execução do gate global nem geração de sprint.
 
 ## Método e fontes
 
@@ -43,41 +56,27 @@ O diagnóstico se baseia em leitura de fontes e conferências de rastreabilidade
 
 ## Achados de prioridade alta
 
-### RDY-01 — A arquitetura oficial diverge do backend existente
+### RDY-01 — Arquitetura do backend adotada
 
-**Evidências.** A [stack oficial](architecture/architecture-Pertin-2026-11-28/stack-tecnica.md), linhas 9 e 11, estabelece Express, Prisma e PostgreSQL; a linha 45 detalha RLS. [Hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md), linha 3, estabelece Cloud Run/Cloud SQL. O [PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 505, e os [épicos](epics.md), linhas 90 e 92, também dependem desse desenho.
+**Estado: Concluída em 2026-12-13, no escopo de reconciliação documental.** O responsável pelo produto confirmou a arquitetura já implementada no backend como referência oficial. As antigas premissas de Express/Prisma/PostgreSQL/RLS foram substituídas; a base adotada é monólito modular TypeScript, Fastify 5, Zod, Drizzle ORM, mysql2 e MySQL 8.4, com autorização e isolamento por loja sem RLS.
 
-O backend existente declara [Fastify, Drizzle e MySQL](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/package.json#L6). O uso é verificável na [criação do servidor](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/http/app.ts#L41) e na [conexão com MySQL](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/db/database.ts#L2). Seu [README](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/README.md#L23) registra AWS como direção prevista, sem comprovar infraestrutura implantada.
+**Evidência atual.** Conferidos os ADRs aceitos 0001–0003, o [servidor HTTP](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/http/app.ts), a [persistência MySQL](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/db/database.ts) e a [composição dos módulos](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/main/container.ts). O [PRD](prds/prd-Pertin-2026-10-28/prd.md#base-técnica-adotada-e-estado-da-implementação) registra a base existente e seus limites; a [arquitetura central](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md) permanece a referência técnica.
 
-**Impacto.** Histórias integradas não têm uma referência única para persistência, migrações, isolamento, adaptação HTTP e preparação de ambientes.
+**Limites preservados.** `payments` e `pos` ainda estão a implementar e a carteira usa `FakePaymentGateway`. A hospedagem e a preparação de produção permanecem em aberto, sem reabrir a stack adotada nem presumir implantação de AWS. A divergência de representação monetária continua em RDY-05.
 
-**Decisão necessária.** Registrar qual stack é adotada e reconciliar os documentos e ADRs correspondentes, incluindo como os requisitos de isolamento e compatibilidade serão atendidos. A constatação não autoriza migrar o backend nem alterar silenciosamente a arquitetura oficial.
+### RDY-02 — Estoque permitido no catálogo
 
-**Workflow de correção:** `bmad-architecture`, seguido dos ajustes necessários em PRD/épicos.
+**Estado: Concluída em 2026-12-13, no escopo de decisão e alinhamento do planejamento.** O responsável pelo produto determinou remover as proibições de disponibilidade, indicação de falta, quantidade e nível de estoque. O EXPERIENCE também continha a restrição e foi atualizado para refletir essa decisão explícita.
 
-### RDY-02 — O catálogo exibe estoque que o PRD proíbe
+**Regra vigente.** PRD, EXPERIENCE e E2.1 permitem exibir os dados de estoque da loja, incluindo disponível, últimas unidades e esgotado. A fonte é o catálogo do backend, cujo [schema de resposta](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/modules/catalog/http/schemas.ts) já expõe `stockQty`. O catálogo permanece informativo, sem compra remota ou reserva; avisos enviados por moradores não alteram o estoque automaticamente.
 
-**Evidências.** O [PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 188, proíbe disponibilidade, indicação de falta, quantidade e nível de estoque no catálogo. [E2.1](epics.md), linha 225, e [EXPERIENCE](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md), linha 69, preservam essa restrição.
+### RDY-03 — CPF informado no totem identifica a compra
 
-As [notas do Claude](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/NOTAS.md#L150) determinam unidades disponíveis, últimas unidades e esgotados. [Catalogo.dc.html](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Catalogo.dc.html#L277) implementa esses estados. A especificação oficial de [ProductCard](design-system/components/ProductCard/README.md), linha 8, também documenta estados de estoque sem uma restrição de uso para este catálogo.
+**Estado: Concluída em 2026-12-13, no escopo de decisão e alinhamento do planejamento.** Adotado o fluxo da [FAQ do Claude](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Faq.dc.html#L107): o morador informa CPF no totem e paga com Pix na maquineta. Após a confirmação, a compra vinculada à conta aparece no histórico **No totem**.
 
-**Impacto.** E2.1 pode ser considerada correta pelo PRD e incorreta pelo handoff, ou vice-versa. O componente genérico, sozinho, não autoriza mudar a regra de produto.
+**Regra vigente.** A primeira leitura de produto inicia o pedido. O CPF informado durante a finalização identifica a conta do morador; a tentativa Pix se vincula ao pedido e comprova seu pagamento. A identificação do morador não depende dos dados pessoais retornados pelo Pix. PRD, adendo, EXPERIENCE, E3.2, E4.4, E7.1 e o contrato do carrinho físico foram alinhados.
 
-**Decisão necessária.** Preservar a restrição vigente ou aprovar a mudança de produto e definir sua fonte de dados. Depois alinhar PRD, E2.1, UX, uso do componente e critérios de aceite. Até a reconciliação, o planejamento declara que o PRD final prevalece.
-
-**Workflow de correção:** `bmad-prd` e `bmad-ux`, com atualização de E2.1.
-
-### RDY-03 — Os textos do totem mudam o mecanismo de identificação
-
-**Evidências.** O [PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 257, inicia o pedido sem identificação direta do morador no equipamento. As linhas 298 e 302 preveem atribuição por identificador permitido retornado pela transação; a linha 305 admite compra paga não atribuída. [E4.4](epics.md), linha 302, cobre esse caso.
-
-A [FAQ do Claude](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Faq.dc.html#L107) orienta informar CPF no totem e afirma que isso faz a compra aparecer no histórico. O [histórico](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Historico.dc.html#L134) apresenta a compra como registrada com CPF. O identificador efetivamente disponível ainda está em aberto no [adendo](prds/prd-Pertin-2026-10-28/addendum.md), linha 59.
-
-**Impacto.** A experiência promete um fluxo de identificação diferente e uma atribuição garantida que o planejamento não estabelece.
-
-**Decisão necessária.** Confirmar o fluxo real do terminal, separar identificação do pedido e do pagador e ajustar os textos aos resultados efetivamente disponíveis. Preservar o caso de compra sem atribuição segura. A obrigatoriedade de CPF no cadastro não comprova que o terminal o devolve ou deva solicitá-lo.
-
-**Workflow de correção:** `bmad-prd` e `bmad-architecture`, com revisão de E4.4/E7.1 e da FAQ.
+**Limite preservado.** Compra paga sem vínculo seguro com uma conta segue para revisão operacional e fica fora do histórico até atribuição, sem associação por proximidade ou ordem temporal. A definição de produto está encerrada; contrato técnico e homologação do terminal permanecem em RDY-06.
 
 ### RDY-04 — Sessão, descarte do pedido e recuperação de pagamento não estão reconciliados
 
@@ -105,7 +104,7 @@ A [carteira](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5
 
 ### RDY-06 — As integrações precisam de decisões verificáveis para as histórias completas
 
-**Evidências.** O [adendo](prds/prd-Pertin-2026-10-28/addendum.md), linhas 34 e 36, mantém fornecedor/interface do PDV e da porta em aberto; as linhas 38 e 39 mantêm eventos Pix e identificador do pagador. Os [épicos](epics.md), linha 115, reconhecem a falta dos contratos. A [pesquisa](research/technical-integracoes-v1-2026-12-01/research.md), linha 14, distingue solicitação de destravamento de confirmação de abertura; a linha 36 exige confirmar capacidades do terminal instalado.
+**Evidências.** O [adendo](prds/prd-Pertin-2026-10-28/addendum.md), linhas 34 e 36, mantém fornecedor/interface do PDV e da porta em aberto; os eventos Pix permanecem em aberto; o identificador do morador foi definido em 13/12 como CPF informado no totem (RDY-03). Os [épicos](epics.md), linha 115, reconhecem a falta dos contratos. A [pesquisa](research/technical-integracoes-v1-2026-12-01/research.md), linha 14, distingue solicitação de destravamento de confirmação de abertura; a linha 36 exige confirmar capacidades do terminal instalado.
 
 [E3.3](epics.md), linha 270, depende de evento de saída que encerre a visita. A [saída no PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 239, funciona sem identificação adicional. Falta registrar como os eventos disponíveis serão relacionados às visitas nesse modelo. A [carteira do backend](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/modules/wallet/README.md#L3) explicita `FakePaymentGateway` na revisão inspecionada.
 
@@ -162,11 +161,11 @@ O [RNF-06](prds/prd-Pertin-2026-10-28/prd.md), linha 523, exige painel de saúde
 | Recuperação/Nova senha | FR-4.0.8; E1.3 | Envio coberto; redefinição e validade precisam de aceite completo, RDY-08. |
 | Scan de entrada | FR-4.2.1/2; E3.1/E3.2 | Direção de produto compatível; resultados e integração dependem de RDY-06. |
 | Home | UX-06; E2.4 | Composição compatível; saldo/histórico, notificações e sequência dependem de RDY-09/RDY-11. |
-| Catálogo e sugestão | FR-4.1.1; FR-4.7.1/2; E2.1/E8.1 | Consulta sem compra remota compatível; estoque conflitante, RDY-02; aviso de falta precisa de detalhamento, RDY-08. |
+| Catálogo e sugestão | FR-4.1.1; FR-4.7.1/2; E2.1/E8.1 | Consulta sem compra remota e exibição de estoque autorizadas (RDY-02 resolvido); aviso de falta precisa de detalhamento, RDY-08. |
 | Compra | FR-4.3.7/8; E6 | Leitura, saldo/Pix e comprovante compatíveis; persistência e tratamento financeiro precisam de RDY-04/RDY-05. |
 | Carteira | CAR-01/2/3/4; E5 | Capacidades autorizadas; limites, saldo residual e provedor permanecem em RDY-05/RDY-06. |
-| Histórico | FR-4.4.1/5; E7.1/E7.4 | Canais compatíveis; texto sobre CPF e relato de problema exigem RDY-03/RDY-08. |
-| FAQ | FR-4.1.4; E2.3 | Regra de preço compatível; textos de CPF e não devolução dependem de RDY-03/RDY-05. |
+| Histórico | FR-4.4.1/5; E7.1/E7.4 | Canais compatíveis e CPF informado no totem definido (RDY-03 resolvido); relato de problema depende de RDY-08 e homologação do totem de RDY-06. |
+| FAQ | FR-4.1.4; E2.3 | Regra de preço e CPF informado no totem alinhados (RDY-03 resolvido); política de saldo continua em RDY-05. |
 | Perfil | FR-4.0.2/4; E1.1/E1.7 e UX-09 | Exclusão com carência compatível; saldo, preferências e edição requerem RDY-05/RDY-08. |
 | Notificações/permissão | UX-06/08; E2.4 | Leitura e destino têm base; escopo, origem e momento da permissão requerem RDY-09. |
 | Erros gerais | RNF-04; UX-08 | Recuperação e atualização têm base; sessão e promessa de disponibilidade do PDV exigem RDY-04/RDY-09. |
@@ -183,19 +182,22 @@ O [RNF-06](prds/prd-Pertin-2026-10-28/prd.md), linha 523, exige painel de saúde
 
 ## Próxima sequência BMAD recomendada
 
-1. Resolver RDY-01 com **bmad-architecture**: estabelecer uma referência técnica única e registrar o alinhamento do backend existente.
-2. Resolver RDY-02 a RDY-05 com **bmad-prd**, **bmad-ux** e arquitetura onde necessário: catálogo, identificação no totem, ciclo do pedido e política financeira. Tratar cada decisão separadamente, preservando as confirmadas.
-3. Fechar contratos ou registrar entregas explícitas de definição/homologação para RDY-06. Delimitar uma primeira entrega que possa ser concluída sem depender de decisões futuras.
-4. Reconciliar UX e detalhar aceite/dependências de RDY-07 a RDY-11 com **bmad-create-epics-and-stories**. Acrescentar ou dividir trabalho somente onde a cobertura estiver incompleta, preservando a rastreabilidade.
-5. Executar novamente **bmad-sprint-planning, intenção readiness**. Para PASS, as histórias escolhidas precisam de resultados decididos, dependências satisfeitas ou explícitas e critérios verificáveis.
-6. Após PASS, executar a intenção completa de planejamento para gerar o acompanhamento da plataforma escolhida e então usar **bmad-build** por história.
+1. Prosseguir com RDY-04 e RDY-05: definir ciclo do pedido/sessão e política financeira, preservando as decisões já confirmadas de RDY-01 a RDY-03.
+2. Fechar contratos ou registrar entregas explícitas de definição/homologação para RDY-06. O CPF informado no totem já é uma decisão de produto; o contrato deve implementá-la.
+3. Reconciliar UX e detalhar aceite/dependências de RDY-07 a RDY-11, preservando os identificadores. A hospedagem continua pendente antes do provisionamento dos ambientes gerenciados.
+4. Executar novamente **bmad-sprint-planning, intenção readiness** quando as decisões do escopo escolhido estiverem fechadas. Para PASS, as histórias selecionadas precisam de resultados decididos, dependências satisfeitas ou explícitas e critérios verificáveis.
+5. Após PASS, executar o planejamento da plataforma escolhida e então usar **bmad-build** por história.
 
 Podem avançar entregas delimitadas de documentação, contratos e componentes visuais já decididos. Este relatório não concede PASS a uma fatia específica: ela ainda precisa ser selecionada e passar pela mesma verificação com escopo explícito.
 
-## Verificação desta auditoria
+## Verificação da auditoria original — 2026-12-12
 
 - Resolvidas configuração central e customizações da skill, sem hooks adicionais.
 - Conferidas referências exatas de FR entre os cabeçalhos do PRD e as seções das histórias: 37 presentes, nenhum desconhecido; quatro referências CAR presentes.
 - Conferida equivalência dos tokens JSON oficiais com os do handoff e existência das quatro novas especificações.
 - Conferidos os fluxos por notas, presets, composição e trechos de lógica relevantes. Consultas textuais nos 17 HTMLs de fluxo não localizaram ações explícitas de relato de compra, aviso de falta ou biometria; os achados são de cobertura do handoff e do planejamento.
 - Criado somente este relatório. Fontes oficiais, artefatos Claude, código e status de entrega foram preservados. Sem geração de acompanhamento de sprint e sem execução de testes de aplicação.
+
+## Verificação da reconciliação — 2026-12-13
+
+Revisão documental focada nas três decisões: base técnica confrontada com os arquivos citados do backend; regras de estoque e CPF alinhadas entre PRD, UX, histórias e andamento; IDs FR e de histórias preservados. Sem testes de aplicação, alterações no backend/design ou nova execução do gate global.

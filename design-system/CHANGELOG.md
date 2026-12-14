@@ -1,5 +1,17 @@
 # Revisões do design system
 
+## 2026-12-13 — Margens laterais dos avisos modais
+
+Os avisos apresentados como [BottomSheet](components/BottomSheet/README.md) devem manter 16 dp de margem externa em cada lado, além dos insets horizontais de segurança. O limite é calculado a partir da largura atual da janela, sem alterar a largura máxima existente em telas grandes. O ajuste se aplica à base compartilhada de autenticação, perfil, carteira, scan e showcase.
+
+## 2026-12-13 — Cantos e fechamento dos bottom sheets
+
+Por solicitação do usuário, fica explícito no [contrato de BottomSheet](components/BottomSheet/README.md) que apenas os cantos superiores são arredondados; os inferiores usam raio zero. O fechamento por botão deve aguardar a animação nativa de descida antes de remover a folha ou mudar o destino. A mesma regra vale para autenticação, perfil, carteira, scan e showcase.
+
+## 2026-12-13 — Espaçamento sob as barras do Android
+
+Por solicitação do usuário, o [contrato visual](DESIGN.md#barras-do-sistema-android) passa a exigir insets reais e mais 16 dp de respiro superior para conteúdo e controles. A status bar continua transparente e a fotografia das telas de autenticação pode ocupar o fundo dessa área. O painel de texto em janelas largas também deve respeitar o inset. Esta é uma adaptação Android do handoff; os arquivos do designer são preservados.
+
 ## 2026-12-12 — Incorporação do handoff Claude e centralização
 
 O design system oficial é esta pasta. `pertin-design` preserva artefatos de entrada do Claude para comparação; os recursos executáveis das aplicações são atualizados em tarefas de implementação próprias.

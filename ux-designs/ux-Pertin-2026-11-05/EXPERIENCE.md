@@ -2,7 +2,7 @@
 title: "Experiência do Pertin"
 status: draft
 created: 2026-11-05
-updated: 2026-11-28
+updated: 2026-12-13
 sources:
   - "https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=89-2"
 ---
@@ -66,7 +66,7 @@ Use pt-BR e verbos diretos, como “Ver todas”, “Escaneie o QR Code da porta
 
 - O app lembra o e-mail após entrar ou concluir o cadastro. A tela de senha mostra o e-mail conhecido e salvo e permite trocar de conta. A opção no formulário de e-mail é para biometria em aparelhos compatíveis. A ativação exige uma entrada com senha. As dicas de criação de senha acompanham a digitação.
 - Termos de uso e Política de privacidade vêm do backend. Cada aba exibe skeleton durante a requisição. Em caso de falha, o app tenta abrir o PDF oficial no navegador e oferece nova tentativa.
-- A Home tem um controle para ocultar e exibir saldo e compras recentes. O catálogo mostra os produtos e seus preços. Quantidades restantes e avisos de estoque ficam fora da experiência.
+- A Home tem um controle para ocultar e exibir saldo e compras recentes. O catálogo mostra produtos, preços e informações de estoque da loja, incluindo disponibilidade, quantidade restante, últimas unidades e esgotados. A decisão de 2026-12-13 (RDY-02) substitui a restrição anterior; o catálogo continua informativo, sem reserva ou compra remota.
 - A exclusão desativa a conta e pode ser cancelada durante os 15 dias de carência. Ao entrar dentro do prazo, o morador pode reativar a conta. O backend deve enviar um e-mail de lembrete 24 horas antes da eliminação dos dados e cancelar a tarefa de envio quando o morador reativar a conta.
 
 ### Integração com o Android
@@ -116,7 +116,7 @@ Em cada fluxo, use as recomendações Android para classes de tamanho de janela,
 
 1. Carlos entra no mercado por QR de acesso ou porta disponível e escolhe seus produtos.
 2. No Ponto de Venda, a primeira leitura inicia a sessão física. As demais registram itens, quantidades e total.
-3. Carlos finaliza no totem e paga pelo QR Pix exibido na maquineta. A compra atribuída fica disponível no histórico “No totem”.
+3. Carlos informa seu CPF no totem, finaliza o pedido e paga pelo QR Pix exibido na maquineta. Após a confirmação, a compra vinculada à sua conta fica disponível no histórico “No totem”. O CPF do morador é informado no equipamento, sem depender de dados pessoais retornados pelo Pix.
 4. Ele sai pelo botão físico, conforme a jornada de produto já registrada no rascunho.
 
 ### Relato de problema em uma compra
@@ -129,5 +129,5 @@ Em cada fluxo, use as recomendações Android para classes de tamanho de janela,
 
 - Confirmar regras de início de checkout e pagamento, inclusive elegibilidade por presença, porta aberta e escopo de pagamento fora da quitanda.
 - Confirmar validade do pedido, abandono após primeira leitura, troca de meio de pagamento, tratamento de duplicidade e recuperação para pagamentos sem confirmação.
-- Confirmar identificador disponível para conciliar Pix no totem e como apresentar ou corrigir compras sem atribuição. O detalhe de compra existe no Figma.
+- O identificador do morador no totem está definido: CPF informado no equipamento (RDY-03). Falta homologar o contrato do pedido e da tentativa Pix (RDY-06); compras pagas sem vínculo seguro seguem para revisão operacional e ficam fora do histórico até a atribuição.
 - Confirmar a ordem do tutorial, do pedido de notificações e da Home após o primeiro acesso. Os frames documentam cada superfície. As transições efetivas do protótipo ainda precisam ser verificadas.

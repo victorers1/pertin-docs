@@ -5,7 +5,7 @@ Repositório oficial de toda documentação BMAD do Pertin: requisitos, arquitet
 ## Organização
 
 - [prds](prds/): requisitos e decisões de produto.
-- [epics.md](epics.md): épicos, histórias e critérios de aceite.
+- [epics.md](epics.md): épicos, histórias, critérios de aceite e [andamento das tasks](epics.md#andamento-das-tasks).
 - [architecture](architecture/): decisões técnicas compartilhadas.
 - [ux-designs](ux-designs/): jornadas e experiência do produto.
 - [design-system](design-system/README.md): guia, contrato visual, componentes, APIs e tokens oficiais.

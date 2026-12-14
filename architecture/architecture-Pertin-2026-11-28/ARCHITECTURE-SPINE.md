@@ -7,7 +7,7 @@ paradigm: "Monólito modular com arquitetura hexagonal por módulo"
 scope: "Reconciliação da base técnica e das invariantes compartilhadas entre backend, Android, PDV e backoffice"
 status: draft
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 binds: [RNF-01, RNF-03, RNF-04, RNF-06]
 sources:
   - ../../prds/prd-Pertin-2026-10-28/prd.md
@@ -18,7 +18,7 @@ companions: [stack-tecnica.md, acesso-backoffice.md, carrinho-pdv.md, hospedagem
 
 # Arquitetura central do Pertin
 
-Esta revisão reconcilia o achado RDY-01 do [readiness](../../implementation-readiness.md). As decisões aceitas dos ADRs 0001, 0002 e 0003 do backend substituem as premissas anteriores de Express, Prisma e PostgreSQL/RLS. A seleção de hospedagem e a conformidade integral dos fluxos financeiros têm condições de conclusão próprias, registradas em Deferred.
+Em 2026-12-13, o responsável pelo produto confirmou a arquitetura já implementada no backend como referência oficial, encerrando a escolha de stack de RDY-01 no [readiness](../../implementation-readiness.md). As decisões aceitas dos ADRs 0001, 0002 e 0003 do backend substituem as premissas anteriores de Express, Prisma e PostgreSQL/RLS. A seleção de hospedagem e a conformidade integral dos fluxos financeiros têm condições de conclusão próprias, registradas em Deferred.
 
 ## Design Paradigm
 
@@ -130,5 +130,5 @@ A diretriz Android de AD-6 herda as instruções do working tree da aplicação,
 - **Entrega do contrato:** o CI observado executa validações e build, mas a publicação de revisões identificáveis, a comparação de compatibilidade e a geração/pinagem dos clientes ainda precisam de implementação e evidência. Resolver antes da primeira publicação coordenada que dependa desse mecanismo. Coexistência de versões e atualização obrigatória são requisitos de evolução, sem comprovação nesta revisão.
 - **Porta, terminal e pagamentos reais:** selecionar capacidades externas, estados e homologação antes de aceitar histórias que dependam delas. `FakePaymentGateway` e fixtures não comprovam operação integrada.
 - **Web e produtos Android futuros:** selecionar framework/renderização web e preparar os flavors antes das histórias das respectivas variantes. A base atual do Android continua sendo a interface do cliente.
-- **Políticas de produto e UX:** estoque no catálogo, CPF no totem, prazos do pedido/sessão, limites de carteira e ordem do tutorial permanecem nos respectivos achados de readiness. Esta reconciliação técnica não toma essas decisões.
+- **Políticas de produto e UX:** estoque no catálogo e CPF informado no totem foram confirmados em 2026-12-13 e incorporados ao PRD (RDY-02/RDY-03). Prazos do pedido/sessão, limites de carteira e ordem do tutorial permanecem nos respectivos achados abertos de readiness.
 - **Operação de produção:** fechar dimensionamento, versões/digests das imagens e do mecanismo gerenciado, retenção, RTO/RPO, política de backup e restauração e adaptador de e-mail antes do deploy operacional.

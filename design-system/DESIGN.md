@@ -78,6 +78,14 @@ Exporte vetores para ícones e marcas. Dimensione e comprima imagens raster para
 
 O handoff do Claude usa 390 × 844 como tamanho de referência. Em Compose, o conteúdo deve adaptar-se à largura útil do contêiner. A base do sistema usa margens de 16 dp abaixo de 600 dp, 24 dp a partir de 600 dp e prevê barra lateral e colunas a partir de 840 dp. Mantenha formulários e textos corridos com largura de leitura limitada, cerca de 640 dp. O app deve adaptar todas as telas a smartphones e tablets de qualquer tamanho e a dispositivos dobráveis. A distribuição de cada fluxo em janelas redimensionadas e com dobradiça separadora deve ser validada na implementação. [Guia do sistema](README.md)
 
+### Barras do sistema Android
+
+Adaptação aprovada em 2026-12-13: a status bar permanece transparente. Reserve os insets reais de `safeDrawing` para logos, textos e controles e acrescente 16 dp (`space-4`) de respiro superior ao conteúdo, sem fixar uma altura de status bar. Preserve a proteção inferior para gestos, navegação por três botões e teclado; não duplique insets já consumidos pelo contêiner.
+
+Em Welcome e Login, a foto pode continuar atrás da status bar. O botão de voltar e o painel de conteúdo devem ficar fora dessa área. Na composição de dois painéis, aplique o inset superior também ao painel ao lado da foto, mantendo a logo abaixo do gradiente de contraste. A splash permanece centralizada na área segura.
+
+Em altura compacta, permita a rolagem conjunta de foto, conteúdo e ações para que o espaço reservado às barras não esconda a logo nem torne os botões inacessíveis.
+
 ## Elevation & Depth
 
 Cards de resumo usam contraste de superfície. O botão de escaneamento sobressai à barra com contorno claro e sombra. O sistema exportado prevê 1 dp para cards elevados, 3 dp para FAB, 6 dp para snackbar e 12 dp para diálogos e painéis elevados.

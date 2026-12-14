@@ -2,12 +2,13 @@
 title: "Adendo: PRD Pertin"
 status: draft
 created: 2026-10-28
-updated: 2026-12-01
+updated: 2026-12-13
 ---
 
 ## Entradas confirmadas do produto
 
-- Catálogo e preços são somente informativos fora do mercado.
+- Catálogo, preços e informações de estoque são informativos fora do mercado, sem compra remota nem reserva. A exibição de disponibilidade, falta, quantidade e nível de estoque foi autorizada em 2026-12-13 (RDY-02).
+- A arquitetura adotada é a base já implementada no backend: monólito modular TypeScript, Fastify/Zod, Drizzle/mysql2 e MySQL, conforme o [PRD](prd.md#base-técnica-adotada-e-estado-da-implementação).
 - O morador é criado já associado ao condomínio e à loja correspondente, sem seleção manual na consulta inicial.
 - O morador escaneia os produtos em um Ponto de Venda físico já instalado.
 - O Ponto de Venda existente escaneia produtos e a maquineta acoplada processa o pagamento por Pix.
@@ -36,27 +37,28 @@ Funcionalidades de interação social entre moradores serão avaliadas em uma ve
 - QR de entrada fixo, impresso na frente da porta, sem prova de presença. Falta identificar o equipamento instalado que recebe o comando de destravar e sua interface de integração.
 - Selecionar o provedor de Pix e cartão de menor custo efetivo entre os que suportam recargas e cartões salvos.
 - Semântica de status, eventos e webhooks da transação Pix.
-- Dados permitidos da transação Pix disponíveis para identificar e correlacionar o pagador com o cadastro do morador.
+- Contrato de integração entre totem, pedido identificado pelo CPF informado e tentativa Pix; estados e eventos do terminal ainda dependem de homologação (RDY-06).
 - Modelo de perfis para administradores, supervisores e revisores do operador.
 - Classificação e retenção de imagens e históricos de compras.
 
-## Identificação da compra no Ponto de Venda pelo Pix
+## Identificação da compra pelo CPF informado no totem
 
 No Ponto de Venda, a compra começa pela primeira leitura de código de barras no Ponto de Venda. Não há QR code próprio do Ponto de Venda nem reconhecimento facial nesse fluxo.
 
 Decisões confirmadas:
 
 - A primeira leitura inicia uma Sessão de compra física associada ao equipamento e ao pedido físico.
-- O morador passa os produtos, pressiona o botão de finalizar pedido e inicia o pagamento na maquineta acoplada.
+- O morador passa os produtos, informa seu CPF no totem, pressiona o botão de finalizar pedido e inicia o pagamento na maquineta acoplada.
 - A maquineta apresenta o QR code Pix da transação e processa o pagamento como uma maquineta convencional.
-- Os dados permitidos da transação Pix são usados para identificar o pagador, como CPF, chave Pix ou token fornecido pela infraestrutura.
+- O CPF informado no totem identifica a conta do morador para atribuir o pedido. Esse vínculo não depende dos dados pessoais retornados pelo Pix.
+- A tentativa Pix identifica o pedido e sua confirmação financeira. Uma compra confirmada e atribuída aparece no histórico **No totem**, conforme a FAQ do Claude (RDY-03).
 - A transação é vinculada uma única vez à compra correspondente e ao histórico seguro do morador.
 - Pagamentos sem correlação segura permanecem não atribuídos para revisão operacional.
 - A saída ocorre por um botão físico instalado na porta ou próximo a ela; não há QR code, aplicativo ou reconhecimento facial na saída.
 
 Riscos que precisam ser decididos:
 
-- Formato final do identificador Pix disponível pela maquineta e mecanismo de correlação com o cadastro.
+- Detalhes do contrato técnico que transmite o vínculo CPF/conta/pedido e identifica a tentativa de pagamento, sem reabrir a escolha do CPF como identificador do morador.
 - Regras de privacidade, tokenização, retenção mínima e LGPD para os dados usados na atribuição.
 - Comportamento para Pix recusado, cancelado, expirado ou incompleto.
 - Tratamento de falha de rede entre app, Ponto de Venda, maquineta e serviço.
@@ -77,7 +79,7 @@ Alternativas rejeitadas:
 - O morador pega os produtos e passa cada código de barras no Ponto de Venda.
 - O Ponto de Venda inicia o pedido com a primeira leitura e aguarda o botão de finalização.
 - A maquineta acoplada apresenta o QR Pix para pagamento.
-- Após o pagamento, a compra é atribuída pelos dados permitidos da transação Pix.
+- O morador informa seu CPF no totem para vincular o pedido à conta. Após a confirmação do Pix, a compra atribuída aparece no histórico do app.
 - O morador sai apertando o botão físico de saída.
 - O Ponto de Venda físico já instalado escaneia os produtos; a maquineta existente processa Pix.
 

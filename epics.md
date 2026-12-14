@@ -17,13 +17,16 @@ scopeDecisions:
   - "QR impresso e fixo por porta, compra virtual sem foto ou prova de presença e escolha de provedor de pagamento por menor custo efetivo entre os compatíveis."
   - "2026-12-01 — O PRD final prevalece. A V1 inclui compra virtual durante a visita à quitanda e compra no PDV."
   - "2026-12-01 — Carteira, recargas e cartões incluídos na V1 pelo responsável pelo produto."
-architectureReviewedOn: 2026-12-12
+  - "2026-12-13 — Arquitetura existente do backend adotada; catálogo pode mostrar estoque; CPF informado no totem vincula a compra ao morador (RDY-01 a RDY-03)."
+architectureReviewedOn: 2026-12-13
 
 ---
 
 # Pertin — preparação dos épicos e histórias
 
 Inventário inicial da V1 para os três produtos integrados: app do morador, PDV físico e backoffice. Os identificadores FR vêm do PRD. As referências CAR registram capacidades de carteira confirmadas para a V1 durante o planejamento. O protótipo Android fornece evidências de UI e testes, inclusive do Scan de entrada. A integração de produção deve ser verificada separadamente para cada história.
+
+**Consulta rápida:** [Andamento das tasks](#andamento-das-tasks) · [Tarefas de apoio](#tarefas-de-apoio-e-design-system) · [Pendências por história](#histórias-da-v1) · [Decisões e bloqueios](#decisões-e-bloqueios-conhecidos) · [Critérios de aceite](#histórias-de-usuário).
 
 ## Requisitos funcionais
 
@@ -49,7 +52,7 @@ Inventário inicial da V1 para os três produtos integrados: app do morador, PDV
 | FR-4.3.2 | Registrar itens e quantidades no PDV e apresentar o total para revisão. |
 | FR-4.3.3 | Finalizar no PDV e pagar pelo Pix da maquineta acoplada. |
 | FR-4.3.4 | Disponibilizar comprovante da compra concluída. |
-| FR-4.3.5 | Associar uma transação Pix à compra e, quando houver evidência suficiente, ao morador. Encaminhar casos incertos à revisão operacional. |
+| FR-4.3.5 | Vincular a compra à conta pelo CPF informado no totem e confirmar o pagamento pelo Pix do pedido. Encaminhar casos sem vínculo seguro à revisão operacional. |
 | FR-4.3.6 | Ativar e revogar o PDV por loja e equipamento. |
 | FR-4.3.7 | Ler produtos e montar, revisar ou cancelar o pedido durante a visita pelo app. |
 | FR-4.3.8 | Pagar o pedido presencial pelo app usando saldo ou Pix e compartilhar o comprovante após confirmação. |
@@ -133,7 +136,106 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 | E8 — Operação da loja | O operador acompanha sugestões, avisos de falta e incidentes nas lojas autorizadas. | FR-4.5.1, FR-4.5.3, FR-4.5.4, FR-4.7.1 a FR-4.7.3 |
 | E9 — Publicação por condomínio | O operador publica identidade e conteúdo do próprio ambiente e consulta o histórico dessas mudanças. | FR-4.8.1, FR-4.8.4, FR-4.8.5 |
 
-### Status de entrega da V1
+## Andamento das tasks
+
+Atualizado em **2026-12-13**. Esta é a lista única de consulta do andamento de Android, backoffice e dependências da V1. Os critérios de aceite estão nas [histórias de usuário](#histórias-de-usuário); os detalhes e evidências de execução ficam em `platforms/<plataforma>/implementation-artifacts/`.
+
+**Resumo:** 34 histórias: 4 em andamento, 3 pendentes e 27 pendentes de definição. As sete tarefas DS-01 a DS-04 e DS-09 a DS-11 estão concluídas no escopo de UI; DS-05 a DS-08 estão pendentes. Dos 11 itens de [decisões e bloqueios](#decisões-e-bloqueios-conhecidos), RDY-01 a RDY-03 estão concluídos no escopo documental; oito continuam pendentes de definição. Nenhuma história foi concluída integralmente.
+
+Não foi feita uma auditoria completa do backend, do PDV ou de produção. As pendências de integração abaixo precisam de alinhamento com seus responsáveis; o trabalho de implementação local está restrito a Android e backoffice.
+
+### Tarefas de apoio e design system
+
+Os IDs `DS-*` identificam tarefas locais desta lista e não substituem os IDs das histórias.
+
+| ID | Tarefa / plataforma | Estado | Evidência ou trabalho restante |
+| --- | --- | --- | --- |
+| DS-01 | CardBrand — Android | **Concluída** | Componente, previews, uso na carteira e nas opções de recarga; medição ajustada para fonte a 200%. [Entrega e validação][H]. Apoia E5.3/E5.4. |
+| DS-02 | CategoryItem — Android | **Concluída** | Componente e uso nas categorias do catálogo, contagem com plural e ação na linha. [Entrega e validação][H]. Apoia E2.1. |
+| DS-03 | CalloutCard — Android | **Concluída** | Componente e uso no convite à sugestão do catálogo. [Entrega e validação][H]. Apoia E2.1/E8.1. |
+| DS-04 | PageIndicator — Android | **Concluída** | Componente acessível, demonstração e fallback textual; showcase ampliado para 44 componentes. [Entrega e validação][H]. Não inclui implementação do tutorial. |
+| DS-05 | Ajustar OptionCard/PaymentOption — Android | **Pendente** | Aplicar seleção 500/700 e remover radio/check visual, preservando a semântica de escolha única. Diferença registrada no [changelog][D] e ainda presente nas [superfícies Android][S]. |
+| DS-06 | Ações destrutivas — Android | **Pendente** | Incorporar o tom `danger` ao IconButton e a remoção pela lixeira do QuantityStepper com uma unidade. [Contrato e diferenças][D]; [controles atuais][C]. |
+| DS-07 | Truncamento de nomes de produtos — Android | **Pendente** | Aplicar uma linha com reticências em ProductCard/CartItem, mantendo o nome completo acessível. [Contrato e diferenças][D]; [superfícies atuais][S]. |
+| DS-08 | Completar validação adaptável dos novos componentes — Android | **Pendente** | A entrega já tem previews e teste com fonte a 200%; faltam a matriz completa de limites de largura e transições de dobrável, conforme os [limites da execução][H]. |
+| DS-09 | Respeitar barras do sistema e ampliar respiro superior — Android | **Concluída** | Insets reais e 16 dp de respiro superior; painel de Welcome/Login protegido e rolagem conjunta em altura compacta; status bar transparente. Compilação, 12 testes unitários, três instrumentados e matriz com fonte a 200% passaram. [Registro e evidências](platforms/android/implementation-artifacts/2026-12-13-barras-do-sistema.md). |
+| DS-10 | Corrigir cantos e saída dos bottom sheets — Android | **Concluída** | Base compartilhada com cantos inferiores retos e saída animada antes do fechamento; repetição da ação bloqueada durante a animação. Compilação, 12 testes unitários e sete instrumentados passaram. [Registro e evidências](platforms/android/implementation-artifacts/2026-12-13-bottom-sheets.md). |
+| DS-11 | Acrescentar margens laterais aos avisos modais — Android | **Concluída** | Margem externa mínima de 16 dp por lado, respeitando a janela e os insets, com limites máximos anteriores preservados. Compilação, 12 testes unitários e suíte de três instrumentados passaram em janela compacta e grande. Checagem final de fonte a 200% passou somente na janela grande; repetição compacta e restauração final do emulador não autorizadas. [Registro, evidências e pendência do ambiente](platforms/android/implementation-artifacts/2026-12-13-margens-avisos.md). |
+
+**Próxima tarefa local sugerida: DS-05.** O contrato visual já está definido e a alteração não depende de provedor ou hardware. É uma sugestão de sequência, não uma sprint aprovada. Para uma história funcional, selecione explicitamente seu ID e o escopo de plataforma antes de iniciar.
+
+### Histórias da V1
+
+A evidência de protótipo Android é identificada por [A][A], os registros históricos de execução por [T][T], os novos componentes por [H][H] e as PoCs web por [B][B]. Cada linha informa o que ainda falta para avaliar a história completa. Os critérios detalhados permanecem nos [épicos](#histórias-de-usuário). A implementação web depende da escolha do framework (RDY-11); as evidências de protótipo existentes foram preservadas nas linhas bloqueadas por definições.
+
+| História | Plataforma envolvida | Estado | Evidência disponível / próxima pendência |
+| --- | --- | --- | --- |
+| E1.1 — Criar conta e acompanhar análise | Android + API | **Em andamento** | Cadastro e estado pendente no protótipo [A][A]/[T][T]. Validar vínculo real e restrições de entrada/compra no servidor. |
+| E1.2 — Entrar com PIN e lembrar e-mail | Android + API | **Pendente definição** | Login, troca de conta e persistência local no protótipo [A][A]/[T][T]. Reconciliar lembrança/biometria (RDY-07) e validar autenticação real. |
+| E1.3 — Recuperar senha | Android + API/e-mail | **Pendente definição** | Solicitação e confirmação visível no [fluxo Android][L]. Detalhar a redefinição, validade e uso do link (RDY-08); validar envio e tratamento uniforme das contas. |
+| E1.4 — Provisionar conta e permissões do operador | Backoffice + API | **Pendente definição** | PoCs de contas administrativas, permissões e senha temporária [B][B]. Definir framework web (RDY-11) e validar revogação, autorização e auditoria no backend real. |
+| E1.5 — Garantir continuidade do acesso administrativo | API + operação | **Pendente** | Levantar evidências do bootstrap, proteção atômica do último administrador e recuperação auditada. A PoC web não comprova esses três critérios. |
+| E1.6 — Decidir uma solicitação de cadastro | Backoffice + API + Android | **Pendente definição** | Definir framework web (RDY-11). Verificar fila de moradores, aprovação/rejeição por loja e atualização do acesso no app; depende do acesso operacional de E1.4. |
+| E1.7 — Solicitar ou cancelar a exclusão da conta | Android + API | **Pendente definição** | Fluxo de exclusão e simulação de carência no app [A][A]/[T][T]. Validar ciclo no servidor, reversão, lembrete único, eliminação e retenção financeira (RDY-05). |
+| E2.1 — Consultar catálogo e preços da loja | Android + API | **Em andamento** | Catálogo, categorias, busca e estados de UI [A][A]/[T][T]/[H][H]. Exibição de estoque autorizada (RDY-02 concluído); validar dados e versão publicada da loja no backend real. |
+| E2.2 — Publicar catálogo e preços | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar edição/publicação, rascunhos e isolamento por loja, com resultado consumido pelo app. |
+| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta, busca e acordeões no Android [A][A]/[T][T]. Validar manutenção/publicação pelo operador e aplicar a orientação de CPF informado no totem (RDY-03 concluído) e fechar a política financeira (RDY-05). |
+| E2.4 — Acompanhar informações e notificações na Home | Android + API | **Pendente definição** | Home, resumos e notificações no protótipo [A][A]/[T][T]. Validar dados reais, estado de leitura e destinos; definir sequência/escopo de notificações e tutorial (RDY-09/RDY-11). |
+| E3.1 — Autorizar entrada por QR e registrar a visita | Android + API + controladora | **Pendente definição** | Câmera e resultados simulados com testes históricos [T][T]. A navegação atual ainda leva ao [catálogo][N], não ao pedido vazio; faltam contrato do QR/controladora e homologação (RDY-06). |
+| E3.2 — Entrar pela porta já aberta | Android + PDV + API | **Pendente definição** | Ação sem solicitar autorização pelo QR no protótipo [T][T]. Corrigir o destino atual para pedido vazio [N][N]; validar início da sessão física e atribuição pelo CPF informado no totem (RDY-03 concluído; integração em RDY-06). |
+| E3.3 — Sair e registrar o encerramento da visita | Controladora + API + operação | **Pendente definição** | Definir e homologar o evento que relaciona saída e visita, preservando saída livre pelo botão físico e visita sem compra (RDY-06). |
+| E4.1 — Ativar e revogar tablet por loja | PDV + backoffice + API | **Pendente definição** | Verificar credencial de ativação de uso único, vínculo tablet/loja e revogação nos contratos/equipamentos reais (RDY-06). |
+| E4.2 — Montar e recuperar carrinho físico | PDV + API | **Pendente** | Existe [especificação do carrinho](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md). Verificar implementação, persistência de revisão, recuperação, reenvio e cancelamento. |
+| E4.3 — Finalizar pedido e recuperar Pix na maquineta | PDV + API + terminal/provedor | **Pendente definição** | Homologar revisão de preços, criação única de pedido/cobrança, perda de resposta, expiração e repetição (RDY-06). |
+| E4.4 — Atribuir compra física e disponibilizar comprovante | PDV + API + Android/operação | **Pendente definição** | CPF informado no totem definido (RDY-03 concluído). Validar vínculo CPF/conta/pedido, pagamento confirmado, compra paga não atribuída, comprovante e solicitação fiscal; contrato e homologação em RDY-06. |
+| E5.1 — Consultar saldo e extrato | Android + API | **Em andamento** | Tela e repositório de demonstração [W][W]; há [testes de carteira][WT] no código. Validar saldo real, autorização por conta, estados desconhecidos e restrição de recarga. |
+| E5.2 — Adicionar saldo por Pix | Android + API + provedor | **Pendente definição** | QR, cópia, expiração e repetição na demonstração [W][W]/[WT][WT]. Validar confirmação externa, crédito único e recuperação antes de criar outra cobrança (RDY-04/RDY-05/RDY-06). |
+| E5.3 — Gerenciar cartões para recarga | Android + API + provedor | **Pendente definição** | Formulário, cartões fictícios, remoção e CardBrand [W][W]/[WT][WT]/[H][H]. Definir contrato de tokenização com o provedor (RDY-06); falta tokenização homologada e verificação de que dados completos não são persistidos nem registrados. |
+| E5.4 — Adicionar saldo com cartão | Android + API + provedor | **Pendente definição** | Processamento e resultados simulados [W][W]/[WT][WT]/[H][H]. Validar autorização real, recusa, resultado incerto e crédito único (RDY-04/RDY-05/RDY-06). |
+| E6.1 — Montar o pedido pelo app durante a visita | Android + API | **Pendente definição** | Nos caminhos de entrada consultados, o destino é o catálogo [N][N]. Verificar/implementar leitor de produtos, pedido vazio, quantidades, total, código desconhecido e cancelamento; resolver ciclo do pedido (RDY-04). |
+| E6.2 — Pagar o pedido no app com saldo ou Pix | Android + API + provedor | **Pendente definição** | Verificar checkout do pedido presencial, débito único, saldo insuficiente, Pix, troca de meio e conciliação de pagamentos posteriores (RDY-04/RDY-05/RDY-06). Recarga de carteira não comprova checkout. |
+| E6.3 — Consultar o comprovante da compra pelo app | Android + API | **Pendente** | Verificar comprovante e compartilhamento após confirmação do pedido de E6.2 e inclusão em E7.1; preservar orientação de saída pelo botão físico. |
+| E7.1 — Consultar compras próprias por canal | Android + API | **Em andamento** | Lista, filtros e detalhes no [histórico Android][P], com dados de demonstração [A][A]. Validar filtragem por conta/canal e exclusão de compras pendentes ou não atribuídas. |
+| E7.2 — Pesquisar transações por loja | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar busca e filtros operacionais; comprovar recusa de consulta a outra loja no servidor. |
+| E7.3 — Corrigir atribuição e dados operacionais da compra | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar evidência/motivo da atribuição, auditoria anterior/nova e impossibilidade de alterar itens e valores finalizados. |
+| E7.4 — Enviar e acompanhar relato de compra | Android + backoffice + API | **Pendente definição** | Há formulário, envio e indicação de relato no [código Android][F]. Validar autorização por compra, tratamento pelo operador e preservação do registro financeiro; detalhamento pendente em RDY-08. |
+| E8.1 — Sugerir produto ou avisar falta | Android + backoffice + API | **Pendente definição** | Sugestão coberta pelo protótipo [T][T]; aviso de falta presente no [código Android][F]. Validar recebimento na fila da loja e manutenção do catálogo apenas pelo operador; estoque autorizado (RDY-02 concluído), detalhamento dos avisos em RDY-08. |
+| E8.2 — Organizar e responder à fila de sugestões | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar fila por loja, agrupamento de duplicatas, decisão/justificativa e privacidade dos demais moradores. |
+| E8.3 — Abrir e revisar incidentes manualmente | Backoffice + API + operação | **Pendente definição** | Definir framework web (RDY-11). Verificar abertura, consulta autorizada de evidências e conclusão humana; preservar ausência de acusação ou suspensão automática. |
+| E9.1 — Configurar e publicar identidade e conteúdo | Backoffice/CMS + API + Android | **Pendente definição** | Definir framework web (RDY-11). Verificar edição, preservação de rascunho, publicação e aplicação do conteúdo correto no app da loja. |
+| E9.2 — Isolar administração e auditar publicação | Backoffice/CMS + API | **Pendente definição** | Definir framework web (RDY-11). Verificar isolamento de dados/imagens/configurações e auditoria de cada publicação por autor, condomínio e versão. |
+
+### Decisões e bloqueios conhecidos
+
+Os IDs e o diagnóstico vêm do [relatório de prontidão][R]. Esta lista acompanha suas pendências; não altera requisitos nem reexecuta o gate.
+
+| ID | Estado | O que falta |
+| --- | --- | --- |
+| RDY-01 | **Concluída** | Arquitetura existente do backend adotada em 13/12 e registrada no PRD: monólito modular TypeScript, Fastify/Zod, Drizzle/mysql2 e MySQL. Hospedagem continua como pendência própria de infraestrutura. [Decisão e limites][R]. |
+| RDY-02 | **Concluída** | Exibição de disponibilidade, falta, quantidade e nível de estoque autorizada em 13/12. PRD, EXPERIENCE e E2.1 alinhados; catálogo segue sem compra remota ou reserva. [Decisão][R]. |
+| RDY-03 | **Concluída** | CPF informado no totem identifica o morador; Pix confirma o pagamento do pedido. PRD, adendo, UX e histórias alinhados à FAQ do Claude. Contrato técnico e homologação permanecem em RDY-06. [Decisão][R]. |
+| RDY-04 | **Pendente definição** | Reconciliar sessão, descarte/recuperação do pedido e resultado financeiro incerto. |
+| RDY-05 | **Pendente definição** | Fechar política financeira: limites, recargas, estorno, saldo residual e representação monetária. |
+| RDY-06 | **Pendente definição** | Fechar contratos e homologação de QR, controladora, saída, terminal e provedor. |
+| RDY-07 | **Pendente definição** | Unificar lembrança de e-mail, biometria e apresentação do PIN. |
+| RDY-08 | **Pendente definição** | Completar aceite da redefinição, relatos, avisos de falta, perfil e preferências. Código de UI existente não resolve sozinho o detalhamento. |
+| RDY-09 | **Pendente definição** | Definir ordem/elegibilidade do tutorial e das permissões, tipos de notificação e mensagens de manutenção. |
+| RDY-10 | **Pendente definição** | Definir matriz de acessibilidade e entregas verificáveis de monitoramento, alertas e status externo. |
+| RDY-11 | **Pendente definição** | Escolher framework web e ordenar histórias por dependências e plataforma; depois reavaliar a prontidão da fatia selecionada. |
+
+### Fontes, limites e manutenção
+
+- Consolidação por leitura de documentação e trechos de código em 13/12. A base Android consultada é `b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462`, acrescida das mudanças locais documentadas em [H][H]; a PoC web é `2b8b13adbdf087b6587df22c03fa10c92c40a0e1`.
+- [T][T] é um registro histórico: nomes de classes e inventário de 40 componentes antecedem a atualização de 13/12. Use [H][H] para a validação recente dos 44 componentes. A existência dos demais testes no código não significa que foram reexecutados nesta consolidação.
+- O app compõe repositórios de demonstração por padrão [A][A]. Interfaces e adaptadores remotos preparados não comprovam conexão ou aceite do backend real. As PoCs web também usam API simulada [B][B].
+- As antigas notas de [denúncias fora do MVP](platforms/android/implementation-artifacts/spec-denuncias-fora-do-mvp-1.md) são histórico de planejamento. A nota antiga de [cartão em MVP 2](platforms/android/implementation-artifacts/deferred-work.md) foi superada pela inclusão da recarga por cartão na V1 dos [épicos](#carteira-na-v1); não deve ser usada para retirar E5.3/E5.4 desta lista.
+- Ao iniciar trabalho, informe o ID e o escopo de plataforma e marque a tarefa como **Em andamento**. Use **Pendente** quando o trabalho puder começar e **Pendente definição** quando uma decisão em aberto impedir o avanço; registre a decisão necessária na própria linha. Ao terminar, atualize a linha existente, registre a data e vincule código/revisão, validação e limites no registro da plataforma. Para subtarefas, use o ID da história como prefixo e preserve o estado de aceite da história completa.
+- **Concluída** exige todos os critérios da tarefa e suas validações aplicáveis. Uma história ou épico só muda para concluído após aceite completo, incluindo integrações. Mantenha a pendência explícita quando a entrega for parcial.
+- Esta consulta não é um planejamento de sprint: não gera `sprint-status.yaml`, não escolhe fornecedor/framework e não concede PASS ao readiness integrado. Não há percentual global de entrega porque histórias, tarefas de apoio e decisões têm escopos diferentes.
+
+## Status de entrega da V1
+
+O quadro abaixo preserva a revisão histórica dos épicos.
 
 Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que todas as histórias atendem aos critérios de aceite, incluindo as integrações aplicáveis. Os [testes do app Android](platforms/android/implementation-artifacts/tests/test-summary.md) registram a cobertura do protótipo. Nesta revisão, os nove épicos seguem em aberto.
 
@@ -149,7 +251,7 @@ Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que t
 | E8 | Validar a fila de sugestões e avisos e a revisão manual de incidentes no backoffice. |
 | E9 | Validar a publicação pelo CMS, o isolamento entre condomínios e a auditoria das mudanças. |
 
-### Sequência e critérios transversais
+## Sequência e critérios transversais
 
 - **Primeira fatia de integração sugerida:** E1.4 e E1.6 habilitam a aprovação de cadastro. E3.1 leva a entrada por QR do Android ao serviço de autorização e registro de visita. A UI e os testes com repositório local são evidência de protótipo. A aceitação de produção exige validação com o controlador da porta.
 - E6.1 usa os caminhos de entrada de E3.1 e E3.2. E6.2 usa a carteira de E5 no pagamento com saldo. A compra no PDV tem suas próprias histórias de ativação, pedido e Pix em E4.
@@ -224,7 +326,7 @@ Como morador autenticado, quero navegar e buscar produtos da loja vinculada para
 
 - **Dado** uma loja associada com catálogo publicado, **quando** abro o catálogo ou busco um produto, **então** vejo nomes e preços vigentes da loja.
 - **Dado** uma busca sem resultado ou com falha, **quando** o app conclui a consulta, **então** vejo o estado correspondente e posso ajustar a busca ou tentar novamente.
-- **Dado** um produto do catálogo, **quando** abro suas informações, **então** o catálogo permanece informativo, sem reserva, exibição de estoque ou início de compra.
+- **Dado** um produto do catálogo, **quando** abro suas informações, **então** posso consultar os dados de disponibilidade, quantidade e nível de estoque publicados para a loja, incluindo últimas unidades e esgotado; o catálogo permanece informativo, sem reserva ou início de compra remota.
 
 #### E2.2 — Publicar catálogo e preços
 
@@ -238,6 +340,7 @@ Como operador autorizado, quero publicar produtos e preços da minha loja para m
 Como morador, quero consultar respostas da minha quitanda para resolver dúvidas antes ou durante a visita. **FR-4.1.4.**
 
 - **Dado** uma FAQ publicada, **quando** busco ou expando uma pergunta, **então** vejo a resposta vigente e consigo recolhê-la mantendo o contexto.
+- **Dado** a dúvida sobre compra no totem, **quando** consulto a FAQ, **então** vejo a orientação de informar meu CPF no equipamento e pagar com Pix na maquineta; a compra confirmada e vinculada aparece no histórico **No totem**.
 - **Dado** um operador autorizado edita uma resposta, **quando** publica a alteração, **então** os moradores da loja passam a consultar a nova resposta.
 
 #### E2.4 — Acompanhar informações e notificações na Home
@@ -262,7 +365,7 @@ Como morador aprovado, quero escanear o QR da porta para entrar na quitanda com 
 Como morador aprovado, quero seguir para a compra com a porta aberta para usar o app ou o PDV sem escanear a porta. **FR-4.2.2.**
 
 - **Dado** uma conta aprovada no fluxo de entrada, **quando** seleciono A porta está aberta, **então** o app abre o pedido vazio da loja associada sem solicitar abertura pelo QR, foto ou outra prova de presença.
-- **Dado** uma entrada sem leitura do QR, **quando** passo o primeiro produto no PDV, **então** a sessão física inicia e a atribuição continua baseada nos dados permitidos do Pix.
+- **Dado** uma entrada sem leitura do QR, **quando** passo o primeiro produto no PDV, **então** a sessão física inicia; na finalização, informo meu CPF no totem para vincular o pedido à minha conta, independentemente dos dados pessoais retornados pelo Pix.
 
 #### E3.3 — Sair e registrar o encerramento da visita
 
@@ -300,7 +403,7 @@ Como morador na quitanda, quero finalizar e pagar por Pix para concluir a compra
 
 Como morador, quero receber a confirmação da minha compra física para consultar o que paguei. **FR-4.3.4, FR-4.3.5.**
 
-- **Dado** um Pix confirmado e uma correlação segura com o pedido e minha conta, **quando** o serviço concilia a compra, **então** a transação é vinculada uma única vez e posso consultar o comprovante.
+- **Dado** meu CPF informado no totem e associado com segurança à minha conta da loja, **quando** o Pix do pedido é confirmado, **então** a compra é vinculada uma única vez, aparece em **No totem** e posso consultar o comprovante, mesmo que o provedor não retorne o CPF do pagador.
 - **Dado** uma compra paga sem identificação segura, **quando** o provedor confirma a transação, **então** a compra segue para revisão operacional, sem atribuição por proximidade ou ordem temporal.
 - **Dado** uma compra física concluída com opção de envio fiscal, **quando** solicito a nota no PDV, **então** o sistema encaminha a solicitação de envio por e-mail.
 
@@ -376,6 +479,7 @@ Como morador, quero consultar e compartilhar o comprovante para conferir o que p
 Como morador, quero filtrar e consultar minhas compras para conferir os detalhes de cada pagamento. **FR-4.4.1.**
 
 - **Dado** compras concluídas no app e no PDV, **quando** uso os filtros Pelo app e No totem, **então** vejo apenas as compras da minha conta no canal escolhido, com acesso a data, loja, total e itens.
+- **Dado** uma compra paga no totem vinculada à minha conta pelo CPF informado no equipamento, **quando** consulto o filtro **No totem**, **então** a compra aparece no meu histórico sem depender de identificação pessoal retornada pelo Pix.
 - **Dado** um pedido pendente, cancelado, recusado ou pago no PDV sem atribuição, **quando** consulto compras concluídas, **então** o pedido fica fora da lista.
 
 #### E7.2 — Pesquisar transações por loja
@@ -437,3 +541,18 @@ Como administrador autorizado, quero acompanhar mudanças por condomínio para r
 
 - **Dado** uma conta sem autorização para um condomínio, **quando** tenta acessar dados, imagens, configuração ou publicação dele, **então** as consultas e alterações são negadas pelo servidor.
 - **Dado** uma configuração publicada por operador autorizado, **quando** consulto a auditoria, **então** vejo autor, condomínio, data, ação e valores anterior e novo, vinculados à publicação.
+
+[A]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/AppDependencies.kt
+[B]: https://github.com/victorers1/pertin-backoffice/blob/2b8b13adbdf087b6587df22c03fa10c92c40a0e1/pocs/COMPARACAO.md
+[C]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/ui/pertin/PertinControls.kt
+[D]: design-system/CHANGELOG.md
+[F]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/storeactions/presentation/StoreReportScreen.kt
+[H]: platforms/android/implementation-artifacts/2026-12-13-componentes-handoff.md
+[L]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/login/presentation/AuthFlowViewModel.kt
+[N]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/navigation/AppDashboard.kt#L119
+[P]: https://github.com/victorers1/pertin-android/tree/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/history/presentation
+[R]: implementation-readiness.md
+[S]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/ui/pertin/PertinSurfaces.kt
+[T]: platforms/android/implementation-artifacts/tests/test-summary.md
+[W]: https://github.com/victorers1/pertin-android/tree/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/wallet
+[WT]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/androidTest/java/com/app/pertin/WalletE2ETest.kt
