@@ -1,7 +1,7 @@
 ---
 title: "Prontidão de implementação — Pertin"
 date: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-14
 workflow: bmad-sprint-planning
 intent: readiness
 verdict: FAIL
@@ -10,7 +10,7 @@ scope: "Planejamento integrado da V1: morador, PDV, backoffice e backend"
 
 # Prontidão de implementação do Pertin
 
-**Veredito: FAIL para iniciar a implementação integrada da V1 com o planejamento atual.** Ainda há decisões funcionais, contratos de integração e critérios de aceite em aberto. RDY-01 a RDY-03 foram reconciliados documentalmente em 2026-12-13; RDY-04 a RDY-11 permanecem abertos. A atualização visual está incorporada, mas ainda faltam reconciliar regras de produto, completar critérios de aceite e definir os contratos das integrações.
+**Veredito da auditoria integrada da V1 — FAIL.** RDY-01 a RDY-05 foram reconciliados documentalmente. RDY-06 a RDY-11 permanecem abertos. A atualização visual está incorporada. A implementação integrada ainda depende de decisões funcionais, contratos de integração e critérios de aceite.
 
 Esta auditoria entrega o diagnóstico de prontidão. Preserva requisitos, histórias, decisões e status existentes. O acompanhamento de sprint permanece sem geração.
 
@@ -24,7 +24,11 @@ Esta auditoria entrega o diagnóstico de prontidão. Preserva requisitos, histó
 
 Fontes atualizadas: [PRD](prds/prd-Pertin-2026-10-28/prd.md), [adendo](prds/prd-Pertin-2026-10-28/addendum.md), [EXPERIENCE](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md), [épicos e andamento](epics.md#andamento-das-tasks) e [contrato do PDV](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md).
 
-Os três conflitos estão resolvidos no planejamento. Isso não comprova conclusão das histórias nem homologação do terminal ou dos pagamentos. A hospedagem de produção continua como pendência própria de infraestrutura, conforme [hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md); adotar o código existente não aprova nem comprova infraestrutura AWS. Os oito demais achados continuam abertos e o gate global não foi reexecutado.
+As três decisões acima resolvem conflitos de planejamento. A hospedagem de produção continua como pendência de infraestrutura. [Hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md)
+
+## Critério para as próximas decisões
+
+Para as próximas escolhas deste relatório, o responsável pelo produto orientou adotar **o que for mais fácil de implementar tecnicamente para um MVP**. Reaproveite os fluxos, componentes e contratos disponíveis que atendam aos requisitos aprovados. Priorize o tempo até o lançamento.
 
 ## Registro histórico de bmad-architecture — 2026-12-12
 
@@ -78,41 +82,44 @@ O diagnóstico se baseia em leitura de fontes e conferências de rastreabilidade
 
 **Limite preservado.** Compra paga sem vínculo seguro com uma conta segue para revisão operacional e fica fora do histórico até atribuição, sem associação por proximidade ou ordem temporal. A definição de produto está encerrada; contrato técnico e homologação do terminal permanecem em RDY-06.
 
-### RDY-04 — Sessão, descarte do pedido e recuperação de pagamento não estão reconciliados
+### RDY-04 — Ciclo do rascunho, sessão e recuperação de pagamento
 
-**Evidências.** As [notas do Claude](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/NOTAS.md#L187) mandam limpar o pedido ao fechar o app e, após 15 minutos minimizado, pedir login e voltar ao pedido vazio. A linha 331 aplica o prazo à sessão. A [pesquisa de integração](research/technical-integracoes-v1-2026-12-01/research.md), linha 22, propõe expiração por inatividade com aviso/retomada e preservação de tentativa de pagamento pendente. [EXPERIENCE](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md), linha 131, mantém validade e abandono em aberto.
+**Estado — Concluída no planejamento.** O fluxo e os critérios de aceite foram registrados em E6.1/E6.2. RDY-05 define a política financeira de duplicidade e RDY-06 acompanha a integração com o provedor. [Histórias](epics.md#e6--compra-presencial-pelo-app)
 
-[E6.1](epics.md), linha 351, cobre montagem e cancelamento; [E6.2](epics.md), linha 360, cobre Pix. Não especificam o resultado de fechar, minimizar, expirar sessão, voltar por outro processo ou receber confirmação financeira depois desses eventos.
+**Conflito original.** O handoff propunha limpar o pedido ao fechar o app e pedir novo login após 15 minutos minimizado. A pesquisa propunha medir inatividade e preservar a tentativa de pagamento em andamento. [Notas do Claude](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/NOTAS.md#L187) · [Pesquisa de integração](research/technical-integracoes-v1-2026-12-01/research.md#2-compra-virtual--e32-e-e6)
 
-**Impacto.** Duas implementações podem perder ou recuperar dados de maneiras diferentes e mostrar resultados diferentes para uma tentativa já criada.
+**Decisões confirmadas.** Antes de iniciar o pagamento, o rascunho pode ser retomado dentro de 15 minutos em segundo plano, inclusive após remover o app dos recentes ou após o Android recriar o processo. O app informa que o rascunho expirou ao tentar retomá-lo. Novo login só é necessário se a sessão estiver inválida. [PRD](prds/prd-Pertin-2026-10-28/prd.md#fr-437-leitura-de-produtos-e-pedido-pelo-app)
 
-**Decisão necessária.** Separar sessão de autenticação, rascunho, pedido e tentativa financeira. Definir a origem e o marco dos prazos, aviso, dados preservados, retomada e apresentação de confirmação tardia, antes de detalhar os critérios de E6.1/E6.2.
+**Escolhas para o MVP.** A Home usa **Ver pagamento** para retomar a mesma compra e consultar seu estado no backend. Se a tela de pagamento continuar aberta ao voltar, o app atualiza o estado nela. As confirmações tardias aparecem no histórico **Pelo app**, com comprovante. A recuperação preserva a identidade da tentativa e evita uma nova cobrança equivalente enquanto o resultado anterior estiver incerto. [Experiência](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md#scan-de-entrada-e-compra-virtual-de-ana) · [AD-7](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md#ad-7--persistência-e-recuperação-da-compra-pelo-app)
 
-**Workflow de correção:** `bmad-architecture` e `bmad-ux`, seguido de critérios em `bmad-create-epics-and-stories`.
+**Workflow aplicado.** `bmad-architecture` definiu a persistência e a recuperação, `bmad-ux` alinhou a retomada e os resultados e `bmad-create-epics-and-stories` detalhou os critérios nas histórias existentes.
 
-### RDY-05 — A política financeira ainda não sustenta todas as mensagens do handoff
+### RDY-05 — Política financeira da carteira e do checkout
 
-**Evidências.** [E6.2](epics.md), linha 361, e o [PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 330, registram pagamentos posteriores para conciliação. A [tela de duplicidade](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Compra.dc.html#L248) afirma que nenhum valor a mais foi cobrado. Falta distinguir a tentativa impedida antes da cobrança de duas confirmações financeiras efetivamente recebidas.
+**Estado — Concluída no planejamento.** O PRD registra a política da carteira, a exclusão com saldo residual e a duplicidade. A arquitetura define representação monetária e conciliação. E1.7, E5 e E6.2 têm critérios de aceite atualizados. [PRD](prds/prd-Pertin-2026-10-28/prd.md#política-da-carteira-no-mvp) · [AD-8](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md#ad-8--valores-e-conciliação-financeira-do-mvp) · [Épicos](epics.md#histórias-de-usuário)
 
-A [carteira](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Saldo.dc.html#L379) aplica R$ 10 a R$ 500. As [notas](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/NOTAS.md#L211) dizem que esses limites precisam de confirmação. [E5](epics.md), linha 114, mantém limites, tokenização e estorno em aberto. A [FAQ](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Faq.dc.html#L111) afirma não devolução do saldo, e a [exclusão de conta](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Perfil.dc.html#L210) anuncia perda do valor. A [pesquisa](research/technical-integracoes-v1-2026-12-01/research.md), linha 28, ainda propõe fechar essa política.
+**Conflito original.** O handoff usava R$ 10 a R$ 500, anunciava perda do saldo na exclusão e mostrava mensagem de ausência de cobrança adicional mesmo no exemplo de duas confirmações. O backend validava outra faixa, e o PRD previa conciliação de pagamentos posteriores. [Carteira no handoff](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Saldo.dc.html#L379) · [Exclusão no handoff](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Perfil.dc.html#L210) · [Duplicidade no handoff](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Compra.dc.html#L248)
 
-**Impacto.** UI, ledger e atendimento podem assumir consequências financeiras diferentes. Limites do exemplo não são uma decisão comercial confirmada.
+**Escolhas para o MVP.**
 
-**Decisões necessárias.** Aprovar limites e escopo de uso da carteira, destino do saldo na exclusão e tratamento de cancelamento, duplicidade e conciliação. Definir quais estados permitem afirmar ausência de cobrança adicional e quais exigem outra mensagem. Completar os critérios de E1.7/E5/E6.2 com os resultados acordados.
+- **Recarga e uso.** Adotada a faixa inclusiva já validada no backend, de **R$ 5,00 a R$ 1.000,00 por recarga** por Pix ou cartão em uma parcela. O saldo é usado no checkout presencial pelo app na loja vinculada. [Validação de valores no backend](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/modules/wallet/domain/card.ts#L33-L34)
+- **Saldo residual.** A política confirmada pelo responsável pelo produto é a perda do saldo residual na exclusão definitiva, ao fim da carência de 15 dias. O app mostra o saldo e o aviso antes da confirmação. Estornos e pagamentos pendentes seguem em conciliação própria. Aplicar a regra a valores reais depende de validar o enquadramento e os termos da carteira em RDY-06. [FR-4.0.4](prds/prd-Pertin-2026-10-28/prd.md#fr-404-exclusão-de-conta-lgpd) · [Resolução BCB nº 96](https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?numero=96&tipo=Resolu%C3%A7%C3%A3o+BCB)
+- **Conciliação.** A primeira confirmação válida conclui a compra. Repetições da mesma transação preservam efeito único. O app distingue tentativa encerrada sem cobrança, resultado incerto, segundo pagamento confirmado e devolução concluída. A equipe financeira conduz a devolução pelo meio original quando elegível e registra ajustes compensatórios na carteira. [Estados do app](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md#recargas-devoluções-e-exclusão) · [Banco Central, devolução de Pix](https://www.bcb.gov.br/meubc/faqs/p/devolucao-de-dinheiro-com-pix)
+- **Representação monetária.** Os campos `*Cents` da API V1 seguem numéricos em centavos inteiros de BRL. O cálculo que usa `bigint` no domínio preserva sua precisão. O adaptador verifica a faixa segura antes de converter para o formato do contrato. [Representação de dinheiro](architecture/architecture-Pertin-2026-11-28/stack-tecnica.md#representação-de-dinheiro)
 
-**Workflow de correção:** `bmad-prd`, seguido de `bmad-architecture` e critérios financeiros de aceite.
+**Workflow aplicado.** `bmad-prd` definiu a política do MVP, `bmad-architecture` fixou os contratos e a integridade dos efeitos, e os critérios de aceite registram os resultados esperados. A integração real, as regras do provedor e a validação de titularidade, liquidação e retenção permanecem em RDY-06. [Pesquisa de integração](research/technical-integracoes-v1-2026-12-01/research.md#3-pix-e-cartões-no-app--e5-e-e6)
 
-### RDY-06 — As integrações precisam de decisões verificáveis para as histórias completas
+### RDY-06 — Contratos de integração e homologação
 
-**Evidências.** O [adendo](prds/prd-Pertin-2026-10-28/addendum.md), linhas 34 e 36, mantém fornecedor/interface do PDV e da porta em aberto; os eventos Pix permanecem em aberto; o identificador do morador foi definido em 13/12 como CPF informado no totem (RDY-03). Os [épicos](epics.md), linha 115, reconhecem a falta dos contratos. A [pesquisa](research/technical-integracoes-v1-2026-12-01/research.md), linha 14, distingue solicitação de destravamento de confirmação de abertura; a linha 36 exige confirmar capacidades do terminal instalado.
+**Estado — Contratos internos definidos, homologação pendente.** O contrato registra resultados, identidades de operação, tratamento de falhas e evidências de aceite para QR, controladora, saída, PDV e provedor. [Contratos de integração da V1](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md) · [AD-9](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md#ad-9--evidência-de-entrada-saída-e-pagamento-externo)
 
-[E3.3](epics.md), linha 270, depende de evento de saída que encerre a visita. A [saída no PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 239, funciona sem identificação adicional. Falta registrar como os eventos disponíveis serão relacionados às visitas nesse modelo. A [carteira do backend](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/modules/wallet/README.md#L3) explicita `FakePaymentGateway` na revisão inspecionada.
+**Escolhas para o MVP.** Reaproveitar o formato e a rota de entrada do backend. Mostrar **Liberação solicitada** quando a controladora só confirmar o aceite. O botão físico continua independente da API e do pagamento. Eventos de saída sem vínculo ficam na porta e na loja. No piloto, visitas encerram por vínculo verificável ou após 30 minutos do registro. No PDV, o CPF informado no totem vincula a conta e a referência externa vincula o pagamento ao pedido. O PSP online é escolhido pelo menor custo efetivo entre os candidatos que comprovarem as capacidades do piloto. [PRD](prds/prd-Pertin-2026-10-28/prd.md#42-acesso-físico-e-identidade) · [Contratos](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md)
 
-**Impacto.** Existem contratos internos e partes implementadas, mas a documentação ainda não permite garantir as capacidades externas exigidas para concluir E3/E4/E5/E6. A disponibilidade de endpoints ou mocks não encerra essa decisão de integração.
+**Evidência do backend.** A rota de entrada valida o QR e registra tentativas. `pos` e `payments` ainda aguardam implementação, `orders` oferece consulta e `wallet` usa `FakePaymentGateway` na revisão inspecionada. [Entrada](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/modules/visits/application/visits-service.ts#L17-L38) · [Limites observados dos módulos](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#pagamentos-recargas-e-devoluções)
 
-**Decisões necessárias.** Documentar formato do QR, resultados da controladora, modelo de evento de saída, identidade da tentativa, estados/webhooks e capacidades do terminal/provedor selecionado. Distinguir tarefas de definição de contrato, implementação com adaptadores substitutos e homologação real. Preservar QR fixo, porta aberta sem prova de presença e saída livre pelo botão, conforme as decisões vigentes.
+**Pendências para o piloto.** Identificar modelo e interface da controladora e da maquineta, provar o acionamento e a recuperação de pedidos em bancada, obter cotação e homologar o PSP online, publicar a revisão integrada do OpenAPI e validar a carteira real, incluindo o tratamento do saldo residual na exclusão. Cada entrega tem dependência e evidência de aceite próprias. [Entregas de integração](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#entregas-de-integração-e-homologação)
 
-**Workflow de correção:** `bmad-architecture`; usar pesquisa técnica apenas para questões que dependam do equipamento ou provedor efetivamente escolhido.
+**Workflow aplicado.** `bmad-architecture` registrou as escolhas do MVP e os contratos de aplicação. O inventário e os termos comerciais determinam a interface de cada adaptador e a homologação correspondente.
 
 ## Achados de prioridade média
 
@@ -162,13 +169,13 @@ O [RNF-06](prds/prd-Pertin-2026-10-28/prd.md), linha 523, exige painel de saúde
 | Scan de entrada | FR-4.2.1/2; E3.1/E3.2 | Direção de produto compatível; resultados e integração dependem de RDY-06. |
 | Home | UX-06; E2.4 | Composição compatível; saldo/histórico, notificações e sequência dependem de RDY-09/RDY-11. |
 | Catálogo e sugestão | FR-4.1.1; FR-4.7.1/2; E2.1/E8.1 | Consulta sem compra remota e exibição de estoque autorizadas (RDY-02 resolvido); aviso de falta precisa de detalhamento, RDY-08. |
-| Compra | FR-4.3.7/8; E6 | Leitura, saldo/Pix e comprovante compatíveis; persistência e tratamento financeiro precisam de RDY-04/RDY-05. |
-| Carteira | CAR-01/2/3/4; E5 | Capacidades autorizadas; limites, saldo residual e provedor permanecem em RDY-05/RDY-06. |
+| Compra | FR-4.3.7/8; E6 | Persistência, retomada e comprovante tardio definidos em RDY-04. Duplicidade e devolução definidas em RDY-05. Integração externa em RDY-06. |
+| Carteira | CAR-01/2/3/4; E5 | Limites, uso do saldo e devolução definidos em RDY-05. Provedor e homologação em RDY-06. |
 | Histórico | FR-4.4.1/5; E7.1/E7.4 | Canais compatíveis e CPF informado no totem definido (RDY-03 resolvido); relato de problema depende de RDY-08 e homologação do totem de RDY-06. |
-| FAQ | FR-4.1.4; E2.3 | Regra de preço e CPF informado no totem alinhados (RDY-03 resolvido); política de saldo continua em RDY-05. |
-| Perfil | FR-4.0.2/4; E1.1/E1.7 e UX-09 | Exclusão com carência compatível; saldo, preferências e edição requerem RDY-05/RDY-08. |
+| FAQ | FR-4.1.4; E2.3 | Regra de preço, CPF informado no totem e política de saldo alinhados (RDY-03/RDY-05). |
+| Perfil | FR-4.0.2/4; E1.1/E1.7 e UX-09 | Exclusão com carência e tratamento de saldo definidos em RDY-05. Preferências e edição seguem em RDY-08. |
 | Notificações/permissão | UX-06/08; E2.4 | Leitura e destino têm base; escopo, origem e momento da permissão requerem RDY-09. |
-| Erros gerais | RNF-04; UX-08 | Recuperação e atualização têm base; sessão e promessa de disponibilidade do PDV exigem RDY-04/RDY-09. |
+| Erros gerais | RNF-04; UX-08 | Reautenticação ao voltar à compra definida em RDY-04. Mensagens de disponibilidade do PDV seguem em RDY-09. |
 | Tutorial | UX-09 | Conteúdo e componentes documentados; prioridade, ordem e persistência precisam de RDY-09. |
 
 ## Pendências históricas e limites da interpretação
@@ -182,11 +189,10 @@ O [RNF-06](prds/prd-Pertin-2026-10-28/prd.md), linha 523, exige painel de saúde
 
 ## Próxima sequência BMAD recomendada
 
-1. Prosseguir com RDY-04 e RDY-05: definir ciclo do pedido/sessão e política financeira, preservando as decisões já confirmadas de RDY-01 a RDY-03.
-2. Fechar contratos ou registrar entregas explícitas de definição/homologação para RDY-06. O CPF informado no totem já é uma decisão de produto; o contrato deve implementá-la.
-3. Reconciliar UX e detalhar aceite/dependências de RDY-07 a RDY-11, preservando os identificadores. A hospedagem continua pendente antes do provisionamento dos ambientes gerenciados.
-4. Executar novamente **bmad-sprint-planning, intenção readiness** quando as decisões do escopo escolhido estiverem fechadas. Para PASS, as histórias selecionadas precisam de resultados decididos, dependências satisfeitas ou explícitas e critérios verificáveis.
-5. Após PASS, executar o planejamento da plataforma escolhida e então usar **bmad-build** por história.
+1. Executar as entregas externas de RDY-06 a partir do inventário do piloto, da cotação do provedor e da revisão integrada do OpenAPI. [Entregas de integração](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#entregas-de-integração-e-homologação)
+2. Reconciliar UX e detalhar aceite/dependências de RDY-07 a RDY-11, preservando os identificadores. A hospedagem continua pendente antes do provisionamento dos ambientes gerenciados.
+3. Executar novamente **bmad-sprint-planning, intenção readiness** quando as decisões do escopo escolhido estiverem fechadas. Para PASS, as histórias selecionadas precisam de resultados decididos, dependências satisfeitas ou explícitas e critérios verificáveis.
+4. Após PASS, executar o planejamento da plataforma escolhida e então usar **bmad-build** por história.
 
 Podem avançar entregas delimitadas de documentação, contratos e componentes visuais já decididos. Este relatório não concede PASS a uma fatia específica: ela ainda precisa ser selecionada e passar pela mesma verificação com escopo explícito.
 

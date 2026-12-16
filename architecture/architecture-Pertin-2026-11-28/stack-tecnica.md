@@ -82,10 +82,9 @@ Esta é a política de evolução aprovada. O backend inspecionado registra `/v1
 
 ## Representação de dinheiro
 
-- O requisito vigente usa unidades monetárias inteiras, em centavos para BRL. A persistência adotada é MySQL, com colunas `BIGINT`. O helper `platform/kernel/money.ts` implementa cálculos em `bigint` e o DTO `{"amountMinor":"1299","currency":"BRL"}` previsto anteriormente.
-- Existe uma divergência adicional no checkout: rotas e repositórios de carteira usam campos numéricos `*Cents`. O helper não demonstra conformidade de todos os módulos. Antes de concluir histórias financeiras, reconcilie representação, limites e serialização com a revisão fixa do OpenAPI e com os clientes; não altere o protocolo publicado implicitamente durante esta revisão documental.
-- A convenção monetária de `bigint` e `MoneyDto` não foi revogada por esta atualização. Os campos numéricos observados são uma divergência a resolver, sem adoção silenciosa como nova regra global.
-- Os clientes preservam a precisão ao interpretar, calcular e formatar os valores. Os limites aceitos e o tipo correspondente no Android ficam para o detalhamento do contrato.
+- O contrato V1 de carteira, catálogo e histórico preserva os campos numéricos `*Cents` em centavos inteiros de BRL. A persistência usa colunas `BIGINT`. O helper `platform/kernel/money.ts` continua disponível para aritmética em `bigint` e contratos que usam `MoneyDto` mantêm `{"amountMinor":"1299","currency":"BRL"}`.
+- Para um campo numérico, valide o valor em cada fronteira de persistência e serialização antes de converter para `number`. O intervalo seguro é de `-(2^53 - 1)` a `2^53 - 1` centavos, sujeito aos limites de cada operação. No Android, use um tipo inteiro com capacidade compatível, como `Long`, e formate reais apenas para exibição. [ECMAScript, inteiros seguros](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-number.issafeinteger) · [AD-8](ARCHITECTURE-SPINE.md#ad-8--valores-e-conciliação-financeira-do-mvp)
+- Para Pix e cartão, valide a faixa inclusiva de 500 a 100.000 centavos por recarga. A homologação verifica os limites, a exatidão do saldo acumulado e a compatibilidade com a revisão fixa do OpenAPI.
 
 ## Configuração de diagnóstico
 

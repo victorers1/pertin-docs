@@ -116,7 +116,7 @@ A decomposição em Pix e cartão segue o [fluxo da Carteira no Figma](https://w
 
 - **Escopo confirmado.** O PRD final prevalece. A V1 inclui a compra virtual no app durante a visita à quitanda (FR-4.3.7 e FR-4.3.8) e a compra no PDV. A compra remota e o início de pedido pelo catálogo ficam fora do escopo.
 - A carteira foi confirmada para a V1. Cartão é meio de **recarga**. O checkout presencial do app descrito no PRD usa saldo ou Pix. A compra no PDV usa Pix na maquineta.
-- A confirmação de pagamento do provedor deve ser requisito para crédito de saldo. Provedor, tokenização, valor mínimo, limites e regras de estorno precisam ser definidos antes de ativar recargas em produção. Os valores e cartões simulados no protótipo servem para testar a UI.
+- O crédito de saldo exige confirmação do provedor. RDY-05 define limites de recarga, devolução e tratamento de saldo residual. A escolha do provedor, a tokenização e a homologação permanecem em RDY-06. Os valores e cartões simulados no protótipo servem para testar a UI.
 - O QR da porta é fixo e impresso. Ainda faltam definir seu formato, a interface com a fechadura instalada e os contratos de conciliação do Pix. Isso afeta a preparação de histórias integradas, inclusive de um Scan que já tem UI e testes com repositório local.
 - O nível de acessibilidade requerido para cada fluxo deve ser alinhado entre o PRD e a meta mais ampla descrita em UX. Preserve as exigências aplicáveis do PRD ao escrever os critérios até que essa diferença seja resolvida.
 
@@ -138,9 +138,9 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 
 ## Andamento das tasks
 
-Atualizado em **2026-12-13**. Esta é a lista única de consulta do andamento de Android, backoffice e dependências da V1. Os critérios de aceite estão nas [histórias de usuário](#histórias-de-usuário); os detalhes e evidências de execução ficam em `platforms/<plataforma>/implementation-artifacts/`.
+Atualizado em **2026-12-14**. Esta é a lista única de consulta do andamento de Android, backoffice e dependências da V1. Os critérios de aceite estão nas [histórias de usuário](#histórias-de-usuário). Os detalhes e evidências de execução ficam em `platforms/<plataforma>/implementation-artifacts/`.
 
-**Resumo:** 34 histórias: 4 em andamento, 3 pendentes e 27 pendentes de definição. As sete tarefas DS-01 a DS-04 e DS-09 a DS-11 estão concluídas no escopo de UI; DS-05 a DS-08 estão pendentes. Dos 11 itens de [decisões e bloqueios](#decisões-e-bloqueios-conhecidos), RDY-01 a RDY-03 estão concluídos no escopo documental; oito continuam pendentes de definição. Nenhuma história foi concluída integralmente.
+**Resumo.** Das 34 histórias, 4 estão em andamento, 3 estão pendentes e 27 estão pendentes de definição. As sete tarefas DS-01 a DS-04 e DS-09 a DS-11 estão concluídas no escopo de UI. DS-05 a DS-08 estão pendentes. Dos 11 itens de decisões e bloqueios, RDY-01 a RDY-05 estão concluídos no escopo documental e RDY-06 tem contratos internos definidos. O restante deste achado e RDY-07 a RDY-11 seguem abertos. [Decisões e bloqueios](#decisões-e-bloqueios-conhecidos)
 
 Não foi feita uma auditoria completa do backend, do PDV ou de produção. As pendências de integração abaixo precisam de alinhamento com seus responsáveis; o trabalho de implementação local está restrito a Android e backoffice.
 
@@ -164,6 +164,12 @@ Os IDs `DS-*` identificam tarefas locais desta lista e não substituem os IDs da
 
 **Próxima tarefa local sugerida: DS-05.** O contrato visual já está definido e a alteração não depende de provedor ou hardware. É uma sugestão de sequência, não uma sprint aprovada. Para uma história funcional, selecione explicitamente seu ID e o escopo de plataforma antes de iniciar.
 
+### PoC do backoffice TanStack
+
+| ID | Tarefa / plataforma | Estado | Evidência ou trabalho restante |
+| --- | --- | --- | --- |
+| BO-01 | Completar as telas da PoC TanStack — Backoffice | **Concluída** | 14 áreas operacionais adicionadas às dez rotas existentes, com ações locais, persistência por usuário/loja e navegação adaptada. Build/TypeScript e conferência focada no navegador aprovados. [Entrega, decisões e limites](platforms/backoffice/implementation-artifacts/2026-12-13-poc-tanstack-completa.md). Escopo de PoC; não conclui histórias integradas. |
+
 ### Histórias da V1
 
 A evidência de protótipo Android é identificada por [A][A], os registros históricos de execução por [T][T], os novos componentes por [H][H] e as PoCs web por [B][B]. Cada linha informa o que ainda falta para avaliar a história completa. Os critérios detalhados permanecem nos [épicos](#histórias-de-usuário). A implementação web depende da escolha do framework (RDY-11); as evidências de protótipo existentes foram preservadas nas linhas bloqueadas por definições.
@@ -176,24 +182,24 @@ A evidência de protótipo Android é identificada por [A][A], os registros hist
 | E1.4 — Provisionar conta e permissões do operador | Backoffice + API | **Pendente definição** | PoCs de contas administrativas, permissões e senha temporária [B][B]. Definir framework web (RDY-11) e validar revogação, autorização e auditoria no backend real. |
 | E1.5 — Garantir continuidade do acesso administrativo | API + operação | **Pendente** | Levantar evidências do bootstrap, proteção atômica do último administrador e recuperação auditada. A PoC web não comprova esses três critérios. |
 | E1.6 — Decidir uma solicitação de cadastro | Backoffice + API + Android | **Pendente definição** | Definir framework web (RDY-11). Verificar fila de moradores, aprovação/rejeição por loja e atualização do acesso no app; depende do acesso operacional de E1.4. |
-| E1.7 — Solicitar ou cancelar a exclusão da conta | Android + API | **Pendente definição** | Fluxo de exclusão e simulação de carência no app [A][A]/[T][T]. Validar ciclo no servidor, reversão, lembrete único, eliminação e retenção financeira (RDY-05). |
+| E1.7 — Solicitar ou cancelar a exclusão da conta | Android + API | **Pendente definição** | Fluxo de exclusão e simulação de carência no app [A][A]/[T][T]. Validar carência, aviso e baixa única do saldo residual na exclusão definitiva, eliminação e retenção. A aplicação da política à carteira real depende de RDY-06. |
 | E2.1 — Consultar catálogo e preços da loja | Android + API | **Em andamento** | Catálogo, categorias, busca e estados de UI [A][A]/[T][T]/[H][H]. Exibição de estoque autorizada (RDY-02 concluído); validar dados e versão publicada da loja no backend real. |
 | E2.2 — Publicar catálogo e preços | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar edição/publicação, rascunhos e isolamento por loja, com resultado consumido pelo app. |
-| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta, busca e acordeões no Android [A][A]/[T][T]. Validar manutenção/publicação pelo operador e aplicar a orientação de CPF informado no totem (RDY-03 concluído) e fechar a política financeira (RDY-05). |
+| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta, busca e acordeões no Android [A][A]/[T][T]. Validar manutenção/publicação pelo operador e aplicar as orientações de identificação no totem, saldo residual e estornos (RDY-03/RDY-05). |
 | E2.4 — Acompanhar informações e notificações na Home | Android + API | **Pendente definição** | Home, resumos e notificações no protótipo [A][A]/[T][T]. Validar dados reais, estado de leitura e destinos; definir sequência/escopo de notificações e tutorial (RDY-09/RDY-11). |
-| E3.1 — Autorizar entrada por QR e registrar a visita | Android + API + controladora | **Pendente definição** | Câmera e resultados simulados com testes históricos [T][T]. A navegação atual ainda leva ao [catálogo][N], não ao pedido vazio; faltam contrato do QR/controladora e homologação (RDY-06). |
+| E3.1 — Autorizar entrada por QR e registrar a visita | Android + API + controladora | **Pendente definição** | Câmera e resultados simulados com testes históricos [T][T]. A navegação atual leva ao [catálogo][N]. O contrato interno do QR e dos resultados da controladora está definido em RDY-06. Faltam o adaptador do equipamento e a homologação em bancada. |
 | E3.2 — Entrar pela porta já aberta | Android + PDV + API | **Pendente definição** | Ação sem solicitar autorização pelo QR no protótipo [T][T]. Corrigir o destino atual para pedido vazio [N][N]; validar início da sessão física e atribuição pelo CPF informado no totem (RDY-03 concluído; integração em RDY-06). |
-| E3.3 — Sair e registrar o encerramento da visita | Controladora + API + operação | **Pendente definição** | Definir e homologar o evento que relaciona saída e visita, preservando saída livre pelo botão físico e visita sem compra (RDY-06). |
+| E3.3 — Sair e registrar o encerramento da visita | Controladora + API + operação | **Pendente definição** | RDY-06 define saída local e encerramento por prazo ou evento verificável. Homologar o botão, eventuais sinais do equipamento e o registro operacional de visitas. |
 | E4.1 — Ativar e revogar tablet por loja | PDV + backoffice + API | **Pendente definição** | Verificar credencial de ativação de uso único, vínculo tablet/loja e revogação nos contratos/equipamentos reais (RDY-06). |
 | E4.2 — Montar e recuperar carrinho físico | PDV + API | **Pendente** | Existe [especificação do carrinho](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md). Verificar implementação, persistência de revisão, recuperação, reenvio e cancelamento. |
 | E4.3 — Finalizar pedido e recuperar Pix na maquineta | PDV + API + terminal/provedor | **Pendente definição** | Homologar revisão de preços, criação única de pedido/cobrança, perda de resposta, expiração e repetição (RDY-06). |
 | E4.4 — Atribuir compra física e disponibilizar comprovante | PDV + API + Android/operação | **Pendente definição** | CPF informado no totem definido (RDY-03 concluído). Validar vínculo CPF/conta/pedido, pagamento confirmado, compra paga não atribuída, comprovante e solicitação fiscal; contrato e homologação em RDY-06. |
 | E5.1 — Consultar saldo e extrato | Android + API | **Em andamento** | Tela e repositório de demonstração [W][W]; há [testes de carteira][WT] no código. Validar saldo real, autorização por conta, estados desconhecidos e restrição de recarga. |
-| E5.2 — Adicionar saldo por Pix | Android + API + provedor | **Pendente definição** | QR, cópia, expiração e repetição na demonstração [W][W]/[WT][WT]. Validar confirmação externa, crédito único e recuperação antes de criar outra cobrança (RDY-04/RDY-05/RDY-06). |
+| E5.2 — Adicionar saldo por Pix | Android + API + provedor | **Pendente definição** | QR, cópia, expiração e repetição na demonstração [W][W]/[WT][WT]. Implementar a faixa de recarga definida em RDY-05 e homologar confirmação, recuperação e crédito único em RDY-06. |
 | E5.3 — Gerenciar cartões para recarga | Android + API + provedor | **Pendente definição** | Formulário, cartões fictícios, remoção e CardBrand [W][W]/[WT][WT]/[H][H]. Definir contrato de tokenização com o provedor (RDY-06); falta tokenização homologada e verificação de que dados completos não são persistidos nem registrados. |
-| E5.4 — Adicionar saldo com cartão | Android + API + provedor | **Pendente definição** | Processamento e resultados simulados [W][W]/[WT][WT]/[H][H]. Validar autorização real, recusa, resultado incerto e crédito único (RDY-04/RDY-05/RDY-06). |
-| E6.1 — Montar o pedido pelo app durante a visita | Android + API | **Pendente definição** | Nos caminhos de entrada consultados, o destino é o catálogo [N][N]. Verificar/implementar leitor de produtos, pedido vazio, quantidades, total, código desconhecido e cancelamento; resolver ciclo do pedido (RDY-04). |
-| E6.2 — Pagar o pedido no app com saldo ou Pix | Android + API + provedor | **Pendente definição** | Verificar checkout do pedido presencial, débito único, saldo insuficiente, Pix, troca de meio e conciliação de pagamentos posteriores (RDY-04/RDY-05/RDY-06). Recarga de carteira não comprova checkout. |
+| E5.4 — Adicionar saldo com cartão | Android + API + provedor | **Pendente definição** | Processamento e resultados simulados [W][W]/[WT][WT]/[H][H]. Aplicar recarga em uma parcela e a mesma faixa do Pix, definidas em RDY-05. Homologar autorização, recusa, recuperação e crédito único em RDY-06. |
+| E6.1 — Montar o pedido pelo app durante a visita | Android + API | **Pendente definição** | Nos caminhos de entrada consultados, o destino é o catálogo [N][N]. Implementar leitor, quantidades, total, código desconhecido, cancelamento e restauração do rascunho definida em RDY-04. O contrato de visita segue em RDY-06. |
+| E6.2 — Pagar o pedido no app com saldo ou Pix | Android + API + provedor | **Pendente definição** | Implementar checkout, recuperação, débito único e devolução assistida conforme RDY-04/RDY-05. A integração real depende de RDY-06. |
 | E6.3 — Consultar o comprovante da compra pelo app | Android + API | **Pendente** | Verificar comprovante e compartilhamento após confirmação do pedido de E6.2 e inclusão em E7.1; preservar orientação de saída pelo botão físico. |
 | E7.1 — Consultar compras próprias por canal | Android + API | **Em andamento** | Lista, filtros e detalhes no [histórico Android][P], com dados de demonstração [A][A]. Validar filtragem por conta/canal e exclusão de compras pendentes ou não atribuídas. |
 | E7.2 — Pesquisar transações por loja | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar busca e filtros operacionais; comprovar recusa de consulta a outra loja no servidor. |
@@ -214,9 +220,9 @@ Os IDs e o diagnóstico vêm do [relatório de prontidão][R]. Esta lista acompa
 | RDY-01 | **Concluída** | Arquitetura existente do backend adotada em 13/12 e registrada no PRD: monólito modular TypeScript, Fastify/Zod, Drizzle/mysql2 e MySQL. Hospedagem continua como pendência própria de infraestrutura. [Decisão e limites][R]. |
 | RDY-02 | **Concluída** | Exibição de disponibilidade, falta, quantidade e nível de estoque autorizada em 13/12. PRD, EXPERIENCE e E2.1 alinhados; catálogo segue sem compra remota ou reserva. [Decisão][R]. |
 | RDY-03 | **Concluída** | CPF informado no totem identifica o morador; Pix confirma o pagamento do pedido. PRD, adendo, UX e histórias alinhados à FAQ do Claude. Contrato técnico e homologação permanecem em RDY-06. [Decisão][R]. |
-| RDY-04 | **Pendente definição** | Reconciliar sessão, descarte/recuperação do pedido e resultado financeiro incerto. |
-| RDY-05 | **Pendente definição** | Fechar política financeira: limites, recargas, estorno, saldo residual e representação monetária. |
-| RDY-06 | **Pendente definição** | Fechar contratos e homologação de QR, controladora, saída, terminal e provedor. |
+| RDY-04 | **Concluída** | Rascunho, validade da sessão e recuperação da tentativa reconciliados no planejamento de Android e API. Critérios de E6.1/E6.2 atualizados. Homologação em RDY-06. [Decisão][R]. |
+| RDY-05 | **Concluída** | Política de carteira, limites, saldo residual, tratamento de duplicidade e representação monetária definidos para Android, API e atendimento financeiro. Critérios de E1.7/E5/E6.2 atualizados. Contratos e homologação em RDY-06. [Decisão][R]. |
+| RDY-06 | **Em andamento** | Contratos internos de Android, API, PDV e backoffice definidos. Pendentes a identificação e a bancada da controladora e da maquineta, cotação e homologação do PSP, revisão integrada do OpenAPI e validação da carteira real. [Entregas de integração](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#entregas-de-integração-e-homologação) |
 | RDY-07 | **Pendente definição** | Unificar lembrança de e-mail, biometria e apresentação do PIN. |
 | RDY-08 | **Pendente definição** | Completar aceite da redefinição, relatos, avisos de falta, perfil e preferências. Código de UI existente não resolve sozinho o detalhamento. |
 | RDY-09 | **Pendente definição** | Definir ordem/elegibilidade do tutorial e das permissões, tipos de notificação e mensagens de manutenção. |
@@ -243,7 +249,7 @@ Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que t
 |---|---|
 | E1 | Validar o provisionamento e a aprovação no backoffice e o ciclo de exclusão no servidor. |
 | E2 | Validar a publicação de catálogo, preços e FAQ pelo operador e a consulta pelo morador da loja vinculada. |
-| E3 | Validar a autorização com o controlador da porta, a abertura do pedido após a entrada e o encerramento da visita pelo evento de saída. |
+| E3 | Validar autorização e resultado da controladora, abertura do pedido após registro e encerramento por prazo ou evento de saída verificável. |
 | E4 | Validar o PDV com ativação por loja, recuperação de carrinho, cobrança na maquineta e conciliação. |
 | E5 | Validar recargas com o provedor de pagamentos, incluindo tokenização e crédito único por confirmação. |
 | E6 | Validar o fluxo do pedido durante a visita até o pagamento, a conciliação e o comprovante. |
@@ -315,8 +321,9 @@ Como operador autorizado, quero revisar contas pendentes da minha loja para libe
 Como morador, quero solicitar exclusão e poder revertê-la durante a carência para controlar meus dados. **FR-4.0.4.**
 
 - **Dado** uma conta ativa, **quando** confirmo a solicitação nas configurações, **então** o servidor desativa o uso do mercado e inicia a carência de 15 dias.
-- **Dado** uma exclusão em carência, **quando** autentico e confirmo a reativação, **então** a exclusão é cancelada e o lembrete agendado deixa de ser aplicável.
-- **Dado** uma exclusão ainda pendente, **quando** chegam as últimas 24 horas e depois o prazo final, **então** o serviço envia um único lembrete e, se o pedido permanecer ativo, elimina os dados pessoais e preserva os registros contábeis anonimizados.
+- **Dada** uma conta com saldo residual, **quando** inicio a exclusão, **então** vejo o valor e o aviso de que perderei o saldo se confirmar e a conta for excluída após 15 dias.
+- **Dada** uma exclusão em carência, **quando** autentico e confirmo a reativação, **então** a exclusão é cancelada, o saldo continua na carteira e o lembrete é desagendado.
+- **Dada** uma exclusão ainda pendente, **quando** chegam as últimas 24 horas e depois o prazo final, **então** o serviço envia um único lembrete, exclui o cadastro e registra a baixa do saldo residual uma única vez para auditoria. O saldo residual é perdido. Os protocolos de pagamentos pendentes e estornos independentes seguem em conciliação.
 
 ### E2 — Consulta à quitanda
 
@@ -341,6 +348,7 @@ Como morador, quero consultar respostas da minha quitanda para resolver dúvidas
 
 - **Dado** uma FAQ publicada, **quando** busco ou expando uma pergunta, **então** vejo a resposta vigente e consigo recolhê-la mantendo o contexto.
 - **Dado** a dúvida sobre compra no totem, **quando** consulto a FAQ, **então** vejo a orientação de informar meu CPF no equipamento e pagar com Pix na maquineta; a compra confirmada e vinculada aparece no histórico **No totem**.
+- **Dada** uma dúvida sobre a carteira, **quando** consulto a FAQ, **então** encontro a faixa de recarga, a loja em que posso usar o saldo, a regra de perda do saldo residual e o canal de atendimento para estornos.
 - **Dado** um operador autorizado edita uma resposta, **quando** publica a alteração, **então** os moradores da loja passam a consultar a nova resposta.
 
 #### E2.4 — Acompanhar informações e notificações na Home
@@ -356,23 +364,25 @@ Como morador, quero ver as informações mais relevantes da minha conta e abrir 
 
 Como morador aprovado, quero escanear o QR da porta para entrar na quitanda com a visita registrada. **FR-4.2.1.**
 
-- **Dado** um QR válido da minha loja e uma conta aprovada, **quando** o serviço autoriza a leitura, **então** registra a visita identificada e o app confirma a entrada e abre o pedido vazio.
+- **Dado** um QR válido da minha loja e uma conta aprovada, **quando** o serviço autoriza a leitura e a controladora aceita o comando, **então** o backend registra ou recupera a visita identificada. O app informa que a liberação foi solicitada e abre o fluxo de compra. Só confirma abertura física com evidência da porta.
 - **Dado** um QR inválido, desativado ou de outra loja, ou uma conta pendente, **quando** a tentativa chega ao serviço, **então** a porta não é acionada e o app mostra o resultado correspondente.
 - **Dado** uma falha de serviço ou permissão de câmera, **quando** tento usar o scanner, **então** vejo uma alternativa de recuperação e o app mantém a tentativa distinta de uma entrada autorizada.
+- **Dada** uma solicitação com resposta perdida, **quando** o app repete a mesma operação, **então** o serviço recupera o resultado sem enviar um segundo comando nem duplicar a visita.
 
 #### E3.2 — Entrar pela porta já aberta
 
 Como morador aprovado, quero seguir para a compra com a porta aberta para usar o app ou o PDV sem escanear a porta. **FR-4.2.2.**
 
-- **Dado** uma conta aprovada no fluxo de entrada, **quando** seleciono A porta está aberta, **então** o app abre o pedido vazio da loja associada sem solicitar abertura pelo QR, foto ou outra prova de presença.
+- **Dada** uma conta aprovada no fluxo de entrada, **quando** seleciono **A porta está aberta**, **então** a API registra ou recupera uma visita da loja vinculada pela declaração e o app abre a compra sem solicitar abertura pelo QR, foto ou outra prova de presença.
 - **Dado** uma entrada sem leitura do QR, **quando** passo o primeiro produto no PDV, **então** a sessão física inicia; na finalização, informo meu CPF no totem para vincular o pedido à minha conta, independentemente dos dados pessoais retornados pelo Pix.
 
 #### E3.3 — Sair e registrar o encerramento da visita
 
-Como morador, quero sair usando o botão físico para encerrar a visita com ou sem compra. **FR-4.2.3, FR-4.2.4.**
+Como morador, quero sair usando o botão físico com ou sem compra. A operação acompanha o encerramento da visita pelos registros disponíveis. **FR-4.2.3, FR-4.2.4.**
 
-- **Dado** uma visita ativa, inclusive com pagamento pendente ou sem atribuição, **quando** pressiono o botão físico, **então** a saída é liberada, independentemente do estado financeiro.
-- **Dado** uma visita sem compra concluída atribuída, **quando** o evento de saída encerra a visita, **então** o operador pode consultar a visita sem compra e nenhuma suspeita é criada automaticamente.
+- **Dada** uma visita ativa, **quando** pressiono o botão físico, **então** a saída é liberada localmente, inclusive com pagamento pendente ou com a API e a rede indisponíveis.
+- **Dado** um evento de saída com vínculo verificável, **quando** o serviço o processa, **então** encerra somente a visita correspondente. Um evento genérico permanece no histórico da porta e da loja, sem atribuição individual.
+- **Dada** uma visita sem saída vinculada, **quando** completam 30 minutos do registro no servidor, **então** a visita encerra para novas compras. O operador pode consultar as visitas sem compra atribuída, sem classificação automática de suspeita. Tentativas financeiras iniciadas continuam em conciliação.
 
 ### E4 — Compra no PDV
 
@@ -398,6 +408,7 @@ Como morador na quitanda, quero finalizar e pagar por Pix para concluir a compra
 - **Dado** um pedido revisado e conexão ativa, **quando** finalizo, **então** o servidor cria um único pedido e o PDV gera o Pix na maquineta; se os preços mudaram, vejo o novo total antes da cobrança.
 - **Dado** uma resposta perdida ao finalizar ou iniciar cobrança, **quando** retomo a sessão, **então** o PDV recupera o pedido e o estado da tentativa anterior antes de oferecer uma nova cobrança.
 - **Dado** uma cobrança expirada, cancelada ou confirmada, **quando** consulto seu estado, **então** vejo nova tentativa ou encerramento quando aplicável, e confirmações repetidas não duplicam a compra.
+- **Dados** dois pedidos simultâneos na mesma loja, **quando** a maquineta ou o provedor confirma o pagamento de um deles, **então** a referência e o valor verificados concluem apenas o pedido correspondente, preservando a atribuição do morador como estado separado.
 
 #### E4.4 — Atribuir compra física e disponibilizar comprovante
 
@@ -416,6 +427,7 @@ Como morador autenticado, quero consultar meu saldo e minhas movimentações par
 - **Dado** que a carteira foi carregada, **quando** abro a tela, **então** vejo o saldo em BRL e o extrato da minha própria conta, com data, valor e identificação de cada lançamento.
 - **Dado** que ainda não tenho movimentações ou que a consulta falhou, **quando** abro o extrato, **então** o app apresenta o estado correspondente e oferece nova tentativa na falha, sem apresentar saldo desconhecido como zero.
 - **Dado** que a V1 restringe recarga a moradores aprovados, **quando** um morador pendente consulta a carteira em um fluxo permitido, **então** vê a restrição da recarga.
+- **Dado** um saldo vinculado à minha loja, **quando** consulto o extrato, **então** vejo apenas meus lançamentos e as devoluções efetivadas como movimentos individuais. Uma compra em outra loja fica inelegível para uso desse saldo.
 
 #### E5.2 — Adicionar saldo por Pix
 
@@ -444,6 +456,9 @@ Como morador aprovado, quero recarregar com um cartão novo ou salvo para escolh
 #### Verificação comum às histórias de carteira
 
 - Testar autorização por conta e por status de cadastro, saldos em centavos, confirmações duplicadas e recuperação de falhas.
+- Para Pix e cartão em uma parcela, aceitar de 500 a 100.000 centavos por recarga, inclusive, e rejeitar valores fracionários ou fora da faixa antes de criar a cobrança. Exibir a faixa no formulário.
+- Em recarga com resposta perdida ou resultado incerto, recuperar a mesma tentativa antes de criar outra e verificar que a confirmação produz um único crédito. [AD-7](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md#ad-7--persistência-e-recuperação-da-compra-pelo-app)
+- Para recarga devolvida, confirmar que o estorno gera um único lançamento compensatório. Se o valor já tiver sido parcialmente usado e faltar saldo, bloquear novas operações de carteira e registrar a diferença para conciliação assistida. Verificar que o extrato preserva o original e que o saldo disponível permanece não negativo. [AD-8](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md#ad-8--valores-e-conciliação-financeira-do-mvp)
 - Usar o contrato visual e os componentes oficiais da Carteira como referência visual e verificar leitura de texto, foco, contraste e ações em janelas compactas e expandidas.
 - Usar confirmação e tokenização de um provedor habilitado em homologação antes de considerar concluída a integração de produção.
 
@@ -456,14 +471,22 @@ Como morador aprovado, quero ler os códigos de barras dos produtos no app para 
 - **Dado** que a entrada foi registrada ou que usei **A porta está aberta**, **quando** inicio a compra pelo app, **então** vejo o leitor de produtos e um pedido vazio da loja da visita.
 - **Dado** um código de barras válido, **quando** o leio, **então** o app atualiza itens, quantidades e total. Se o código for desconhecido, mantém o pedido e informa o erro.
 - **Dado** um pedido vazio, **quando** reviso a compra, **então** o pagamento fica indisponível. Se eu decidir cancelar um pedido em andamento, o app pede confirmação.
+- **Dado** um rascunho sem pagamento iniciado da minha conta, loja e visita, **quando** retomo a compra antes de completar 15 minutos em segundo plano, **então** vejo os mesmos itens e quantidades, inclusive após remover o app dos recentes ou recriar o processo.
+- **Dado** um rascunho com 15 minutos ou mais em segundo plano, **quando** tento retomá-lo, **então** vejo o aviso de expiração e começo com o leitor vazio se ainda puder comprar na visita atual. Uma sessão válida segue aberta. Com uma sessão inválida, o app pede login antes de exibir dados da conta.
 
 #### E6.2 — Pagar o pedido no app com saldo ou Pix
 
 Como morador aprovado, quero pagar meu pedido pelo app para concluir a compra na quitanda. **FR-4.3.8.**
 
 - **Dado** um pedido com produtos, **quando** escolho saldo, **então** o serviço confirma a compra e atualiza o saldo uma única vez se houver crédito suficiente. Se faltar saldo, o app oferece Pix.
-- **Dado** que escolhi Pix, **quando** inicio a cobrança, **então** vejo o valor, o QR, o código copia e cola e a validade de 10 minutos. Se expirar, posso gerar outro código para o mesmo pedido.
+- **Dado** que escolhi Pix, **quando** inicio a cobrança, **então** vejo o valor, o QR, o código copia e cola e a validade de 10 minutos. Após a expiração, posso gerar outro código para o mesmo pedido se o serviço confirmar que a tentativa anterior terminou sem pagamento e a compra ainda estiver autorizada.
 - **Dado** um Pix ainda válido, **quando** troco a forma de pagamento, **então** o app avisa que o código continua válido até expirar. Apenas a primeira confirmação conclui a compra, e qualquer pagamento posterior é registrado para conciliação.
+- **Dada** uma compra com tentativa iniciada, **quando** saio da tela ou peço cancelamento, **então** a tentativa permanece consultável. O cancelamento sem cobrança só é confirmado após o encerramento de todas as tentativas sem pagamento. Uma confirmação excepcional após o cancelamento é encaminhada à devolução assistida. Uma compra já paga segue o atendimento de estorno.
+- **Dada** uma compra já confirmada, **quando** o backend comprova que a nova tentativa foi impedida sem efeito financeiro, **então** o app informa que essa tentativa não gerou cobrança adicional. Uma confirmação repetida da mesma transação mantém o pedido e o efeito únicos.
+- **Dada** uma segunda transação efetivamente confirmada para a mesma compra, **quando** consulto o detalhe, **então** o app informa o valor adicional e o estado da devolução assistida, mantendo o comprovante original. A devolução só aparece como concluída após confirmação, com o valor devolvido separado da cobrança original.
+- **Dada** uma resposta perdida ao iniciar o pagamento, **quando** consulto ou reenvio a mesma operação, **então** recupero o mesmo pedido e a mesma tentativa. Enquanto o resultado estiver incerto, o app oferece consulta e nenhuma cobrança equivalente é criada.
+- **Dado** um pagamento que precisa ser recuperado, **quando** volto após fechar o app, expirar a sessão ou encerrar a visita, **então** posso consultar o estado do mesmo pedido pela ação **Ver pagamento** na Home, após autenticação quando necessária. Se a tela de pagamento ainda estiver aberta, o estado é atualizado nela. Uma falha de consulta oferece nova consulta.
+- **Dada** uma confirmação recebida enquanto o app estava fechado, **quando** consulto o histórico da minha conta, **então** a compra aparece uma vez em **Pelo app**, com comprovante disponível.
 
 #### E6.3 — Consultar o comprovante da compra pelo app
 

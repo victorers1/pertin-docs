@@ -32,12 +32,11 @@ Funcionalidades de interação social entre moradores serão avaliadas em uma ve
 
 ## Detalhes técnicos e decisões em aberto
 
-- Fornecedor, SDK ou API e esquema de eventos do Ponto de Venda.
+- Identificar modelo, adquirente e interface autorizada do Ponto de Venda instalado e homologar a correlação de cobrança e pedido.
 - Fornecedor da câmera e API usada apenas para investigação humana de incidentes.
 - QR de entrada fixo, impresso na frente da porta, sem prova de presença. Falta identificar o equipamento instalado que recebe o comando de destravar e sua interface de integração.
 - Selecionar o provedor de Pix e cartão de menor custo efetivo entre os que suportam recargas e cartões salvos.
-- Semântica de status, eventos e webhooks da transação Pix.
-- Contrato de integração entre totem, pedido identificado pelo CPF informado e tentativa Pix; estados e eventos do terminal ainda dependem de homologação (RDY-06).
+- Mapear os estados e eventos do provedor escolhido ao contrato interno de pagamentos e homologar criação, consulta, confirmação, conciliação e devolução. O contrato do totem separa o CPF informado, o pedido e a tentativa Pix. [Integrações V1](../../architecture/architecture-Pertin-2026-11-28/integracoes-v1.md)
 - Modelo de perfis para administradores, supervisores e revisores do operador.
 - Classificação e retenção de imagens e históricos de compras.
 

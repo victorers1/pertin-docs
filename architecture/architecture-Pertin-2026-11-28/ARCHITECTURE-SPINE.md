@@ -7,13 +7,13 @@ paradigm: "Monólito modular com arquitetura hexagonal por módulo"
 scope: "Reconciliação da base técnica e das invariantes compartilhadas entre backend, Android, PDV e backoffice"
 status: draft
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-14
 binds: [RNF-01, RNF-03, RNF-04, RNF-06]
 sources:
   - ../../prds/prd-Pertin-2026-10-28/prd.md
   - ../../epics.md
   - https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr
-companions: [stack-tecnica.md, acesso-backoffice.md, carrinho-pdv.md, hospedagem.md, monitoramento.md]
+companions: [stack-tecnica.md, acesso-backoffice.md, carrinho-pdv.md, hospedagem.md, monitoramento.md, integracoes-v1.md]
 ---
 
 # Arquitetura central do Pertin
@@ -75,13 +75,35 @@ flowchart LR
 
 Nesta revisão, a implementação do usuário se limita ao app e ao backoffice. O backend permanece somente para consulta, sob responsabilidade de outro desenvolvedor; necessidades de mudança são registradas para alinhamento, sem alteração desse repositório.
 
+### AD-7 — Persistência e recuperação da compra pelo app
+
+- **Binds:** Android do morador e interfaces de `orders`, `payments` e `wallet` para E6.1/E6.2. A recuperação de tentativa financeira também se aplica às recargas de E5.2/E5.4.
+- **Prevents:** perda do rascunho na recriação do processo, perda de resultado financeiro e duplicação de pedido, cobrança, débito ou crédito após reenvio.
+- **Rule:** o Android persiste o rascunho local no escopo de conta, loja e visita. Ao voltar, usa o instante salvo da ida para segundo plano para verificar os 15 minutos, independentemente da validade da autenticação. Antes de enviar uma solicitação financeira, o app persiste sua identidade de operação para reenvio ou consulta. O backend define o estado oficial do pedido e das tentativas, conforme a propriedade de AD-1, e recupera a mesma operação quando recebe novamente o mesmo identificador, inclusive se a primeira resposta se perdeu. O backend verifica o resultado de tentativas iniciadas mesmo após o vencimento do código Pix, o fechamento do app, a perda da sessão ou o fim da visita. Consultas seguem AD-2 e cada confirmação aplica seu efeito uma única vez conforme AD-3. Uma nova tentativa equivalente exige resultado definitivo sem cobrança na tentativa anterior. A troca explícita de meio com Pix válido segue FR-4.3.8, com a primeira confirmação concluindo a compra e as posteriores indo para conciliação.
+
+### AD-8 — Valores e conciliação financeira do MVP
+
+- **Binds:** `wallet`, `orders`, `payments`, atendimento financeiro e clientes V1 de carteira e compra pelo app. Aplica RNF-03 e os critérios de E1.7, E5 e E6.2.
+- **Prevents:** perda de precisão, trânsito de saldo entre lojas, dupla conclusão ou devolução e perda da obrigação financeira após exclusão de conta.
+- **Rule:** os campos numéricos `*Cents` da API V1 representam centavos inteiros em BRL dentro da faixa segura de JavaScript. Adaptadores verificam limites antes de converter, persistir ou publicar valores, incluindo saldos acumulados. Cálculos que usam o helper de dinheiro mantêm `bigint` no domínio. O backend vincula a recarga à conta e à loja de origem e verifica esse escopo no débito de compra. Para cada pagamento ou devolução, verifica a referência da transação, valor, moeda, escopo e estado antes de registrar o efeito, conforme AD-1 a AD-3.
+
+  O primeiro pagamento válido registrado atomicamente conclui a compra elegível. O identificador da transação distingue reenvio do mesmo efeito de um segundo pagamento real. Um pagamento adicional ou confirmado após cancelamento definitivo fica vinculado ao pedido em conciliação. O estorno usa registro próprio com referência à origem, valor, estado e responsável, incluindo quando o financeiro o inicia no painel do provedor. Cada devolução só produz efeito uma vez e as devoluções vinculadas respeitam o valor da transação original. A confirmação do provedor é a evidência de devolução externa. Movimentos na carteira usam lançamentos compensatórios, preservam o histórico e mantêm saldo disponível não negativo. Se uma reversão de recarga superar o saldo disponível, a carteira fica bloqueada para novas recargas e pagamentos com saldo, e a diferença permanece em conciliação assistida.
+
+  A exclusão definitiva baixa o saldo residual uma única vez, com motivo e valor auditáveis, conforme a regra de produto e a validação do arranjo contratado. Solicitações em carência preservam o saldo. Tentativas pendentes e estornos independentes da exclusão têm protocolo financeiro separado do cadastro, com acesso restrito e retenção limitada à finalidade e ao prazo aplicáveis. Uma recarga só confirmada depois do encerramento segue para conciliação com a transação de origem.
+
+### AD-9 — Evidência de entrada, saída e pagamento externo
+
+- **Binds:** `visits`, `pos`, `payments` e `wallet`, interfaces de Android e backoffice e adaptadores da controladora, maquineta e provedor.
+- **Prevents:** confundir autorização com abertura física, atribuir saída sem vínculo, duplicar comandos externos e associar pagamento ao pedido pela ordem temporal ou pelo CPF do Pix.
+- **Rule:** o backend usa o QR fixo para autorizar a porta da loja e usa o retorno da controladora para qualificar o resultado do comando idempotente. A visita tem conta, loja, identificador e validade de 30 minutos no piloto. O botão de saída opera localmente e um evento genérico é registrado apenas no escopo da porta e da loja. Somente um vínculo verificável permite encerrar a visita pelo evento antes do prazo. O terminal e o provedor online usam tentativas internas e referências externas estáveis para recuperar comandos e validar confirmações. O identificador do pagamento vincula o Pix ao pedido do totem. O CPF informado no totem vincula a conta no escopo da loja. Cada integração exige as evidências específicas de bancada ou sandbox do contrato. [Integrações V1](integracoes-v1.md)
+
 ## Consistency Conventions
 
 | Concern | Convention |
 | --- | --- |
 | Identidade e escopo | `Principal`, autorização por loja/ação e vínculo com a conta, conforme AD-2 e o contrato de acesso. |
 | Erros e paginação | Consumir o envelope e os schemas da revisão fixa do OpenAPI; usar código estável de erro. O código observado usa `{ error: { code, message, requestId, details? } }` e paginação por cursor. |
-| Valores monetários | Unidades monetárias inteiras. A convenção planejada de `bigint`/`MoneyDto` permanece vigente; a diferença para `*Cents` numérico é uma divergência de implementação a reconciliar, sem alterar o código ou adotar um formato global novo nesta revisão. |
+| Valores monetários | Centavos inteiros em BRL. Campos `*Cents` numéricos da V1 seguem AD-8. O helper de domínio preserva `bigint` e os contratos que usam `MoneyDto` mantêm sua representação publicada. |
 | Tempo e identidade persistida | O backend observado usa UUIDv7 em `BINARY(16)` e `DATETIME(3)` em UTC; os formatos REST vêm dos schemas. |
 | Operação e auditoria | Logs sem segredos; eventos operacionais e auditoria seguem sua política de gravação e escopo. Metas de retenção e recuperação são fechadas antes da preparação de produção. |
 
@@ -115,8 +137,8 @@ A diretriz Android de AD-6 herda as instruções do working tree da aplicação,
 | --- | --- | --- |
 | Contas e aprovação | Módulo identity e aplicações clientes | AD-1, AD-2, AD-4 |
 | Catálogo e publicação | Módulos catalog/CMS e suas interfaces | AD-1, AD-2, AD-4 |
-| Entrada e visita | Módulo visits e adaptador da controladora | AD-1, AD-2, AD-4 |
-| Pedido, pagamento e carteira | Módulos orders/wallet e futuras integrações payments/pos | AD-1, AD-2, AD-3, AD-4 |
+| Entrada e visita | Módulo visits e adaptador da controladora | AD-1, AD-2, AD-4 e AD-9 |
+| Pedido, pagamento e carteira | Módulos orders/wallet e futuras integrações payments/pos | AD-1 a AD-4 e AD-7 a AD-9 |
 | Atendimento e incidentes | Módulo support e backoffice | AD-1, AD-2, AD-3 |
 | Ambientes e operação | Composição, migrações, jobs e observabilidade | AD-3, AD-5 |
 | Clientes e design system | Bases Android/web e documentação central | AD-4, AD-6 |
@@ -124,11 +146,11 @@ A diretriz Android de AD-6 herda as instruções do working tree da aplicação,
 ## Deferred
 
 - **Hospedagem:** reconciliar a escolha anterior de Google Cloud com o ADR 0006, que propõe AWS sem infraestrutura implantada. A situação deve estar decidida antes de preparar os ambientes gerenciados; esta revisão não provisiona recursos.
-- **Conformidade monetária:** o helper de domínio usa `bigint`/`MoneyDto`, mas rotas e repositórios de carteira usam `*Cents` numérico. Resolver representação, limites, serialização e compatibilidade antes de concluir as histórias financeiras afetadas; o relatório de readiness continua aplicável.
+- **Integração financeira:** AD-8 fixa a representação monetária da V1 e o fluxo de estorno. O contrato versionado, as garantias dos adaptadores, a operação de devoluções pelo provedor e a homologação financeira seguem em RDY-06.
 - **Transações entre módulos financeiros:** explicitar os contratos públicos que permitam a única transação de AD-3, sem acesso direto aos repositórios privados. Resolver ao detalhar a primeira história que combine débito, pedido e confirmação.
 - **Cobertura multicliente:** o ADR 0007 estabelece clientes web de equipe e transporte de refresh por plataforma; a comprovação de todas as rotas afetadas ainda depende de validação integrada. Tratar cabeçalhos como metadados e validar a autorização no servidor, conforme AD-2. Resolver a cobertura antes do aceite das histórias de autenticação web.
 - **Entrega do contrato:** o CI observado executa validações e build, mas a publicação de revisões identificáveis, a comparação de compatibilidade e a geração/pinagem dos clientes ainda precisam de implementação e evidência. Resolver antes da primeira publicação coordenada que dependa desse mecanismo. Coexistência de versões e atualização obrigatória são requisitos de evolução, sem comprovação nesta revisão.
-- **Porta, terminal e pagamentos reais:** selecionar capacidades externas, estados e homologação antes de aceitar histórias que dependam delas. `FakePaymentGateway` e fixtures não comprovam operação integrada.
+- **Porta, terminal e pagamentos reais:** executar as entregas de bancada e homologação de AD-9. Os modelos da controladora e da maquineta, o provedor contratado e a revisão integrada da API aguardam evidência. [Entregas de integração](integracoes-v1.md#entregas-de-integração-e-homologação)
 - **Web e produtos Android futuros:** selecionar framework/renderização web e preparar os flavors antes das histórias das respectivas variantes. A base atual do Android continua sendo a interface do cliente.
-- **Políticas de produto e UX:** estoque no catálogo e CPF informado no totem foram confirmados em 2026-12-13 e incorporados ao PRD (RDY-02/RDY-03). Prazos do pedido/sessão, limites de carteira e ordem do tutorial permanecem nos respectivos achados abertos de readiness.
+- **Políticas de produto e UX:** o PRD registra estoque no catálogo, CPF informado no totem, ciclo do rascunho e da sessão e política financeira do MVP (RDY-02 a RDY-05). A ordem do tutorial segue em RDY-09.
 - **Operação de produção:** fechar dimensionamento, versões/digests das imagens e do mecanismo gerenciado, retenção, RTO/RPO, política de backup e restauração e adaptador de e-mail antes do deploy operacional.

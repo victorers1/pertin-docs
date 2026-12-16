@@ -2,7 +2,7 @@
 title: "PRD: Pertin — Mini-Mercado Autônomo Condominial"
 status: final
 created: 2026-10-28
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 ## 1. Visão
@@ -117,9 +117,10 @@ O morador pode solicitar a exclusão definitiva da sua conta por meio de um bot�
 
 - Ao solicitar a exclusão, a conta entra em um período de carência de **15 dias**.
 - Durante esse período, a conta fica desativada para uso do mercado. Ao entrar com suas credenciais, o morador pode cancelar a exclusão e reativar a conta.
+- Antes da confirmação, o app mostra o saldo da carteira e informa que o saldo residual será perdido quando a exclusão for definitiva. Se o morador cancelar a exclusão durante a carência, o saldo continua disponível na conta reativada.
+- Pagamentos pendentes e estornos por outras ocorrências seguem em conciliação. Quando houver um caso em aberto, o morador recebe um protocolo por e-mail para acompanhar o atendimento após a exclusão.
 - O backend envia um e-mail de lembrete 24 horas antes do apagamento, se a exclusão ainda estiver pendente.
-- Após o término dos 15 dias, todos os dados pessoais do morador são permanentemente apagados do sistema de forma irrecuperável.
-- Registros antigos de compras permanecem armazenados de forma anonimizada para fins contábeis e fiscais do operador, desvinculados do nome e CPF do morador.
+- Ao fim dos 15 dias, o cadastro é excluído e o saldo residual é perdido. A aplicação dessa regra a valores reais depende da validação do arranjo contratado em RDY-06. Os registros financeiros preservam somente os dados necessários, com acesso restrito, finalidade, base legal e prazo de retenção definidos. Registros antigos de compras são anonimizados para fins contábeis e fiscais, conforme aplicável. [LGPD, arts. 6, 7 e 16](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm) · [RDY-06](../../implementation-readiness.md#rdy-06--contratos-de-integração-e-homologação)
 
 #### FR-4.0.5: Tela de boas-vindas
 
@@ -208,6 +209,7 @@ O morador (pendente ou aprovado) pode consultar uma tela de perguntas frequentes
 - A tela inclui uma resposta sobre divergência entre o preço do app e o preço da etiqueta ou gôndola.
 - Em caso de divergência, o preço publicado no app é a fonte de verdade.
 - A FAQ orienta que, para comprar no totem, o morador informa seu CPF e paga com Pix na maquineta; após a confirmação e o vínculo com sua conta, a compra aparece no histórico em **No totem**.
+- A FAQ explica os limites de recarga, o uso do saldo na loja vinculada, a perda do saldo residual na exclusão definitiva e o canal para tratar pagamentos e estornos.
 - O operador pode publicar, revisar e atualizar respostas frequentes sem alterar os preços do catálogo por meio dessa tela.
 
 ### 4.2 Acesso físico e identidade
@@ -218,7 +220,7 @@ O sistema pode autorizar ou negar a entrada por meio do QR code escaneado pelo a
 
 **Consequências:**
 
-- O app cria uma visita identificada quando o QR code de entrada é aceito e abre a leitura de produtos com o pedido vazio e a indicação **Entrada registrada**.
+- Após a autorização e o aceite do comando pela controladora, o backend registra ou recupera a visita identificada e o app abre a leitura de produtos. O app informa **Liberação solicitada** quando só há aceite do comando. A confirmação de abertura física exige sinal da porta.
 - A entrada exige morador no status `Aprovado`.
 - O QR é fixo, impresso na entrada e associado à porta e à loja. Um QR inválido, desativado, de outra loja ou escaneado por morador pendente não abre a porta. O piloto será planejado para condomínios.
 
@@ -229,7 +231,7 @@ O morador aprovado que encontra a porta aberta pode seguir para a compra pelo ap
 **Consequências:**
 
 - Caso um morador entre pela porta aberta, sem escanear o QR code de entrada, ele pode selecionar os produtos e iniciar o pedido ao passar o primeiro código de barras.
-- No app, **A porta está aberta** abre a leitura de produtos com o pedido vazio. O morador declara que a porta está aberta, sem apresentar foto ou outra prova de presença. As câmeras do ambiente são usadas na revisão humana de incidentes.
+- No app, **A porta está aberta** registra ou recupera a visita na loja vinculada e abre a leitura de produtos. O morador declara que a porta está aberta, sem apresentar foto ou outra prova de presença. As câmeras do ambiente são usadas na revisão humana de incidentes.
 - No Ponto de Venda, o morador informa seu CPF no totem para vincular o pedido à sua conta; a confirmação do Pix determina a conclusão do pagamento.
 
 #### FR-4.2.3: Saída pelo botão físico
@@ -241,16 +243,16 @@ O morador pode solicitar a abertura da porta de saída apertando um botão físi
 - A saída não utiliza QR code, aplicativo, reconhecimento facial ou outra identificação.
 - Entrada, compra, pagamento e saída permanecem eventos separados.
 - A visita pode terminar sem compra ou com uma ou mais transações atribuídas à visita, pelo app ou pelo Ponto de Venda.
-- O botão de saída não pode bloquear a saída com base apenas em uma transação não confirmada ou não atribuída.
+- O botão libera a saída localmente mesmo quando a API ou a rede estão indisponíveis ou há uma transação pendente.
 
 #### FR-4.2.4: Registro de visita sem compra
 
-O sistema cria ou mantém o registro de uma Visita sem compra quando o morador entra pelo QR ou por outro meio disponível e aperta o botão físico de saída sem transação concluída atribuída à visita.
+O operador pode consultar visitas registradas que se encerraram sem compra atribuída. No MVP, a visita expira após **30 minutos a partir do registro no servidor** ou termina antes quando houver um evento de saída com vínculo verificável àquela visita.
 
 **Consequências:**
 
-- O operador pode consultar visitas sem compra sem registrar automaticamente suspeita de furto.
-- Moradores que apenas circulam não são classificados como furtadores apenas por não concluírem compra.
+- Eventos genéricos de saída, quando disponíveis, são registros da porta e da loja. O prazo encerra a visita individual nos casos sem vínculo verificável.
+- O encerramento preserva a conciliação de tentativas já iniciadas. Uma visita encerrada sem compra atribuída permanece consultável pelo operador e não gera automaticamente suspeita de furto. [Contrato de integração](../../architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#qr-controladora-e-visita)
 
 ### 4.3 Compra e pagamento no local
 
@@ -320,19 +322,32 @@ Para compras no Ponto de Venda, o morador informa seu CPF diretamente no totem. 
 
 O morador aprovado pode montar um pedido para a loja da visita, após a entrada registrada ou pela opção **A porta está aberta**. Os estados iniciais seguem os frames [S-04](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=94-233) e [S-05](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=94-278).
 
-- O app abre o leitor de códigos de barras com o pedido vazio e libera o pagamento após a primeira leitura válida.
+- Ao iniciar uma nova compra, o app abre o leitor de códigos de barras com o pedido vazio e libera o pagamento após a primeira leitura válida.
 - O app exibe os itens, as quantidades e o total atualizado. Se o produto não for encontrado, informa o problema e preserva o pedido.
 - O morador pode cancelar a compra mediante confirmação.
+- Antes de iniciar o pagamento, o rascunho expira após 15 minutos em segundo plano. A contagem começa quando o app vai para segundo plano. Com o app aberto, esse prazo não corre.
+- O morador pode retomar o mesmo rascunho dentro do prazo, inclusive após remover o app dos recentes ou após recriação do processo. Se o rascunho tiver expirado, o app informa isso na tentativa de retomar e abre o leitor vazio quando a conta puder comprar na visita atual.
+- A sessão de autenticação segue sua própria validade. Ao voltar ao app, o morador só precisa fazer login novamente se a sessão estiver inválida.
 
 #### FR-4.3.8: Pagamento pelo app com saldo ou Pix
 
 Ao revisar o total, o morador pode escolher saldo da carteira ou Pix. A cobrança e sua confirmação seguem os estados do [fluxo de compra no Figma](https://www.figma.com/design/svGQ446cdtfqAZNOAlzWGX/Pertin---Projeto?node-id=101-1669).
 
 - Com saldo suficiente, o app confirma o pagamento e exibe o saldo restante. Se o saldo for insuficiente, informa a situação e permite escolher Pix.
-- Para Pix, o app exibe o valor, o QR code e o código copia e cola. Indica que aguarda pagamento e informa a validade de 10 minutos. Se o código expirar, permite gerar outro para o mesmo pedido.
-- Se o pagamento não for concluído, o app mantém o pedido disponível para nova tentativa. Ao trocar a forma de pagamento, o app informa que o Pix já gerado continua válido até expirar.
-- Se houver pagamento duplicado, somente o primeiro pagamento confirmado conclui o pedido. O app informa que o pagamento posterior foi desconsiderado, e o sistema registra a ocorrência para conciliação.
-- Após confirmação, o app exibe o resumo da compra, permite ver e compartilhar o comprovante e orienta o morador a usar o botão físico de saída. A compra é vinculada à conta autenticada e aparece no histórico como **Pelo app**.
+- Para Pix, o app exibe o valor, o QR code e o código copia e cola. Indica que aguarda pagamento e informa a validade de 10 minutos. Ao expirar o código, o serviço verifica o resultado da tentativa anterior antes de gerar outro para o mesmo pedido.
+- O pedido e a tentativa ficam disponíveis para recuperação quando o morador fecha o app, perde a sessão ou encerra a visita. Na Home, a ação **Ver pagamento** abre a compra em recuperação. O app consulta o resultado no servidor e oferece nova tentativa quando o resultado anterior permitir e a compra ainda estiver autorizada.
+- Depois de iniciar um pagamento, o encerramento da tela preserva as tentativas. O pedido só é cancelado sem efeito financeiro quando todas as tentativas tiverem terminado sem pagamento. Uma confirmação excepcional após esse cancelamento vai para conciliação e devolução assistida. Para uma compra já confirmada, o atendimento trata o pedido de estorno.
+- Ao trocar explicitamente a forma de pagamento, o app informa que o Pix já gerado continua válido até expirar.
+- A primeira confirmação financeira válida registrada pelo servidor conclui o pedido. Uma confirmação repetida da mesma transação mantém um único efeito. Uma segunda transação efetivamente confirmada fica vinculada à compra original para conciliação e devolução assistida pelo financeiro.
+- O app informa ausência de cobrança adicional naquela tentativa somente quando o backend verifica que ela terminou sem efeito financeiro. Se o resultado estiver incerto, mostra que o pagamento está em verificação. Se houver duas transações confirmadas, avisa sobre o pagamento adicional e permite acompanhar a devolução pelo detalhe da compra. O app só informa devolução concluída após confirmá-la.
+- Após confirmação, o app exibe o resumo da compra, permite ver e compartilhar o comprovante e orienta o morador a usar o botão físico de saída. A compra é vinculada à conta e aparece no histórico como **Pelo app**, inclusive quando a confirmação chega com o app fechado.
+
+#### Política da carteira no MVP
+
+- **Uso.** O morador aprovado recarrega a própria carteira e usa o saldo no checkout presencial pelo app na loja vinculada. O MVP oferece pagamento de compras e devolução assistida. Cartão é meio de recarga.
+- **Recarga.** Pix e cartão em uma parcela aceitam de **R$ 5,00 a R$ 1.000,00 por operação**, inclusive. O app informa a faixa no formulário e o servidor valida o valor. O saldo recebe um crédito por transação confirmada. Uma tentativa encerrada sem pagamento termina sem alteração financeira.
+- **Devolução.** A equipe financeira trata estornos de transações e duplicidades pelo atendimento, com devolução vinculada à transação de origem pelo meio original quando elegível. Casos fora dos recursos do provedor permanecem em atendimento até a resolução. Para compra paga com saldo, o estorno aprovado volta à carteira ativa. Se a conta estiver encerrada, o atendimento mantém o caso em conciliação. Para recarga devolvida, o estorno ajusta o saldo disponível e permanece visível no extrato. O comprovante original registra o valor pago. A devolução registra seu valor e seu estado em separado. [Banco Central, devolução de Pix](https://www.bcb.gov.br/meubc/faqs/p/devolucao-de-dinheiro-com-pix)
+- **Contestação.** Se o valor confirmado da reversão de uma recarga superar o saldo disponível, o financeiro registra a reversão e trata a diferença pelo atendimento. A carteira fica indisponível para novas recargas e pagamentos com saldo até a conciliação. O MVP mantém saldo disponível não negativo e trata a diferença pelo protocolo, sem cobrança automática do morador.
 
 ### 4.4 Histórico de compras
 
@@ -472,6 +487,7 @@ O CMS registra administrador, condomínio, conteúdo alterado, valor anterior, v
 - CMS compartilhado (Pertin central e operador) para aprovação de cadastros, cores, logotipo, layout, catálogo, preços e perguntas frequentes por condomínio.
 - Entrada na loja por QR code escaneado pelo app; saída por botão físico instalado na porta ou próximo a ela, sem QR code ou aplicativo na saída.
 - Compra pelo app com leitura de produtos, pedido, pagamento por saldo ou Pix e comprovante.
+- Carteira por loja vinculada com recargas por Pix e cartão, extrato e devolução assistida.
 - Compra no Ponto de Venda com leitura de código de barras, CPF informado no totem, finalização por botão e pagamento Pix pela maquineta acoplada.
 - Histórico de compras com filtros **Pelo app** e **No totem**.
 
@@ -545,5 +561,5 @@ Fontes: [ADRs aceitos do backend](https://github.com/EricksonMoura45/pertin-back
 
 - O Pertin minimiza a coleta de dados pessoais.
 - **Retenção de imagens das câmeras:** As imagens das câmeras de vigilância serão retidas por um período de **6 meses a 1 ano** conforme as diretrizes da Lei Geral de Proteção de Dados (LGPD).
-- **Exclusão de conta e anonimização:** O morador solicita exclusão pelo app (15 dias de carência). Após esse prazo, os dados pessoais são eliminados; compras passadas permanecem anonimizadas para fins contábeis do operador.
+- **Exclusão de conta e anonimização.** O morador solicita exclusão pelo app e dispõe de 15 dias para cancelá-la. Após esse prazo, o cadastro é excluído, e as compras antigas são anonimizadas para fins contábeis do operador. A retenção financeira e os protocolos de devolução seguem FR-4.0.4.
 - O acesso à identidade do morador e às imagens segue permissões por perfil.
