@@ -11,8 +11,8 @@
 
 Os itens desta seção e das seções de monitoramento externo e página de status são requisitos de operação a implementar/configurar. Esta revisão não comprova que os painéis, monitores, alarmes ou a página já estejam publicados.
 
-- O painel do backoffice mostra online, degradado, offline ou sem informação recente para servidores, serviços e integrações relevantes. Exiba o horário da última verificação para que o operador possa reconhecer uma leitura desatualizada.
-- O operador vê a saúde dos serviços que afetam sua operação, o último contato dos PDVs das suas lojas e as compras que precisam de revisão. O administrador tem visão geral dos componentes monitorados.
+- O painel do backoffice mostra online, degradado, offline ou sem informação recente para servidores, serviços e integrações relevantes. Exiba o horário da última verificação para que o administrador do condomínio possa reconhecer uma leitura desatualizada.
+- O administrador do condomínio vê a saúde dos serviços que afetam sua operação, o último contato dos PDVs das suas lojas e as compras que precisam de revisão. A Equipe Pertin tem visão geral dos componentes monitorados.
 - A equipe do Pertin recebe alertas por indisponibilidade da API, falha de backup e atraso na confirmação de cobranças Pix. Defina limiares e canais na configuração operacional.
 
 ## Monitoramento externo
@@ -23,5 +23,5 @@ Os itens desta seção e das seções de monitoramento externo e página de stat
 
 ## Página externa de status
 
-- O Better Stack hospeda a página de status em um endereço separado do backoffice. Os operadores têm acesso ao endereço para consultar a disponibilidade da API e do backoffice de produção durante uma indisponibilidade.
+- O Better Stack hospeda a página de status em um endereço separado do backoffice. Os administradores do condomínio têm acesso ao endereço para consultar a disponibilidade da API e do backoffice de produção durante uma indisponibilidade.
 - A página exibe o estado geral dos serviços e avisos operacionais. Dados de clientes, lojas, PDVs e diagnóstico interno ficam restritos aos canais autorizados.

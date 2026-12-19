@@ -4,7 +4,7 @@ Este é o contrato arquitetural para a implementação do PDV. O backend de refe
 
 ## Identidade do tablet
 
-- O backend consome o código de ativação uma única vez e associa a credencial emitida a um tablet e à loja escolhida pelo operador. O backend usa esse vínculo para autorizar o acesso ao catálogo, aos rascunhos e às cobranças.
+- O backend consome o código de ativação uma única vez e associa a credencial emitida a um tablet e à loja escolhida pelo administrador do condomínio. O backend usa esse vínculo para autorizar o acesso ao catálogo, aos rascunhos e às cobranças.
 - O backoffice permite revogar a credencial. Após a revogação, o backend rejeita novas operações autenticadas por ela. Os pedidos e cobranças já registrados seguem o fluxo normal de conciliação.
 
 ## Edição e sincronização
@@ -31,14 +31,14 @@ Este é o contrato arquitetural para a implementação do PDV. O backend de refe
 
 ## Atribuição e edição no backoffice
 
-- O backend autoriza a alteração pelo papel do operador e pelo acesso ao condomínio da compra. Na atribuição manual, verifica também o vínculo da conta de destino com o mesmo condomínio.
+- O backend autoriza a alteração pelo papel do administrador do condomínio e pelo acesso ao condomínio da compra. Na atribuição manual, verifica também o vínculo da conta de destino com o mesmo condomínio.
 - A confirmação financeira do provedor e a atribuição ao morador são registradas separadamente. A atribuição manual parte de uma compra paga e requer evidência de correspondência com a transação.
-- O backend protege produtos, quantidades, preços unitários e total contra edição após a finalização. Registra cada alteração permitida e sua auditoria na mesma transação, com operador, data, motivo e valores anteriores e novos.
+- O backend protege produtos, quantidades, preços unitários e total contra edição após a finalização. Registra cada alteração permitida e sua auditoria na mesma transação, com o responsável, a data, o motivo e valores anteriores e novos.
 
 ## Relatos de compra
 
 - O backend associa o relato à compra e à conta solicitante, verifica o acesso no envio e na consulta e preserva a descrição original.
-- Operadores autorizados podem analisar e acompanhar os relatos das suas lojas. O backend registra decisões e transições de atendimento com operador, data e motivo. As operações de atendimento preservam o registro financeiro original da compra.
+- Administradores do condomínio autorizados podem analisar e acompanhar os relatos das suas lojas. O backend registra decisões e transições de atendimento com administrador do condomínio, data e motivo. As operações de atendimento preservam o registro financeiro original da compra.
 
 ## Cenários para verificar na implementação
 

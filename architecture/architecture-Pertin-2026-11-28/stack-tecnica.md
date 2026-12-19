@@ -53,7 +53,7 @@ Esta é a política de evolução aprovada. O backend inspecionado registra `/v1
 ## Isolamento no MySQL
 
 - Conforme o [ADR 0002 aceito](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0002-mysql-sem-rls.md), o isolamento não depende de RLS. O backend recompõe o `Principal` a cada requisição e verifica papel, situação da conta, aprovação e permissões vigentes.
-- Toda consulta ou mutação aplica o escopo autorizado da conta e da loja. Um identificador fornecido pelo cliente nunca concede autorização por si só. Operações globais de administradores exigem caso de uso autorizado e auditoria; não tornam globais as consultas comuns dos operadores ou moradores.
+- Toda consulta ou mutação aplica o escopo autorizado da conta e da loja. Um identificador fornecido pelo cliente nunca concede autorização por si só. Operações globais da Equipe Pertin exigem caso de uso autorizado e auditoria; não tornam globais as consultas comuns dos administradores do condomínio ou moradores.
 - FKs compostas preservam a coerência de loja e condomínio. A credencial `pertin_app` recebe DML mínimo por tabela, sem DDL; a auditoria permite somente inserção e leitura. Esses privilégios protegem operações por tabela e não filtram linhas por tenant.
 - Migrações e CLIs administrativas usam `pertin_migrator` com privilégios próprios. Toda tabela entra na política central de privilégios, e os testes verificam a rejeição de acesso cruzado por loja/conta com a credencial da aplicação no MySQL real.
 

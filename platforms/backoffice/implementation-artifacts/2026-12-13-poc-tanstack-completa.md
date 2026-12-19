@@ -19,7 +19,7 @@ Há navegação lateral por grupo, seletor de loja compartilhado, buscas, filtro
 
 Ações demonstráveis: aprovar/rejeitar cadastro; editar produtos e estoque em rascunho e publicar; consultar compra, preservar itens e total, atribuir por CPF fictício com motivo e obter comprovante demonstrativo; acompanhar carteira e simular recarga; registrar visitas; gerar/resgatar/revogar ativação de PDV; responder relatos; agrupar sugestões; concluir incidente por revisão humana; salvar/publicar conteúdo, avisos e FAQ com histórico.
 
-Os campos monetários apresentam reais ao operador; os registros internos preservam centavos inteiros. RDY-02 e RDY-03 são respeitados: estoque é exibido e a identificação no totem usa o CPF informado, separada da confirmação financeira.
+Os campos monetários apresentam reais ao administrador do condomínio; os registros internos preservam centavos inteiros. RDY-02 e RDY-03 são respeitados: estoque é exibido e a identificação no totem usa o CPF informado, separada da confirmação financeira.
 
 ## Decisões de implementação
 

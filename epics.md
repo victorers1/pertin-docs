@@ -34,16 +34,16 @@ Inventário inicial da V1 para os três produtos integrados: app do morador, PDV
 |---|---|
 | FR-4.0.1 | Exigir conta e cadastrar o morador associado a condomínio e loja. |
 | FR-4.0.2 | Permitir perfil, catálogo e FAQ durante a análise e restringir entrada e compra conforme a elegibilidade. |
-| FR-4.0.3 | Permitir ao operador aprovar cadastro e liberar o acesso do morador. |
+| FR-4.0.3 | Permitir ao administrador do condomínio aprovar cadastro e liberar o acesso do morador. |
 | FR-4.0.4 | Solicitar exclusão no app, desativar a conta, permitir reversão durante 15 dias e concluir eliminação conforme a política de retenção. |
 | FR-4.0.5 | Apresentar boas-vindas com entrada e criação de conta. |
 | FR-4.0.6 | Autenticar por e-mail e senha numérica no app. |
 | FR-4.0.7 | Lembrar o e-mail e permitir troca de conta. |
 | FR-4.0.8 | Enviar recuperação de senha ao e-mail cadastrado. |
-| FR-4.0.9 | Autenticar operadores no backoffice e restringir operações pelo papel e pelos vínculos. |
+| FR-4.0.9 | Autenticar a Equipe Pertin e os administradores do condomínio no backoffice e restringir operações pelo papel e pelos vínculos. |
 | FR-4.1.1 | Consultar produtos e preços publicados da loja associada. |
 | FR-4.1.2 | Publicar catálogo e preços e disponibilizar as mudanças aos clientes. |
-| FR-4.1.4 | Consultar FAQ do condomínio, mantida pelo operador. |
+| FR-4.1.4 | Consultar FAQ do condomínio, mantida pelo administrador do condomínio. |
 | FR-4.2.1 | Autorizar entrada por QR de morador aprovado e registrar visita identificada. Rejeitar QR inválido, desativado ou de outra loja. |
 | FR-4.2.2 | Permitir compra no PDV mesmo quando a pessoa entrou com a porta aberta e sem leitura do QR. |
 | FR-4.2.3 | Permitir saída pelo botão físico. |
@@ -65,10 +65,12 @@ Inventário inicial da V1 para os três produtos integrados: app do morador, PDV
 | FR-4.5.4 | Comparar manualmente registros de compra com imagens quando houver divergência. |
 | FR-4.7.1 | Enviar sugestão de produto à loja vinculada. |
 | FR-4.7.2 | Avisar sobre produto em falta por item conhecido ou descrição livre. |
-| FR-4.7.3 | Organizar sugestões e avisos por loja e registrar a triagem do operador. |
+| FR-4.7.3 | Organizar sugestões e avisos por loja e registrar a triagem do administrador do condomínio. |
 | FR-4.8.1 | Configurar e publicar visual e conteúdo white-label por condomínio em um CMS compartilhado. |
 | FR-4.8.4 | Isolar dados e permissões por condomínio. |
 | FR-4.8.5 | Auditar mudanças e publicações do CMS e preservar histórico de versões. |
+| FR-4.9.1 | Mostrar o painel de Início do backoffice, com indicadores por período e escopo, vindos do backend. |
+| FR-4.9.2 | Cadastrar e manter unidades, incluindo o atributo de totem e o QR de entrada. |
 
 ### Carteira na V1
 
@@ -95,7 +97,7 @@ A decomposição em Pix e cartão segue o [fluxo da Carteira no Figma](https://w
 - Organizar o backend como monólito modular TypeScript/Fastify, com Zod, MySQL e migrações SQL pelo Drizzle. Preservar domínio e aplicação independentes dos adaptadores HTTP e de banco. Usar Android nativo em base compartilhada para as variantes de produto e React/TypeScript para o backoffice web.
 - Publicar OpenAPI por versão maior. Gerar clientes Kotlin e TypeScript a partir de uma revisão fixa. Nas alterações incompatíveis, manter o contrato anterior por um mês após o app compatível chegar à loja.
 - Aplicar os filtros de escopo autorizados e as permissões vigentes em cada operação. A credencial da API recebe somente os privilégios DML previstos por tabela; migrações e administração usam credenciais próprias. Testar acesso entre lojas e contas no MySQL real. Separar credenciais por ambiente, usar dados fictícios ou anonimizados em homologação e testar restauração isolada. Após restaurar produção, reconciliar o Pix antes de reativar cobranças.
-- Usar credenciais de operadores individuais, senha temporária com troca obrigatória, permissões vigentes por loja e revogação de sessões. Auditar administração e preservar ao menos um administrador ativo.
+- Usar contas individuais de Equipe Pertin e de administrador do condomínio, convite por e-mail para definir a própria senha, redefinição por link, permissões vigentes por loja e revogação de sessões. Auditar administração e preservar ao menos uma conta ativa da Equipe Pertin.
 - Vincular a ativação de uso único a tablet e loja. Persistir localmente o carrinho e a revisão antes de exibir a alteração. Recuperar após reinício, sincronizar a última revisão e lidar com repetições, mensagens fora de ordem, cancelamento e inatividade.
 - Finalizar a revisão exibida no PDV. Pedir nova confirmação se o total mudar e recuperar pedido e cobrança após falha ou perda de resposta. Preservar os valores e itens do pedido finalizado e separar confirmação financeira de atribuição.
 - O [registro de hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) distingue a escolha anterior de Google Cloud da proposta AWS existente no backend. A adoção de MySQL não confirma a nuvem de produção. Dimensionamento, metas de recuperação e retenção dependem da decisão de infraestrutura.
@@ -126,15 +128,15 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 
 | Épico | Resultado para o usuário | Requisitos |
 |---|---|---|
-| E1 — Conta do morador e aprovação | O morador consegue criar conta, acompanhar a análise e gerenciar o acesso. O operador autorizado decide a aprovação. | FR-4.0.1 a FR-4.0.9 |
+| E1 — Conta do morador e aprovação | O morador consegue criar conta, acompanhar a análise e gerenciar o acesso. O administrador do condomínio autorizado decide a aprovação. | FR-4.0.1 a FR-4.0.9 |
 | E2 — Consulta à quitanda | O morador encontra produtos, preços e respostas da loja associada. | FR-4.1.1, FR-4.1.2, FR-4.1.4 |
 | E3 — Acesso e visita | O morador aprovado registra a entrada por QR, pode entrar pela porta aberta e sai pelo botão físico. | FR-4.2.1 a FR-4.2.4 |
 | E4 — Compra no PDV | O morador passa produtos, revisa o pedido, paga por Pix na maquineta e recebe o comprovante quando a compra é atribuída. | FR-4.3.1 a FR-4.3.6 |
 | E5 — Carteira e recargas | O morador consulta saldo e movimentações, gerencia cartões e adiciona crédito por Pix ou cartão. | CAR-01 a CAR-04 |
 | E6 — Compra presencial pelo app | O morador monta o pedido durante a visita, paga por saldo ou Pix e recebe o comprovante. | FR-4.3.7, FR-4.3.8 |
-| E7 — Histórico e atendimento | O morador acompanha compras por canal e relata problemas. O operador consulta e corrige atribuições autorizadas. | FR-4.4.1, FR-4.4.2, FR-4.4.3, FR-4.4.5 |
-| E8 — Operação da loja | O operador acompanha sugestões, avisos de falta e incidentes nas lojas autorizadas. | FR-4.5.1, FR-4.5.3, FR-4.5.4, FR-4.7.1 a FR-4.7.3 |
-| E9 — Publicação por condomínio | O operador publica identidade e conteúdo do próprio ambiente e consulta o histórico dessas mudanças. | FR-4.8.1, FR-4.8.4, FR-4.8.5 |
+| E7 — Histórico e atendimento | O morador acompanha compras por canal e relata problemas. O administrador do condomínio consulta e corrige atribuições autorizadas. | FR-4.4.1, FR-4.4.2, FR-4.4.3, FR-4.4.5 |
+| E8 — Operação da loja | O administrador do condomínio acompanha o painel, as sugestões, os avisos de falta e os incidentes nas lojas autorizadas. | FR-4.5.1, FR-4.5.3, FR-4.5.4, FR-4.7.1 a FR-4.7.3, FR-4.9.1 |
+| E9 — Publicação por condomínio | O administrador do condomínio publica identidade e conteúdo do próprio ambiente e consulta o histórico dessas mudanças. | FR-4.8.1, FR-4.8.4, FR-4.8.5, FR-4.9.2 |
 
 ## Andamento das tasks
 
@@ -161,6 +163,7 @@ Os IDs `DS-*` identificam tarefas locais desta lista e não substituem os IDs da
 | DS-09 | Respeitar barras do sistema e ampliar respiro superior — Android | **Concluída** | Insets reais e 16 dp de respiro superior; painel de Welcome/Login protegido e rolagem conjunta em altura compacta; status bar transparente. Compilação, 12 testes unitários, três instrumentados e matriz com fonte a 200% passaram. [Registro e evidências](platforms/android/implementation-artifacts/2026-12-13-barras-do-sistema.md). |
 | DS-10 | Corrigir cantos e saída dos bottom sheets — Android | **Concluída** | Base compartilhada com cantos inferiores retos e saída animada antes do fechamento; repetição da ação bloqueada durante a animação. Compilação, 12 testes unitários e sete instrumentados passaram. [Registro e evidências](platforms/android/implementation-artifacts/2026-12-13-bottom-sheets.md). |
 | DS-11 | Acrescentar margens laterais aos avisos modais — Android | **Concluída** | Margem externa mínima de 16 dp por lado, respeitando a janela e os insets, com limites máximos anteriores preservados. Compilação, 12 testes unitários e suíte de três instrumentados passaram em janela compacta e grande. Checagem final de fonte a 200% passou somente na janela grande; repetição compacta e restauração final do emulador não autorizadas. [Registro, evidências e pendência do ambiente](platforms/android/implementation-artifacts/2026-12-13-margens-avisos.md). |
+| INT-01 | Integrar as telas do morador à API — Android | **Concluída** | 15/12: login, cadastro, perfil e exclusão, FAQ, catálogo, compras, relatos, notificações, entrada por QR e carteira consomem a API local. Também foram corrigidos os POST/DELETE sem corpo e a confirmação do Pix por consulta à carteira. `RemoteScreensTest` (2 testes) passou no emulador contra uma API descartável. [Registro, validação e limites][I]. Não conclui histórias: faltam provedor real, push, controladora e as definições RDY de cada linha. |
 
 **Próxima tarefa local sugerida: DS-05.** O contrato visual já está definido e a alteração não depende de provedor ou hardware. É uma sugestão de sequência, não uma sprint aprovada. Para uma história funcional, selecione explicitamente seu ID e o escopo de plataforma antes de iniciar.
 
@@ -169,6 +172,7 @@ Os IDs `DS-*` identificam tarefas locais desta lista e não substituem os IDs da
 | ID | Tarefa / plataforma | Estado | Evidência ou trabalho restante |
 | --- | --- | --- | --- |
 | BO-01 | Completar as telas da PoC TanStack — Backoffice | **Concluída** | 14 áreas operacionais adicionadas às dez rotas existentes, com ações locais, persistência por usuário/loja e navegação adaptada. Build/TypeScript e conferência focada no navegador aprovados. [Entrega, decisões e limites](platforms/backoffice/implementation-artifacts/2026-12-13-poc-tanstack-completa.md). Escopo de PoC; não conclui histórias integradas. |
+| BO-02 | Alinhar o design do backoffice às decisões de acesso e contas — Design | **Pendente** | 19/12: ajustar o artefato do designer (CPF mascarado, convite e redefinição, Equipe Pertin × administrador do condomínio, contas gerenciadas pela Equipe Pertin, ações de exclusão e reativação com a origem da exclusão, sugestões sem tipo, rótulo do Totem, nome administrador do condomínio no lugar de "administrador do condomínio"). Segunda rodada em 19/12. [Lista de ajustes e decisões abertas][G]. Não altera `pertin-design` nem o backend. |
 
 ### Histórias da V1
 
@@ -176,40 +180,42 @@ A evidência de protótipo Android é identificada por [A][A], os registros hist
 
 | História | Plataforma envolvida | Estado | Evidência disponível / próxima pendência |
 | --- | --- | --- | --- |
-| E1.1 — Criar conta e acompanhar análise | Android + API | **Em andamento** | Cadastro e estado pendente no protótipo [A][A]/[T][T]. Validar vínculo real e restrições de entrada/compra no servidor. |
-| E1.2 — Entrar com PIN e lembrar e-mail | Android + API | **Pendente definição** | Login, troca de conta e persistência local no protótipo [A][A]/[T][T]. Reconciliar lembrança/biometria (RDY-07) e validar autenticação real. |
-| E1.3 — Recuperar senha | Android + API/e-mail | **Pendente definição** | Solicitação e confirmação visível no [fluxo Android][L]. Detalhar a redefinição, validade e uso do link (RDY-08); validar envio e tratamento uniforme das contas. |
-| E1.4 — Provisionar conta e permissões do operador | Backoffice + API | **Pendente definição** | PoCs de contas administrativas, permissões e senha temporária [B][B]. Definir framework web (RDY-11) e validar revogação, autorização e auditoria no backend real. |
-| E1.5 — Garantir continuidade do acesso administrativo | API + operação | **Pendente** | Levantar evidências do bootstrap, proteção atômica do último administrador e recuperação auditada. A PoC web não comprova esses três critérios. |
-| E1.6 — Decidir uma solicitação de cadastro | Backoffice + API + Android | **Pendente definição** | Definir framework web (RDY-11). Verificar fila de moradores, aprovação/rejeição por loja e atualização do acesso no app; depende do acesso operacional de E1.4. |
-| E1.7 — Solicitar ou cancelar a exclusão da conta | Android + API | **Pendente definição** | Fluxo de exclusão e simulação de carência no app [A][A]/[T][T]. Validar carência, aviso e baixa única do saldo residual na exclusão definitiva, eliminação e retenção. A aplicação da política à carteira real depende de RDY-06. |
-| E2.1 — Consultar catálogo e preços da loja | Android + API | **Em andamento** | Catálogo, categorias, busca e estados de UI [A][A]/[T][T]/[H][H]. Exibição de estoque autorizada (RDY-02 concluído); validar dados e versão publicada da loja no backend real. |
+| E1.1 — Criar conta e acompanhar análise | Android + API | **Em andamento** | Cadastro e estado pendente no protótipo [A][A]/[T][T]. Validar vínculo real e restrições de entrada/compra no servidor. API local integrada (cadastro e estado pendente) [I][I]. |
+| E1.2 — Entrar com PIN e lembrar e-mail | Android + API | **Pendente definição** | Login, troca de conta e persistência local no protótipo [A][A]/[T][T]. Reconciliar lembrança/biometria (RDY-07) e validar autenticação real. API local integrada (login por PIN) [I][I]. |
+| E1.3 — Recuperar senha | Android + API/e-mail | **Pendente definição** | Solicitação e confirmação visível no [fluxo Android][L]. Detalhar a redefinição, validade e uso do link (RDY-08); validar envio e tratamento uniforme das contas. API local integrada (pedido do link) [I][I]. |
+| E1.4 — Provisionar conta e permissões do administrador do condomínio | Backoffice + API | **Pendente definição** | Decidido em 19/12: contas de Equipe Pertin e de administrador do condomínio, convite por e-mail e redefinição por link, sem senha temporária [G][G]. PoCs ainda usam senha temporária [B][B]. Definir framework web (RDY-11); o backend atual cria contas com senha temporária e precisa de convite e redefinição por e-mail. Validar revogação, autorização e auditoria. |
+| E1.5 — Garantir continuidade do acesso administrativo | API + operação | **Pendente** | Levantar evidências do bootstrap, proteção atômica da última conta da Equipe Pertin e recuperação auditada, agora com convite em vez de senha temporária [G][G]. A PoC web não comprova esses três critérios. |
+| E1.6 — Decidir uma solicitação de cadastro | Backoffice + API + Android | **Pendente definição** | Definir framework web (RDY-11). Verificar fila de moradores, aprovação/recusa com motivo por loja, CPF sempre mascarado e atualização do acesso no app; depende do acesso operacional de E1.4 [G][G]. |
+| E1.7 — Solicitar ou cancelar a exclusão da conta | Android + backoffice + API | **Pendente definição** | Fluxo de exclusão e simulação de carência no app [A][A]/[T][T]. Validar carência, aviso e baixa única do saldo residual na exclusão definitiva, eliminação e retenção. A aplicação da política à carteira real depende de RDY-06. API local integrada (exclusão e cancelamento) [I][I]. Decidido em 19/12: a equipe também exclui e reativa (Equipe Pertin e administrador do condomínio autorizado) contas pelo backoffice, e o morador só reverte a exclusão que ele mesmo iniciou [G][G]. Faltam o endpoint e a origem da exclusão no backend, que deve recusar o login (sem oferecer cancelar) quando a equipe excluiu. O app não muda. |
+| E2.1 — Consultar catálogo e preços da loja | Android + API | **Em andamento** | Catálogo, categorias, busca e estados de UI [A][A]/[T][T]/[H][H]. Exibição de estoque autorizada (RDY-02 concluído); validar dados e versão publicada da loja no backend real. API local integrada (catálogo) [I][I]. |
 | E2.2 — Publicar catálogo e preços | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar edição/publicação, rascunhos e isolamento por loja, com resultado consumido pelo app. |
-| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta, busca e acordeões no Android [A][A]/[T][T]. Validar manutenção/publicação pelo operador e aplicar as orientações de identificação no totem, saldo residual e estornos (RDY-03/RDY-05). |
-| E2.4 — Acompanhar informações e notificações na Home | Android + API | **Pendente definição** | Home, resumos e notificações no protótipo [A][A]/[T][T]. Validar dados reais, estado de leitura e destinos; definir sequência/escopo de notificações e tutorial (RDY-09/RDY-11). |
-| E3.1 — Autorizar entrada por QR e registrar a visita | Android + API + controladora | **Pendente definição** | Câmera e resultados simulados com testes históricos [T][T]. A navegação atual leva ao [catálogo][N]. O contrato interno do QR e dos resultados da controladora está definido em RDY-06. Faltam o adaptador do equipamento e a homologação em bancada. |
+| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta, busca e acordeões no Android [A][A]/[T][T]. Validar manutenção/publicação pelo administrador do condomínio e aplicar as orientações de identificação no totem, saldo residual e estornos (RDY-03/RDY-05). API local integrada (consulta da FAQ) [I][I]. |
+| E2.4 — Acompanhar informações e notificações na Home | Android + API | **Pendente definição** | Home, resumos e notificações no protótipo [A][A]/[T][T]. Validar dados reais, estado de leitura e destinos; tutorial na ordem do design e notificações com tipos, por gatilho do backend (RDY-09, decidido em 19/12); falta o framework web (RDY-11). API local integrada (notificações e leitura) [I][I]. |
+| E3.1 — Autorizar entrada por QR e registrar a visita | Android + API + controladora | **Pendente definição** | Câmera e resultados simulados com testes históricos [T][T]. A navegação atual leva ao [catálogo][N]. O contrato interno do QR e dos resultados da controladora está definido em RDY-06. Faltam o adaptador do equipamento e a homologação em bancada. API local integrada (envio do QR e resultados) [I][I]. |
 | E3.2 — Entrar pela porta já aberta | Android + PDV + API | **Pendente definição** | Ação sem solicitar autorização pelo QR no protótipo [T][T]. Corrigir o destino atual para pedido vazio [N][N]; validar início da sessão física e atribuição pelo CPF informado no totem (RDY-03 concluído; integração em RDY-06). |
 | E3.3 — Sair e registrar o encerramento da visita | Controladora + API + operação | **Pendente definição** | RDY-06 define saída local e encerramento por prazo ou evento verificável. Homologar o botão, eventuais sinais do equipamento e o registro operacional de visitas. |
 | E4.1 — Ativar e revogar tablet por loja | PDV + backoffice + API | **Pendente definição** | Verificar credencial de ativação de uso único, vínculo tablet/loja e revogação nos contratos/equipamentos reais (RDY-06). |
 | E4.2 — Montar e recuperar carrinho físico | PDV + API | **Pendente** | Existe [especificação do carrinho](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md). Verificar implementação, persistência de revisão, recuperação, reenvio e cancelamento. |
 | E4.3 — Finalizar pedido e recuperar Pix na maquineta | PDV + API + terminal/provedor | **Pendente definição** | Homologar revisão de preços, criação única de pedido/cobrança, perda de resposta, expiração e repetição (RDY-06). |
 | E4.4 — Atribuir compra física e disponibilizar comprovante | PDV + API + Android/operação | **Pendente definição** | CPF informado no totem definido (RDY-03 concluído). Validar vínculo CPF/conta/pedido, pagamento confirmado, compra paga não atribuída, comprovante e solicitação fiscal; contrato e homologação em RDY-06. |
-| E5.1 — Consultar saldo e extrato | Android + API | **Em andamento** | Tela e repositório de demonstração [W][W]; há [testes de carteira][WT] no código. Validar saldo real, autorização por conta, estados desconhecidos e restrição de recarga. |
-| E5.2 — Adicionar saldo por Pix | Android + API + provedor | **Pendente definição** | QR, cópia, expiração e repetição na demonstração [W][W]/[WT][WT]. Implementar a faixa de recarga definida em RDY-05 e homologar confirmação, recuperação e crédito único em RDY-06. |
-| E5.3 — Gerenciar cartões para recarga | Android + API + provedor | **Pendente definição** | Formulário, cartões fictícios, remoção e CardBrand [W][W]/[WT][WT]/[H][H]. Definir contrato de tokenização com o provedor (RDY-06); falta tokenização homologada e verificação de que dados completos não são persistidos nem registrados. |
-| E5.4 — Adicionar saldo com cartão | Android + API + provedor | **Pendente definição** | Processamento e resultados simulados [W][W]/[WT][WT]/[H][H]. Aplicar recarga em uma parcela e a mesma faixa do Pix, definidas em RDY-05. Homologar autorização, recusa, recuperação e crédito único em RDY-06. |
+| E5.1 — Consultar saldo e extrato | Android + API | **Em andamento** | Tela e repositório de demonstração [W][W]; há [testes de carteira][WT] no código. Validar saldo real, autorização por conta, estados desconhecidos e restrição de recarga. API local integrada (saldo e extrato) [I][I]. |
+| E5.2 — Adicionar saldo por Pix | Android + API + provedor | **Pendente definição** | QR, cópia, expiração e repetição na demonstração [W][W]/[WT][WT]. Implementar a faixa de recarga definida em RDY-05 e homologar confirmação, recuperação e crédito único em RDY-06. API local integrada (Pix com confirmação por consulta) [I][I]. |
+| E5.3 — Gerenciar cartões para recarga | Android + API + provedor | **Pendente definição** | Formulário, cartões fictícios, remoção e CardBrand [W][W]/[WT][WT]/[H][H]. Definir contrato de tokenização com o provedor (RDY-06); falta tokenização homologada e verificação de que dados completos não são persistidos nem registrados. API local integrada (cartões) [I][I]. |
+| E5.4 — Adicionar saldo com cartão | Android + API + provedor | **Pendente definição** | Processamento e resultados simulados [W][W]/[WT][WT]/[H][H]. Aplicar recarga em uma parcela e a mesma faixa do Pix, definidas em RDY-05. Homologar autorização, recusa, recuperação e crédito único em RDY-06. API local integrada (recarga com chave idempotente) [I][I]. |
 | E6.1 — Montar o pedido pelo app durante a visita | Android + API | **Pendente definição** | Nos caminhos de entrada consultados, o destino é o catálogo [N][N]. Implementar leitor, quantidades, total, código desconhecido, cancelamento e restauração do rascunho definida em RDY-04. O contrato de visita segue em RDY-06. |
 | E6.2 — Pagar o pedido no app com saldo ou Pix | Android + API + provedor | **Pendente definição** | Implementar checkout, recuperação, débito único e devolução assistida conforme RDY-04/RDY-05. A integração real depende de RDY-06. |
 | E6.3 — Consultar o comprovante da compra pelo app | Android + API | **Pendente** | Verificar comprovante e compartilhamento após confirmação do pedido de E6.2 e inclusão em E7.1; preservar orientação de saída pelo botão físico. |
-| E7.1 — Consultar compras próprias por canal | Android + API | **Em andamento** | Lista, filtros e detalhes no [histórico Android][P], com dados de demonstração [A][A]. Validar filtragem por conta/canal e exclusão de compras pendentes ou não atribuídas. |
+| E7.1 — Consultar compras próprias por canal | Android + API | **Em andamento** | Lista, filtros e detalhes no [histórico Android][P], com dados de demonstração [A][A]. Validar filtragem por conta/canal e exclusão de compras pendentes ou não atribuídas. API local integrada (compras recentes) [I][I]. |
 | E7.2 — Pesquisar transações por loja | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar busca e filtros operacionais; comprovar recusa de consulta a outra loja no servidor. |
 | E7.3 — Corrigir atribuição e dados operacionais da compra | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar evidência/motivo da atribuição, auditoria anterior/nova e impossibilidade de alterar itens e valores finalizados. |
-| E7.4 — Enviar e acompanhar relato de compra | Android + backoffice + API | **Pendente definição** | Há formulário, envio e indicação de relato no [código Android][F]. Validar autorização por compra, tratamento pelo operador e preservação do registro financeiro; detalhamento pendente em RDY-08. |
-| E8.1 — Sugerir produto ou avisar falta | Android + backoffice + API | **Pendente definição** | Sugestão coberta pelo protótipo [T][T]; aviso de falta presente no [código Android][F]. Validar recebimento na fila da loja e manutenção do catálogo apenas pelo operador; estoque autorizado (RDY-02 concluído), detalhamento dos avisos em RDY-08. |
-| E8.2 — Organizar e responder à fila de sugestões | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Verificar fila por loja, agrupamento de duplicatas, decisão/justificativa e privacidade dos demais moradores. |
+| E7.4 — Enviar e acompanhar relato de compra | Android + backoffice + API | **Pendente definição** | Há formulário, envio e indicação de relato no [código Android][F]. Validar autorização por compra, tratamento pelo administrador do condomínio e preservação do registro financeiro; detalhamento pendente em RDY-08. API local integrada (envio e consulta de relato) [I][I]. |
+| E8.1 — Sugerir produto ou avisar falta | Android + backoffice + API | **Pendente definição** | Sugestão coberta pelo protótipo [T][T]; aviso de falta presente no [código Android][F]. Validar recebimento na fila da loja e manutenção do catálogo apenas pelo administrador do condomínio; estoque autorizado (RDY-02 concluído), detalhamento dos avisos em RDY-08. API local integrada (sugestão) [I][I]. |
+| E8.2 — Organizar e responder à fila de sugestões | Backoffice + API | **Pendente definição** | Definir framework web (RDY-11). Ordem decidida em 19/12: não atendidas primeiro, mais recentes antes [G][G]. Verificar fila por loja, agrupamento de duplicatas, decisão/justificativa e privacidade dos demais moradores. |
 | E8.3 — Abrir e revisar incidentes manualmente | Backoffice + API + operação | **Pendente definição** | Definir framework web (RDY-11). Verificar abertura, consulta autorizada de evidências e conclusão humana; preservar ausência de acusação ou suspensão automática. |
+| E8.4 — Acompanhar o painel de Início | Backoffice + API | **Pendente definição** | 19/12: documentado no FR-4.9.1 a partir do design [G][G]. Depende dos relatórios do backend, que ainda está em desenvolvimento, e das definições de cada indicador. Definir framework web (RDY-11). |
 | E9.1 — Configurar e publicar identidade e conteúdo | Backoffice/CMS + API + Android | **Pendente definição** | Definir framework web (RDY-11). Verificar edição, preservação de rascunho, publicação e aplicação do conteúdo correto no app da loja. |
 | E9.2 — Isolar administração e auditar publicação | Backoffice/CMS + API | **Pendente definição** | Definir framework web (RDY-11). Verificar isolamento de dados/imagens/configurações e auditoria de cada publicação por autor, condomínio e versão. |
+| E9.3 — Gerenciar unidades | Backoffice + API | **Pendente definição** | 19/12: documentado no FR-4.9.2 a partir do design [G][G]. Confirmar o atributo de totem e o QR de entrada no backend. Definir framework web (RDY-11). |
 
 ### Decisões e bloqueios conhecidos
 
@@ -225,7 +231,7 @@ Os IDs e o diagnóstico vêm do [relatório de prontidão][R]. Esta lista acompa
 | RDY-06 | **Em andamento** | Contratos internos de Android, API, PDV e backoffice definidos. Pendentes a identificação e a bancada da controladora e da maquineta, cotação e homologação do PSP, revisão integrada do OpenAPI e validação da carteira real. [Entregas de integração](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#entregas-de-integração-e-homologação) |
 | RDY-07 | **Pendente definição** | Unificar lembrança de e-mail, biometria e apresentação do PIN. |
 | RDY-08 | **Pendente definição** | Completar aceite da redefinição, relatos, avisos de falta, perfil e preferências. Código de UI existente não resolve sozinho o detalhamento. |
-| RDY-09 | **Pendente definição** | Definir ordem/elegibilidade do tutorial e das permissões, tipos de notificação e mensagens de manutenção. |
+| RDY-09 | **Definido** | 19/12: tutorial na ordem do design; notificações com tipos (compra, catálogo e loja), disparadas por gatilhos do backend; backend considerado sempre disponível, sem mensagem de manutenção por ora. |
 | RDY-10 | **Pendente definição** | Definir matriz de acessibilidade e entregas verificáveis de monitoramento, alertas e status externo. |
 | RDY-11 | **Pendente definição** | Escolher framework web e ordenar histórias por dependências e plataforma; depois reavaliar a prontidão da fatia selecionada. |
 
@@ -233,7 +239,7 @@ Os IDs e o diagnóstico vêm do [relatório de prontidão][R]. Esta lista acompa
 
 - Consolidação por leitura de documentação e trechos de código em 13/12. A base Android consultada é `b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462`, acrescida das mudanças locais documentadas em [H][H]; a PoC web é `2b8b13adbdf087b6587df22c03fa10c92c40a0e1`.
 - [T][T] é um registro histórico: nomes de classes e inventário de 40 componentes antecedem a atualização de 13/12. Use [H][H] para a validação recente dos 44 componentes. A existência dos demais testes no código não significa que foram reexecutados nesta consolidação.
-- O app compõe repositórios de demonstração por padrão [A][A]. Interfaces e adaptadores remotos preparados não comprovam conexão ou aceite do backend real. As PoCs web também usam API simulada [B][B].
+- Desde 15/12, o build `debug` do app usa a API local [I][I]; o modo de demonstração [A][A] fica disponível com `-Ppertin.auth.demo=true`. A integração com a API local não comprova aceite no backend de produção. As PoCs web também usam API simulada [B][B].
 - As antigas notas de [denúncias fora do MVP](platforms/android/implementation-artifacts/spec-denuncias-fora-do-mvp-1.md) são histórico de planejamento. A nota antiga de [cartão em MVP 2](platforms/android/implementation-artifacts/deferred-work.md) foi superada pela inclusão da recarga por cartão na V1 dos [épicos](#carteira-na-v1); não deve ser usada para retirar E5.3/E5.4 desta lista.
 - Ao iniciar trabalho, informe o ID e o escopo de plataforma e marque a tarefa como **Em andamento**. Use **Pendente** quando o trabalho puder começar e **Pendente definição** quando uma decisão em aberto impedir o avanço; registre a decisão necessária na própria linha. Ao terminar, atualize a linha existente, registre a data e vincule código/revisão, validação e limites no registro da plataforma. Para subtarefas, use o ID da história como prefixo e preserve o estado de aceite da história completa.
 - **Concluída** exige todos os critérios da tarefa e suas validações aplicáveis. Uma história ou épico só muda para concluído após aceite completo, incluindo integrações. Mantenha a pendência explícita quando a entrega for parcial.
@@ -248,12 +254,12 @@ Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que t
 | Épico | Pendência para concluir |
 |---|---|
 | E1 | Validar o provisionamento e a aprovação no backoffice e o ciclo de exclusão no servidor. |
-| E2 | Validar a publicação de catálogo, preços e FAQ pelo operador e a consulta pelo morador da loja vinculada. |
+| E2 | Validar a publicação de catálogo, preços e FAQ pelo administrador do condomínio e a consulta pelo morador da loja vinculada. |
 | E3 | Validar autorização e resultado da controladora, abertura do pedido após registro e encerramento por prazo ou evento de saída verificável. |
 | E4 | Validar o PDV com ativação por loja, recuperação de carrinho, cobrança na maquineta e conciliação. |
 | E5 | Validar recargas com o provedor de pagamentos, incluindo tokenização e crédito único por confirmação. |
 | E6 | Validar o fluxo do pedido durante a visita até o pagamento, a conciliação e o comprovante. |
-| E7 | Validar a consulta por loja, as correções auditadas de atribuição e o atendimento dos relatos pelo operador. |
+| E7 | Validar a consulta por loja, as correções auditadas de atribuição e o atendimento dos relatos pelo administrador do condomínio. |
 | E8 | Validar a fila de sugestões e avisos e a revisão manual de incidentes no backoffice. |
 | E9 | Validar a publicação pelo CMS, o isolamento entre condomínios e a auditoria das mudanças. |
 
@@ -292,37 +298,45 @@ Como morador, quero solicitar a redefinição do meu PIN para recuperar o acesso
 - **Dado** a opção de recuperação na etapa de senha, **quando** confirmo um e-mail válido, **então** vejo a confirmação e posso voltar ao PIN.
 - **Dado** um e-mail cadastrado ou desconhecido, **quando** solicito recuperação, **então** a resposta visível é igual nos dois casos e o link de redefinição é enviado quando houver conta elegível.
 
-#### E1.4 — Provisionar conta e permissões do operador
+#### E1.4 — Provisionar conta e permissões do administrador do condomínio
 
-Como administrador do Pertin, quero provisionar contas de operadores e suas permissões para delegar a operação por loja. **FR-4.0.9.**
+Como Equipe Pertin, quero criar contas de administrador do condomínio e da Equipe Pertin e definir suas permissões para delegar a operação por unidade. **FR-4.0.9.**
 
-- **Dado** uma conta provisionada com senha temporária, **quando** o operador entra pela primeira vez, **então** ele troca a senha antes de acessar funções operacionais.
-- **Dado** uma sessão ativa e mudanças de vínculo ou permissão, **quando** o operador faz nova requisição, **então** o servidor aplica as permissões vigentes e rejeita acesso a lojas não autorizadas.
+- **Dado** uma conta criada pela Equipe Pertin, **quando** o convite é enviado, **então** a conta fica "Convite enviado", a pessoa define a própria senha pelo link de uso único e nenhuma senha passa pela equipe do Pertin.
+- **Dado** um convite pendente, **quando** a Equipe Pertin reenvia o convite, **então** o link anterior deixa de valer.
+- **Dado** um administrador do condomínio, **quando** tenta abrir os módulos de contas, vínculos ou permissões, **então** a UI não os mostra e o servidor rejeita a operação.
+- **Dado** uma conta que esqueceu a senha, **quando** pede a redefinição, **então** recebe um link de uso único com a mesma resposta para e-mails conhecidos e desconhecidos.
+- **Dado** uma sessão ativa e mudanças de vínculo ou permissão, **quando** o administrador do condomínio faz nova requisição, **então** o servidor aplica as permissões vigentes e rejeita acesso a lojas não autorizadas.
 - **Dado** uma redefinição de senha ou desativação, **quando** um token anterior tenta operar, **então** o servidor rejeita o acesso e a renovação; a ação administrativa fica auditada sem segredos.
 
 #### E1.5 — Garantir continuidade do acesso administrativo
 
 Como administrador do Pertin, quero manter e recuperar o acesso administrativo para preservar a operação do backoffice. **FR-4.0.9.**
 
-- **Dado** um ambiente ainda não inicializado, **quando** executo a configuração administrativa, **então** o comando cria o primeiro administrador uma única vez.
-- **Dado** uma ou mais contas administrativas ativas, **quando** dois pedidos tentam desativar o último administrador, **então** o sistema preserva ao menos uma conta ativa de forma atômica.
-- **Dado** uma recuperação autorizada no ambiente afetado, **quando** o procedimento cria uma conta individual, **então** a conta é auditada sem a senha temporária e exige troca na primeira entrada.
+- **Dado** um ambiente ainda não inicializado, **quando** executo a configuração administrativa, **então** o comando cria a primeira conta da Equipe Pertin uma única vez e envia o convite de definição de senha.
+- **Dado** uma ou mais contas da Equipe Pertin ativas, **quando** dois pedidos tentam desativar a última conta da Equipe Pertin, **então** o sistema preserva ao menos uma conta ativa de forma atômica.
+- **Dado** uma recuperação autorizada no ambiente afetado, **quando** o procedimento cria uma conta individual, **então** a conta é auditada, recebe o convite de definição de senha e nenhuma senha passa pelo script ou pela auditoria.
 
 #### E1.6 — Decidir uma solicitação de cadastro
 
-Como operador autorizado, quero revisar contas pendentes da minha loja para liberar o acesso dos moradores elegíveis. **FR-4.0.3.**
+Como administrador do condomínio autorizado ou Equipe Pertin, quero revisar contas pendentes da minha loja e cadastrar moradores já aprovados para liberar o acesso dos elegíveis. **FR-4.0.3.**
 
-- **Dado** um cadastro pendente da minha loja, **quando** abro a fila e aprovo ou rejeito o cadastro, **então** a decisão é registrada e o morador vê seu novo estado.
+- **Dado** um cadastro pendente da minha loja, **quando** abro a fila e aprovo ou recuso o cadastro, **então** a decisão é registrada e o morador vê seu novo estado. A recusa exige um motivo, enviado ao morador por e-mail.
+- **Dado** a Equipe Pertin ou um administrador do condomínio autorizado, **quando** cadastro um morador no backoffice, **então** a conta entra como Aprovada e o morador recebe o convite por e-mail para criar a senha. Só a Equipe Pertin troca o condomínio de um morador existente.
+- **Dado** qualquer tela de morador no backoffice, **quando** exibo o CPF, **então** ele aparece mascarado, inclusive nos modais de análise, edição e exclusão.
 - **Dado** um cadastro aprovado, **quando** o morador volta ao fluxo de entrada, **então** o acesso por QR e a compra pelo app passam a respeitar a aprovação sem exigir novo cadastro.
 - **Dado** um cadastro de loja fora dos meus vínculos, **quando** tento decidir pela UI ou API, **então** a operação é rejeitada.
 
 #### E1.7 — Solicitar ou cancelar a exclusão da conta
 
-Como morador, quero solicitar exclusão e poder revertê-la durante a carência para controlar meus dados. **FR-4.0.4.**
+Como morador, quero solicitar exclusão e poder revertê-la durante a carência para controlar meus dados. Como Equipe Pertin ou administrador do condomínio, quero excluir e reativar contas de moradores pelo backoffice. **FR-4.0.4.**
 
 - **Dado** uma conta ativa, **quando** confirmo a solicitação nas configurações, **então** o servidor desativa o uso do mercado e inicia a carência de 15 dias.
 - **Dada** uma conta com saldo residual, **quando** inicio a exclusão, **então** vejo o valor e o aviso de que perderei o saldo se confirmar e a conta for excluída após 15 dias.
 - **Dada** uma exclusão em carência, **quando** autentico e confirmo a reativação, **então** a exclusão é cancelada, o saldo continua na carteira e o lembrete é desagendado.
+- **Dado** um morador, **quando** a Equipe Pertin ou o administrador do condomínio autorizado confirma a exclusão no backoffice, **então** a conta entra na carência de 15 dias como `Desativado`, a confirmação avisa que o saldo não é reembolsado e a ação registra responsável e data.
+- **Dada** uma conta `Desativado` em carência, **quando** a Equipe Pertin ou o administrador do condomínio autorizado confirma a reativação, **então** a exclusão é cancelada, o saldo é preservado e a ação é auditada.
+- **Dada** uma exclusão feita pela equipe, **quando** o morador tenta entrar no app, **então** o login é recusado como conta indisponível, sem opção de cancelar, e o servidor também recusa o cancelamento feito por ele. Só a equipe reativa.
 - **Dada** uma exclusão ainda pendente, **quando** chegam as últimas 24 horas e depois o prazo final, **então** o serviço envia um único lembrete, exclui o cadastro e registra a baixa do saldo residual uma única vez para auditoria. O saldo residual é perdido. Os protocolos de pagamentos pendentes e estornos independentes seguem em conciliação.
 
 ### E2 — Consulta à quitanda
@@ -334,12 +348,13 @@ Como morador autenticado, quero navegar e buscar produtos da loja vinculada para
 - **Dado** uma loja associada com catálogo publicado, **quando** abro o catálogo ou busco um produto, **então** vejo nomes e preços vigentes da loja.
 - **Dado** uma busca sem resultado ou com falha, **quando** o app conclui a consulta, **então** vejo o estado correspondente e posso ajustar a busca ou tentar novamente.
 - **Dado** um produto do catálogo, **quando** abro suas informações, **então** posso consultar os dados de disponibilidade, quantidade e nível de estoque publicados para a loja, incluindo últimas unidades e esgotado; o catálogo permanece informativo, sem reserva ou início de compra remota.
+- **Dada** uma quantidade em estoque, **quando** o app a classifica, **então** 0 é Esgotado, de 1 a 5 é Últimas unidades e acima de 5 é Disponível, com a mesma regra do backoffice.
 
 #### E2.2 — Publicar catálogo e preços
 
-Como operador autorizado, quero publicar produtos e preços da minha loja para manter as consultas alinhadas ao preço publicado. **FR-4.1.2.**
+Como administrador do condomínio autorizado, quero publicar produtos e preços da minha loja para manter as consultas alinhadas ao preço publicado. **FR-4.1.2.**
 
-- **Dado** um operador autorizado e um catálogo em edição, **quando** publico alterações válidas, **então** o app passa a consultar a versão publicada da mesma loja.
+- **Dado** um administrador do condomínio autorizado e um catálogo em edição, **quando** publico alterações válidas, **então** o app passa a consultar a versão publicada da mesma loja.
 - **Dado** um rascunho ou uma publicação de outro condomínio, **quando** o morador consulta seu catálogo, **então** os dados retornados pertencem somente à versão publicada da loja vinculada.
 
 #### E2.3 — Consultar e manter perguntas frequentes
@@ -349,7 +364,7 @@ Como morador, quero consultar respostas da minha quitanda para resolver dúvidas
 - **Dado** uma FAQ publicada, **quando** busco ou expando uma pergunta, **então** vejo a resposta vigente e consigo recolhê-la mantendo o contexto.
 - **Dado** a dúvida sobre compra no totem, **quando** consulto a FAQ, **então** vejo a orientação de informar meu CPF no equipamento e pagar com Pix na maquineta; a compra confirmada e vinculada aparece no histórico **No totem**.
 - **Dada** uma dúvida sobre a carteira, **quando** consulto a FAQ, **então** encontro a faixa de recarga, a loja em que posso usar o saldo, a regra de perda do saldo residual e o canal de atendimento para estornos.
-- **Dado** um operador autorizado edita uma resposta, **quando** publica a alteração, **então** os moradores da loja passam a consultar a nova resposta.
+- **Dado** um administrador do condomínio autorizado edita uma resposta, **quando** publica a alteração, **então** os moradores da loja passam a consultar a nova resposta.
 
 #### E2.4 — Acompanhar informações e notificações na Home
 
@@ -357,6 +372,7 @@ Como morador, quero ver as informações mais relevantes da minha conta e abrir 
 
 - **Dado** que tenho saldo e compras recentes, **quando** abro a Home, **então** vejo os resumos disponíveis e posso abrir o histórico completo. Em uma janela compacta, as ações essenciais permanecem visíveis com menos itens simultâneos.
 - **Dado** que recebi uma notificação, **quando** abro sua lista e seleciono o item, **então** vejo o estado de leitura e chego ao conteúdo correspondente.
+- **Dada** uma notificação, **quando** ela é exibida, **então** mostra título, mensagem e o ícone do seu tipo (compra, catálogo ou loja). Elas nascem de gatilhos automáticos do backend.
 
 ### E3 — Acesso e visita
 
@@ -382,16 +398,16 @@ Como morador, quero sair usando o botão físico com ou sem compra. A operação
 
 - **Dada** uma visita ativa, **quando** pressiono o botão físico, **então** a saída é liberada localmente, inclusive com pagamento pendente ou com a API e a rede indisponíveis.
 - **Dado** um evento de saída com vínculo verificável, **quando** o serviço o processa, **então** encerra somente a visita correspondente. Um evento genérico permanece no histórico da porta e da loja, sem atribuição individual.
-- **Dada** uma visita sem saída vinculada, **quando** completam 30 minutos do registro no servidor, **então** a visita encerra para novas compras. O operador pode consultar as visitas sem compra atribuída, sem classificação automática de suspeita. Tentativas financeiras iniciadas continuam em conciliação.
+- **Dada** uma visita sem saída vinculada, **quando** completam 30 minutos do registro no servidor, **então** a visita encerra para novas compras. O administrador do condomínio pode consultar as visitas sem compra atribuída, sem classificação automática de suspeita. Tentativas financeiras iniciadas continuam em conciliação.
 
 ### E4 — Compra no PDV
 
 #### E4.1 — Ativar e revogar tablet por loja
 
-Como operador autorizado, quero controlar os tablets da minha loja para impedir o uso de equipamentos sem vínculo válido. **FR-4.3.6.**
+Como administrador do condomínio autorizado, quero controlar os tablets da minha loja para impedir o uso de equipamentos sem vínculo válido. **FR-4.3.6.**
 
 - **Dado** um código de uso único gerado para minha loja, **quando** o tablet ativa o PDV, **então** recebe credencial individual e o código não pode ser reutilizado.
-- **Dado** um tablet ativado, **quando** o operador revoga sua credencial, **então** o servidor rejeita novas operações do tablet e preserva pedidos e cobranças já registrados.
+- **Dado** um tablet ativado, **quando** o administrador do condomínio revoga sua credencial, **então** o servidor rejeita novas operações do tablet e preserva pedidos e cobranças já registrados.
 
 #### E4.2 — Montar e recuperar carrinho físico
 
@@ -507,14 +523,14 @@ Como morador, quero filtrar e consultar minhas compras para conferir os detalhes
 
 #### E7.2 — Pesquisar transações por loja
 
-Como operador autorizado, quero filtrar transações das minhas lojas para encontrar compras para suporte e conciliação. **FR-4.4.2.**
+Como administrador do condomínio autorizado, quero filtrar transações das minhas lojas para encontrar compras para suporte e conciliação. **FR-4.4.2.**
 
 - **Dado** acesso autorizado e transações registradas, **quando** busco por loja, morador, data, identificador ou status, **então** recebo apenas as compras das lojas e dos filtros autorizados.
 - **Dado** uma loja sem vínculo de acesso, **quando** tento consultar diretamente sua transação, **então** o backend rejeita o acesso.
 
 #### E7.3 — Corrigir atribuição e dados operacionais da compra
 
-Como operador autorizado, quero corrigir uma compra com evidência para associar o pagamento ao morador certo. **FR-4.4.3.**
+Como administrador do condomínio autorizado, quero corrigir uma compra com evidência para associar o pagamento ao morador certo. **FR-4.4.3.**
 
 - **Dado** uma compra paga e evidência de correlação com conta no mesmo condomínio, **quando** confirmo a atribuição com motivo, **então** o vínculo atualiza o histórico da conta correta e o servidor audita os valores anteriores e novos.
 - **Dado** uma compra finalizada, **quando** tento alterar produtos, quantidade, preço unitário ou total, **então** a operação é rejeitada.
@@ -524,46 +540,66 @@ Como operador autorizado, quero corrigir uma compra com evidência para associar
 Como morador, quero reportar um problema no detalhe da minha compra para acompanhar o atendimento. **FR-4.4.5.**
 
 - **Dado** uma compra minha, **quando** envio a descrição do problema, **então** o relato fica vinculado à compra e o detalhe confirma o envio e mostra o andamento.
-- **Dado** um relato recebido, **quando** um operador da loja autorizado atualiza o atendimento, **então** o sistema registra operador, motivo e data, preserva a descrição original e o registro financeiro.
+- **Dado** um relato recebido, **quando** um administrador do condomínio da loja autorizado atualiza o atendimento, **então** o sistema registra o responsável, o motivo e a data, preserva a descrição original e o registro financeiro.
 
 ### E8 — Operação da loja
 
 #### E8.1 — Sugerir produto ou avisar falta
 
-Como morador, quero enviar sugestões e avisos para minha loja para ajudar o operador a revisar a oferta. **FR-4.7.1, FR-4.7.2.**
+Como morador, quero enviar sugestões e avisos para minha loja para ajudar o administrador do condomínio a revisar a oferta. **FR-4.7.1, FR-4.7.2.**
 
 - **Dado** uma conta vinculada à loja, **quando** envio sugestão com dados do produto ou aviso por item conhecido ou descrição livre, **então** a solicitação aparece na fila da loja e o app confirma o envio.
-- **Dado** um aviso de falta recebido, **quando** consulto o catálogo, **então** preço e estoque publicado só mudam após ação autorizada do operador.
+- **Dado** um aviso de falta recebido, **quando** consulto o catálogo, **então** preço e estoque publicado só mudam após ação autorizada do administrador do condomínio.
 
 #### E8.2 — Organizar e responder à fila de sugestões
 
-Como operador, quero revisar e agrupar sugestões e faltas para priorizar melhorias da loja. **FR-4.7.3.**
+Como administrador do condomínio, quero revisar e agrupar sugestões e faltas para priorizar melhorias da loja. **FR-4.7.3.**
 
-- **Dado** uma fila de loja autorizada, **quando** abro os itens recebidos, **então** vejo a ordem de recebimento e posso agrupar duplicatas e registrar decisão e justificativa.
+- **Dado** uma fila de loja autorizada, **quando** abro os itens recebidos, **então** vejo primeiro os pedidos não atendidos (Nova e Em análise) e depois os atendidos (Adicionada e Descartada), cada grupo do mais recente para o mais antigo, e posso agrupar duplicatas e registrar decisão e justificativa.
+- **Dado** um administrador do condomínio que usa "Solicitar produto" ou "Solicitar reposição", **quando** envia o pedido, **então** ele entra na mesma lista como uma sugestão comum, sem tipo, rótulo ou prioridade própria.
+- **Dado** um pedido de sugestão que passa para Adicionada, **quando** o backend registra a mudança, **então** envia automaticamente a notificação "Chegou o que você sugeriu" aos moradores relacionados a ele.
 - **Dado** uma sugestão agrupada, **quando** um morador acompanha sua solicitação, **então** o sistema não expõe quem mais sugeriu o produto nem cria votação pública.
 
 #### E8.3 — Abrir e revisar incidentes manualmente
 
-Como operador autorizado, quero revisar registros e imagens de um incidente para registrar uma conclusão fundamentada. **FR-4.5.1, FR-4.5.3, FR-4.5.4.**
+Como administrador do condomínio autorizado, quero revisar registros e imagens de um incidente para registrar uma conclusão fundamentada. **FR-4.5.1, FR-4.5.3, FR-4.5.4.**
 
 - **Dado** um contexto operacional da minha loja, **quando** inicio uma revisão manual, **então** o incidente fica Aguardando revisão sem acusação ou suspensão automática.
 - **Dado** um incidente em revisão, **quando** comparo compras, quantidades, valores e o intervalo autorizado da gravação, **então** posso registrar notas, evidência e uma conclusão humana justificada.
+
+#### E8.4 — Acompanhar o painel de Início
+
+Como Equipe Pertin ou administrador do condomínio, quero ver um resumo da loja ao entrar no backoffice para saber o que precisa de atenção. **FR-4.9.1.**
+
+- **Dado** um administrador do condomínio, **quando** abro o Início, **então** vejo só os dados da minha unidade e filtro apenas o período; **dado** a Equipe Pertin, **então** também filtro por condomínios e vejo as vendas por unidade. O servidor aplica o escopo.
+- **Dado** um período de 7 ou 30 dias, **quando** o painel carrega, **então** vejo vendas, compras, ticket médio e moradores que compraram, cada um com a variação em relação ao período anterior de mesma duração, e o gráfico de vendas por dia com alternativa em tabela.
+- **Dado** o painel, **quando** consulto a divisão entre app e totem, as recargas, as compras pagas por Pix, o estoque para repor (5 unidades ou menos) e as pendências, **então** cada pendência (cadastros em análise, sugestões novas e produtos esgotados) leva à lista já filtrada.
+- **Dada** uma falha ou um período sem dados, **quando** o painel carrega, **então** vejo o estado de erro com nova tentativa ou o estado vazio, sem números inventados. Informações não dependem só de cor.
+- **Dada** a origem dos números, **quando** o backend ainda não os fornece, **então** o painel permanece como desenho; a definição de cada indicador é fechada com o backend.
 
 ### E9 — Publicação por condomínio
 
 #### E9.1 — Configurar e publicar identidade e conteúdo
 
-Como operador autorizado, quero publicar a identidade e o conteúdo do meu condomínio para personalizar a experiência dos moradores. **FR-4.8.1.**
+Como administrador do condomínio autorizado, quero publicar a identidade e o conteúdo do meu condomínio para personalizar a experiência dos moradores. **FR-4.8.1.**
 
 - **Dado** um ambiente autorizado, **quando** edito visual, textos ou conteúdo no CMS, **então** o rascunho é preservado até a publicação.
 - **Dado** uma publicação válida, **quando** o morador da loja abre o app, **então** as configurações publicadas são aplicadas à sua conta na base compartilhada.
 
+#### E9.3 — Gerenciar unidades
+
+Como Equipe Pertin, quero cadastrar e manter as unidades para operar novos condomínios e lojas. **FR-4.9.2.**
+
+- **Dado** a Equipe Pertin, **quando** cadastro ou edito uma unidade, **então** informo nome, endereço, situação (Ativa, Em implantação ou Inativa) e se a loja tem totem. O atributo de totem não altera a identificação pelo CPF.
+- **Dado** o QR de entrada, **quando** gero um novo, **então** o anterior deixa de valer.
+- **Dada** uma unidade com moradores, **quando** tento excluí-la, **então** o sistema oferece desativá-la. O administrador do condomínio não vê o módulo.
+
 #### E9.2 — Isolar administração e auditar publicação
 
-Como administrador autorizado, quero acompanhar mudanças por condomínio para rastrear erros e manter as operações isoladas. **FR-4.8.4, FR-4.8.5.**
+Como Equipe Pertin, quero acompanhar mudanças por condomínio para rastrear erros e manter as operações isoladas. **FR-4.8.4, FR-4.8.5.**
 
 - **Dado** uma conta sem autorização para um condomínio, **quando** tenta acessar dados, imagens, configuração ou publicação dele, **então** as consultas e alterações são negadas pelo servidor.
-- **Dado** uma configuração publicada por operador autorizado, **quando** consulto a auditoria, **então** vejo autor, condomínio, data, ação e valores anterior e novo, vinculados à publicação.
+- **Dado** uma configuração publicada por administrador do condomínio autorizado, **quando** consulto a auditoria, **então** vejo autor, condomínio, data, ação e valores anterior e novo, vinculados à publicação.
 
 [A]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/AppDependencies.kt
 [B]: https://github.com/victorers1/pertin-backoffice/blob/2b8b13adbdf087b6587df22c03fa10c92c40a0e1/pocs/COMPARACAO.md
@@ -571,6 +607,8 @@ Como administrador autorizado, quero acompanhar mudanças por condomínio para r
 [D]: design-system/CHANGELOG.md
 [F]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/storeactions/presentation/StoreReportScreen.kt
 [H]: platforms/android/implementation-artifacts/2026-12-13-componentes-handoff.md
+[G]: platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md
+[I]: platforms/android/implementation-artifacts/2026-12-15-integracao-backend.md
 [L]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/login/presentation/AuthFlowViewModel.kt
 [N]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/navigation/AppDashboard.kt#L119
 [P]: https://github.com/victorers1/pertin-android/tree/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/history/presentation

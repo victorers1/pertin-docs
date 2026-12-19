@@ -143,7 +143,11 @@ O diagnóstico se baseia em leitura de fontes e conferências de rastreabilidade
 
 As [notificações](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Notificacoes.dc.html#L160) também incluem campanha e reposição; o [PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 483, exclui campanhas por perfil. Essa amostra não autoriza criar personalização. A [tela de manutenção](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/Erros.dc.html#L86) promete compra normal no totem, mas o [PRD](prds/prd-Pertin-2026-10-28/prd.md), linha 290, exige backend disponível para iniciar a cobrança.
 
-**Encaminhamento.** Definir ordem, elegibilidade, marca de conclusão e reapresentação do tutorial; relacionar permissão às preferências. Delimitar tipos de notificação e origem das mensagens. Condicionar a orientação de manutenção ao componente indisponível e à capacidade real do PDV. Atualizar E2.4 e critérios transversais com `bmad-ux`/`bmad-create-epics-and-stories`.
+**Decisão do responsável pelo produto (19/12/2026).** O tutorial segue a ordem do design: uma vez, depois do primeiro login ou cadastro e antes da Home, com a permissão de notificações no fluxo da composição App. As notificações têm tipos (`PURCHASE`, `CATALOG`, `STORE`), e o app os mostra, por exemplo, pelo ícone do cartão. Elas nascem automaticamente de gatilhos definidos no backend; por exemplo, quando uma sugestão passa para Adicionada, o backend avisa os moradores relacionados a ela. Campanhas por perfil continuam fora do escopo.
+
+Também ficou decidido que, por ora, o backend é considerado sempre disponível: não há tela nem mensagem de manutenção. Se isso mudar, a mensagem deve depender do componente indisponível e da capacidade real do PDV, e não prometer compra no totem.
+
+**Encaminhamento.** Atualizar E2.4 e critérios transversais com `bmad-ux`/`bmad-create-epics-and-stories`.
 
 ### RDY-10 — A abrangência dos RNFs ainda não virou um plano verificável de entrega
 
