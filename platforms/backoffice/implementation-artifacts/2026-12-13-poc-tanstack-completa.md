@@ -1,5 +1,7 @@
 # BO-01 — Telas da PoC TanStack
 
+> Substituída em 2026-12-19 pela [BO-03](2026-12-19-telas-backoffice-tres-frameworks.md): este código saiu das PoCs. O registro abaixo fica como histórico.
+
 Data: 2026-12-13. Estado: concluída no escopo de interface e demonstração local. Solicitação: completar o aplicativo de backoffice na PoC existente em TanStack Start, tomando as decisões de implementação sem consultas adicionais.
 
 ## Entrega
@@ -42,4 +44,4 @@ Os campos monetários apresentam reais ao administrador do condomínio; os regis
 
 Os dados são fictícios. Publicar aviso não envia comunicação externa; recarga não cobra valores; PDV não emite credencial real; visitas não acionam a porta; monitoramento não consulta infraestrutura. Não foram implementados gateway real, e-mail, controladora, câmeras, página externa de status ou backend de produção.
 
-Esta entrega não encerra histórias integradas E1–E9 nem reexecuta o gate de [readiness](../../../implementation-readiness.md). As decisões RDY-04 a RDY-11 e hospedagem continuam com seus estados anteriores. O acompanhamento está centralizado nos [épicos](../../../epics.md#poc-do-backoffice-tanstack).
+Esta entrega não encerra histórias integradas E1–E9 nem reexecuta o gate de [readiness](../../../implementation-readiness.md). As decisões RDY-04 a RDY-11 e hospedagem continuam com seus estados anteriores. O acompanhamento está centralizado nos [épicos](../../../epics.md#pocs-do-backoffice).

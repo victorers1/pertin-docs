@@ -140,7 +140,7 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 
 ## Andamento das tasks
 
-Atualizado em **2026-12-14**. Esta é a lista única de consulta do andamento de Android, backoffice e dependências da V1. Os critérios de aceite estão nas [histórias de usuário](#histórias-de-usuário). Os detalhes e evidências de execução ficam em `platforms/<plataforma>/implementation-artifacts/`.
+Atualizado em **2026-12-19**. Esta é a lista única de consulta do andamento de Android, backoffice e dependências da V1. Os critérios de aceite estão nas [histórias de usuário](#histórias-de-usuário). Os detalhes e evidências de execução ficam em `platforms/<plataforma>/implementation-artifacts/`.
 
 **Resumo.** Das 34 histórias, 4 estão em andamento, 3 estão pendentes e 27 estão pendentes de definição. As sete tarefas DS-01 a DS-04 e DS-09 a DS-11 estão concluídas no escopo de UI. DS-05 a DS-08 estão pendentes. Dos 11 itens de decisões e bloqueios, RDY-01 a RDY-05 estão concluídos no escopo documental e RDY-06 tem contratos internos definidos. O restante deste achado e RDY-07 a RDY-11 seguem abertos. [Decisões e bloqueios](#decisões-e-bloqueios-conhecidos)
 
@@ -167,12 +167,14 @@ Os IDs `DS-*` identificam tarefas locais desta lista e não substituem os IDs da
 
 **Próxima tarefa local sugerida: DS-05.** O contrato visual já está definido e a alteração não depende de provedor ou hardware. É uma sugestão de sequência, não uma sprint aprovada. Para uma história funcional, selecione explicitamente seu ID e o escopo de plataforma antes de iniciar.
 
-### PoC do backoffice TanStack
+### PoCs do backoffice
 
 | ID | Tarefa / plataforma | Estado | Evidência ou trabalho restante |
 | --- | --- | --- | --- |
-| BO-01 | Completar as telas da PoC TanStack — Backoffice | **Concluída** | 14 áreas operacionais adicionadas às dez rotas existentes, com ações locais, persistência por usuário/loja e navegação adaptada. Build/TypeScript e conferência focada no navegador aprovados. [Entrega, decisões e limites](platforms/backoffice/implementation-artifacts/2026-12-13-poc-tanstack-completa.md). Escopo de PoC; não conclui histórias integradas. |
+| BO-01 | Completar as telas da PoC TanStack — Backoffice | **Substituída** | 19/12: substituída pela BO-03, que removeu este código das PoCs. Registro original: 14 áreas operacionais adicionadas às dez rotas existentes, com ações locais, persistência por usuário/loja e navegação adaptada. Build/TypeScript e conferência focada no navegador aprovados. [Entrega, decisões e limites](platforms/backoffice/implementation-artifacts/2026-12-13-poc-tanstack-completa.md). Escopo de PoC; não conclui histórias integradas. |
 | BO-02 | Alinhar o design do backoffice às decisões de acesso e contas — Design | **Pendente** | 19/12: ajustar o artefato do designer (CPF mascarado, convite e redefinição, Equipe Pertin × administrador do condomínio, contas gerenciadas pela Equipe Pertin, ações de exclusão e reativação com a origem da exclusão, sugestões sem tipo, rótulo do Totem, nome administrador do condomínio no lugar de "administrador do condomínio"). Segunda rodada em 19/12. [Lista de ajustes e decisões abertas][G]. Não altera `pertin-design` nem o backend. |
+| BO-03 | Implementar as telas do design nas três PoCs (Equipe Pertin e administrador do condomínio) — Backoffice | **Concluída** | 19/12: logins separados, Início, Moradores, Estoque, Unidades, Sugestões e Usuários em TanStack Start, Next.js e React Router, aplicando as decisões de acesso e contas. Typecheck, builds, 8 testes da API, 6 cenários Playwright e capturas claro/escuro/celular passaram. [Entrega, validação e necessidades de integração][BO3]. Escopo de PoC; não conclui histórias integradas nem a BO-02. |
+| BO-04 | Integrar as telas das três PoCs à pertin-backend — Backoffice | **Concluída** | 19/12: com `PERTIN_API=backend`, logins, sessão por refresh em cookie, primeiro acesso com senha temporária, Início, Moradores (aprovar/recusar), Estoque, Unidades (com QR), Sugestões e Usuários usam os endpoints prontos; o que ainda não tem endpoint é simulado no navegador, com latência e a rota proposta registrada no console, para as telas ficarem completas. Navegador nos três frameworks e escritas reversíveis passaram contra o backend local; typecheck, build e Playwright no modo demonstração passaram. [Mapeamento, validação e necessidades de integração][BO4]; destaque: o backend usa senha temporária, contrariando a decisão de convite por e-mail. Escopo de PoC; não conclui histórias integradas. |
 
 ### Histórias da V1
 
@@ -608,6 +610,8 @@ Como Equipe Pertin, quero acompanhar mudanças por condomínio para rastrear err
 [F]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/storeactions/presentation/StoreReportScreen.kt
 [H]: platforms/android/implementation-artifacts/2026-12-13-componentes-handoff.md
 [G]: platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md
+[BO3]: platforms/backoffice/implementation-artifacts/2026-12-19-telas-backoffice-tres-frameworks.md
+[BO4]: platforms/backoffice/implementation-artifacts/2026-12-19-integracao-backend-pocs.md
 [I]: platforms/android/implementation-artifacts/2026-12-15-integracao-backend.md
 [L]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/login/presentation/AuthFlowViewModel.kt
 [N]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/navigation/AppDashboard.kt#L119
