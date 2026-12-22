@@ -59,7 +59,7 @@ Esta é a política de evolução aprovada. O backend inspecionado registra `/v1
 
 ## Hospedagem de produção
 
-- A escolha anterior de Google Cloud e a proposta AWS do backend têm status diferentes e estão em reconciliação. A adoção de MySQL substitui a premissa do PostgreSQL, sem comprovar escolha ou implantação de nuvem. Consulte o [registro de hospedagem](hospedagem.md) antes de preparar os ambientes.
+- A hospedagem de produção é o Google Cloud (Cloud Run e Cloud SQL para MySQL, São Paulo), decidida em 2026-12-21. A adoção de MySQL substitui a premissa do PostgreSQL do registro anterior, e a proposta AWS do ADR 0006 do backend não foi adotada. A decisão não comprova implantação. Consulte o [registro de hospedagem](hospedagem.md) antes de preparar os ambientes.
 
 ## Ambientes e dados de homologação
 
@@ -72,7 +72,7 @@ Esta é a política de evolução aprovada. O backend inspecionado registra `/v1
 
 - O banco de produção tem backups automáticos e recuperação para um ponto no tempo. A equipe testa periodicamente a restauração em ambiente isolado e valida a integridade dos dados restaurados.
 - Após restaurar o banco, mantenha a criação de cobranças suspensa até conciliar com o provedor Pix o período afetado. A conciliação recupera confirmações ausentes, aplica cada evento uma única vez e sinaliza divergências para análise antes da retomada.
-- Defina com a escolha da hospedagem o tempo máximo para recuperar o serviço e o intervalo de perda de dados tolerável. Use essas metas para definir a retenção e a frequência dos testes de restauração.
+- Defina com a preparação da hospedagem o tempo máximo para recuperar o serviço e o intervalo de perda de dados tolerável. Use essas metas para definir a retenção e a frequência dos testes de restauração.
 
 ## Migrações compatíveis
 

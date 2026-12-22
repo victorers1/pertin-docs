@@ -24,7 +24,7 @@ Esta auditoria entrega o diagnóstico de prontidão. Preserva requisitos, histó
 
 Fontes atualizadas: [PRD](prds/prd-Pertin-2026-10-28/prd.md), [adendo](prds/prd-Pertin-2026-10-28/addendum.md), [EXPERIENCE](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md), [épicos e andamento](epics.md#andamento-das-tasks) e [contrato do PDV](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md).
 
-As três decisões acima resolvem conflitos de planejamento. A hospedagem de produção continua como pendência de infraestrutura. [Hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md)
+As três decisões acima resolvem conflitos de planejamento. A hospedagem de produção foi decidida em 21/12 (Google Cloud); a preparação da infraestrutura continua pendente. [Hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md)
 
 ## Critério para as próximas decisões
 
@@ -42,7 +42,7 @@ A revisão também distinguiu requisitos planejados de CI/clientes/versões das 
 
 - Aplicada a intenção `readiness` da [skill instalada](.agents/skills/bmad-sprint-planning/SKILL.md) e seu [critério de prontidão](.agents/skills/bmad-sprint-planning/references/readiness-gate.md): seria possível implementar os épicos sem inventar decisões não registradas?
 - Configuração resolvida pelos scripts locais: planejamento na raiz de `pertin-docs`, conhecimento em `architecture/`, implementação padrão em `platforms/android/implementation-artifacts/`. Hooks de ativação, fatos persistentes e ação de conclusão estão vazios.
-- Planejamento inspecionado: [PRD](prds/prd-Pertin-2026-10-28/prd.md), [adendo](prds/prd-Pertin-2026-10-28/addendum.md), [brief](briefs/brief-Pertin-2026-10-21/brief.md), seu [adendo](briefs/brief-Pertin-2026-10-21/addendum.md), [épicos](epics.md), cinco documentos de arquitetura, [EXPERIENCE](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md), [contrato visual](design-system/DESIGN.md), [changelog do design system](design-system/CHANGELOG.md), [pesquisa de integrações](research/technical-integracoes-v1-2026-12-01/research.md) e registros Android migrados.
+- Planejamento inspecionado: [PRD](prds/prd-Pertin-2026-10-28/prd.md), [adendo](prds/prd-Pertin-2026-10-28/addendum.md), [épicos](epics.md), cinco documentos de arquitetura, [EXPERIENCE](ux-designs/ux-Pertin-2026-11-05/EXPERIENCE.md), [contrato visual](design-system/DESIGN.md), [changelog do design system](design-system/CHANGELOG.md), [pesquisa de integrações](research/technical-integracoes-v1-2026-12-01/research.md) e registros Android migrados.
 - Handoff inspecionado: [índice](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/INDICE.md), [notas](https://github.com/thiagodz/pertin-design/blob/15e53afc194d7e9337d5bf98b4f453955456295c/telas/NOTAS.md), fluxos e presets dos HTMLs, composição do protótipo e tokens da revisão `15e53afc194d7e9337d5bf98b4f453955456295c`.
 - Verificação adicional limitada ao backend existente: stack declarada, criação do servidor HTTP, conexão com o banco e limites de implementação descritos nos módulos. Revisão `a32684dbc241940e8403c4141d23ee9d0cbd96bb`, sem alterações locais nos arquivos citados.
 - O planejamento foi avaliado no working tree, incluindo a centralização e as alterações documentais locais posteriores ao commit `0e06c652fc02653e5c02469d625d4983beaa2423`. Os números de linha citados correspondem a esta leitura de 2026-12-12.
@@ -66,7 +66,7 @@ O diagnóstico se baseia em leitura de fontes e conferências de rastreabilidade
 
 **Evidência atual.** Conferidos os ADRs aceitos 0001–0003, o [servidor HTTP](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/http/app.ts), a [persistência MySQL](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/db/database.ts) e a [composição dos módulos](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/main/container.ts). O [PRD](prds/prd-Pertin-2026-10-28/prd.md#base-técnica-adotada-e-estado-da-implementação) registra a base existente e seus limites; a [arquitetura central](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md) permanece a referência técnica.
 
-**Limites preservados.** `payments` e `pos` ainda estão a implementar e a carteira usa `FakePaymentGateway`. A hospedagem e a preparação de produção permanecem em aberto, sem reabrir a stack adotada nem presumir implantação de AWS. A divergência de representação monetária continua em RDY-05.
+**Limites preservados.** `payments` e `pos` ainda estão a implementar e a carteira usa `FakePaymentGateway`. A hospedagem foi decidida em 21/12 (Google Cloud), mas a preparação de produção permanece em aberto, sem reabrir a stack adotada nem presumir implantação. A divergência de representação monetária continua em RDY-05.
 
 ### RDY-02 — Estoque permitido no catálogo
 
@@ -184,8 +184,8 @@ O [RNF-06](prds/prd-Pertin-2026-10-28/prd.md), linha 523, exige painel de saúde
 
 ## Pendências históricas e limites da interpretação
 
-- O [adendo antigo do brief](briefs/brief-Pertin-2026-10-21/addendum.md), linha 51, ainda registra facial principal/QR fallback, mas o PRD e os [épicos](epics.md), linha 16, registram QR fixo. Essa nota antiga foi tratada como histórico superado, não como motivo para reabrir o meio de entrada.
-- O [deferred-work migrado](platforms/android/implementation-artifacts/deferred-work.md), linha 2, menciona cartão em MVP 2. Os registros de plataforma são históricos e a inclusão posterior de recarga por cartão na V1 está explícita nos épicos. Recomenda-se indicar a substituição da nota antiga quando o planejamento for reconciliado.
+- O adendo do brief antigo (removido da árvore; está no histórico git, commit `b0d8af5`) registrava facial principal/QR fallback, mas o PRD e os [épicos](epics.md), linha 16, registram QR fixo. Essa nota foi tratada como histórico superado, não como motivo para reabrir o meio de entrada.
+- O `deferred-work.md` migrado (removido da árvore; está no histórico git, commit `8438691`) mencionava cartão em MVP 2. A inclusão posterior de recarga por cartão na V1 está explícita nos épicos e substitui essa nota.
 - As notas Claude também contêm observações antigas sobre links que ainda não existiam. Foram conferidas contra os HTMLs. Por exemplo, cadastro e navegação já têm callbacks na composição App. O aviso de distância e o campo opcional foram conferidos antes de atribuir qualquer bloqueio.
 - Os seis estados de erros gerais citados pelo índice existem em `telas/estados/`. Sua localização não foi tratada como ausência do fluxo.
 - Os quatro componentes novos e as diferenças visuais já incorporadas não foram reclassificados como requisitos funcionais pendentes. A implementação desses componentes no app é trabalho posterior e não foi validada nesta auditoria.
@@ -194,7 +194,7 @@ O [RNF-06](prds/prd-Pertin-2026-10-28/prd.md), linha 523, exige painel de saúde
 ## Próxima sequência BMAD recomendada
 
 1. Executar as entregas externas de RDY-06 a partir do inventário do piloto, da cotação do provedor e da revisão integrada do OpenAPI. [Entregas de integração](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#entregas-de-integração-e-homologação)
-2. Reconciliar UX e detalhar aceite/dependências de RDY-07 a RDY-11, preservando os identificadores. A hospedagem continua pendente antes do provisionamento dos ambientes gerenciados.
+2. Reconciliar UX e detalhar aceite/dependências de RDY-07 a RDY-11, preservando os identificadores. A preparação da hospedagem (Google Cloud, decidida em 21/12) continua pendente antes do provisionamento dos ambientes gerenciados.
 3. Executar novamente **bmad-sprint-planning, intenção readiness** quando as decisões do escopo escolhido estiverem fechadas. Para PASS, as histórias selecionadas precisam de resultados decididos, dependências satisfeitas ou explícitas e critérios verificáveis.
 4. Após PASS, executar o planejamento da plataforma escolhida e então usar **bmad-build** por história.
 

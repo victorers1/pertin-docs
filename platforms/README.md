@@ -2,9 +2,25 @@
 
 Consulte a [lista única de andamento das tasks](../epics.md#andamento-das-tasks) para acompanhar histórias, entregas de apoio e pendências de Android e backoffice.
 
-Todo complemento de planejamento, história, sprint e evidência documental BMAD fica neste repositório, separado por plataforma:
+Todo complemento de planejamento, história, sprint e evidência documental BMAD fica neste repositório, separado por plataforma. Código, testes executáveis, capturas, binários e relatórios gerados permanecem nas aplicações.
 
-- [Android](android/implementation-artifacts/): registros migrados do app em 2026-12-12.
-- [Backoffice](backoffice/README.md): destino dos complementos web e futuros registros de implementação.
+## Android
 
-Os arquivos migrados preservam seu contexto histórico e não representam nova validação. Código, testes executáveis, capturas, binários e relatórios gerados permanecem nas aplicações.
+Registros em [android/implementation-artifacts](android/implementation-artifacts/):
+
+- **Design system (DS-09 a DS-11 e componentes do handoff, 13/12):** [barras do sistema](android/implementation-artifacts/2026-12-13-barras-do-sistema.md), [bottom sheets](android/implementation-artifacts/2026-12-13-bottom-sheets.md), [margens dos avisos](android/implementation-artifacts/2026-12-13-margens-avisos.md) e [componentes do handoff](android/implementation-artifacts/2026-12-13-componentes-handoff.md).
+- **Integração com o backend (15/12):** [telas do morador e a API](android/implementation-artifacts/2026-12-15-integracao-backend.md).
+- **Testes:** [resumo dos testes do showcase](android/implementation-artifacts/tests/test-summary.md).
+
+Os registros de 12/12 foram migrados do app e preservam seu contexto histórico, sem representar nova validação. As notas antigas de denúncias e de cartão no MVP 2 foram removidas e ficam no histórico git.
+
+## Backoffice
+
+Complementos web e registros em [backoffice](backoffice/README.md), com os registros em [backoffice/implementation-artifacts](backoffice/implementation-artifacts/):
+
+- **BO-01 (13/12):** [telas da prova de conceito em TanStack](backoffice/implementation-artifacts/2026-12-13-poc-tanstack-completa.md).
+- **BO-03 (19/12):** [telas nas três provas de conceito](backoffice/implementation-artifacts/2026-12-19-telas-backoffice-tres-frameworks.md).
+- **BO-04 (19/12):** [integração das três provas com o backend](backoffice/implementation-artifacts/2026-12-19-integracao-backend-pocs.md).
+- **BO-02 (19/12):** [decisões de acesso e contas](backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md), com o perfil padrão do administrador do condomínio e os ajustes pedidos ao design.
+
+A UX Android é referência de produto, mas não define a UX web.

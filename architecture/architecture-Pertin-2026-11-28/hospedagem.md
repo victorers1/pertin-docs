@@ -1,16 +1,23 @@
 # Hospedagem e preparação de produção
 
-Revisão de 2026-12-12. A [stack adotada](stack-tecnica.md) é Fastify/Drizzle/MySQL. Os registros de hospedagem têm estados distintos; a revisão da aplicação não comprova uma infraestrutura de produção implantada.
+Revisão de 2026-12-21. A [stack adotada](stack-tecnica.md) é Fastify/Drizzle/MySQL. A hospedagem de produção está **decidida: Google Cloud**. Esta decisão não comprova infraestrutura implantada: nenhum recurso foi provisionado e o backend ainda não tem pipeline de deploy.
 
-## Decisão em reconciliação
+## Decisão
 
 | Registro | Situação |
 | --- | --- |
-| Google Cloud Run e Cloud SQL para PostgreSQL, São Paulo | Escolha aprovada no planejamento de 2026-11-28. A premissa de PostgreSQL foi substituída pelos ADRs aceitos de MySQL; o destino de nuvem precisa ser reconciliado com essa base e com a proposta posterior. O registro histórico permanece no [log de decisões](.memlog.md). |
-| AWS ECS Fargate e Aurora/RDS MySQL, São Paulo | Proposta no [ADR 0006 do backend](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0006-aws.md), explicitamente sem infraestrutura implementada. Não foi promovida a decisão de produção nesta revisão. |
-| Recursos verificados no repositório | Dockerfile Node 24, ambiente local MySQL 8.4 e suporte à configuração de CA do RDS. Esses recursos não equivalem a provisionamento, pipeline de deploy ou escolha de fornecedor. |
+| **Google Cloud: Cloud Run e Cloud SQL para MySQL, São Paulo** | **Decisão vigente**, confirmada pelo responsável pelo produto em 2026-12-21. Retoma a escolha aprovada no planejamento de 2026-11-28, trocando o banco: a premissa de PostgreSQL foi substituída pelos ADRs aceitos de MySQL, e o Cloud SQL passa a ser o do MySQL. O registro histórico está no [log de decisões](.memlog.md). |
+| AWS ECS Fargate e Aurora/RDS MySQL, São Paulo | **Não adotada.** Era a proposta do [ADR 0006 do backend](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0006-aws.md), sem infraestrutura implementada. O ADR fica em desacordo com esta decisão (ver "Necessidades de integração com o backend"). |
+| Recursos verificados no repositório | Dockerfile Node 24, ambiente local MySQL 8.4 e suporte à configuração de CA do banco. Esses recursos não equivalem a provisionamento, pipeline de deploy ou conta de nuvem. |
 
-Foi solicitada a definição do estado da hospedagem: manter AWS como proposta com produção pendente, confirmar AWS ou manter Google Cloud. Até a resposta, nenhuma dessas opções recebe uma nova aprovação nesta revisão; o conflito de decisão fica explícito. A preparação de ambientes gerenciados depende de encerrá-lo.
+## Necessidades de integração com o backend
+
+O backend é mantido por outro desenvolvedor e não é alterado por esta documentação. O responsável precisa alinhar:
+
+- Substituir ou marcar como não adotado o ADR 0006, que descreve AWS (ECS Fargate, ALB, Aurora/RDS, Secrets Manager, EventBridge, SES e WAF).
+- Definir o adaptador de e-mail da porta `Mailer`. O ADR previa o Amazon SES, que não faz parte do Google Cloud; o provedor de e-mail precisa ser escolhido.
+- Conferir a configuração de TLS do banco (`DATABASE_SSL_CA_PATH`), hoje descrita para o bundle de CA do RDS, para o certificado do Cloud SQL.
+- Manter o `HEALTHCHECK` e os endpoints de saúde e prontidão compatíveis com as sondas do Cloud Run.
 
 ## Requisitos que permanecem
 
@@ -24,14 +31,13 @@ Foi solicitada a definição do estado da hospedagem: manter AWS como proposta c
 
 ## Detalhamento necessário antes do provisionamento
 
-- Encerrar a decisão de provedor e validar o serviço, a região e a versão exata do mecanismo escolhido. Aurora MySQL e RDS MySQL têm ciclos de versão próprios; não trate um nome de versão de um como comprovação do outro.
+- Validar no Google Cloud o serviço, a região (São Paulo) e a versão exata do Cloud SQL para MySQL, que precisa atender ao MySQL 8.4 usado pela aplicação. Não trate o nome de uma versão como comprovação de disponibilidade.
 - Dimensionar pool de conexões e limite de instâncias juntos, com base no banco e na carga representativa. Fechar capacidade, custo por ambiente, disponibilidade e testes de recuperação.
 - Definir imagens e revisões reproduzíveis no pipeline. O Dockerfile atual usa `node:24-slim` e o ambiente local usa `mysql:8.4`; essas tags não definem o patch ou o digest de produção.
 - Configurar as sondas conforme a implantação real. O backend permite alterar `API_PREFIX`, mas o HEALTHCHECK do Dockerfile inspecionado aponta para `/app/api/health`; uma mudança do prefixo exige compatibilizar a configuração do deploy e as sondas.
-- Na alternativa AWS, validar o desenho proposto de ALB, ECS, mecanismo MySQL, segredos, jobs e e-mail. O ADR registra Terraform/CDK, adaptador SES, pipeline e backup/restauração como pendentes.
+- Desenhar e validar a topologia no Google Cloud: execução da API no Cloud Run, migração como etapa única do pipeline (por exemplo, um job do Cloud Run), jobs agendados com bloqueio contra execução dupla, segredos no gerenciador do provedor, borda e e-mail. Infraestrutura como código, pipeline de deploy e backup e restauração seguem pendentes.
 
 ## Fontes verificadas
 
-- [ADR 0006 e seu estado de proposta](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0006-aws.md).
+- [ADR 0006 e seu estado de proposta](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0006-aws.md), não adotado.
 - [Dockerfile do backend](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/Dockerfile) e [ambiente local](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docker-compose.yml).
-- [Versões do MySQL no Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html). A consulta confirma o serviço e sua política própria de versões; disponibilidade regional e seleção comercial permanecem para a preparação do ambiente escolhido.
