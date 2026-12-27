@@ -23,10 +23,11 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 | DS-05 | Ajustar OptionCard/PaymentOption | **Concluída** | 27/12: seleção por peso do título e borda, sem radio visual. [Registro][CS] |
 | DS-06 | Ações destrutivas | **Concluída** | 27/12: tom `danger` e lixeira no QuantityStepper com uma unidade. [Registro][CS] |
 | DS-07 | Truncamento de nomes de produtos | **Em andamento** | Pronto no CartItem ([registro][CS]). Falta em ProductCard. [Contrato][D] · [Código atual][S] |
-| DS-08 | Completar a validação adaptável dos novos componentes | **Pendente** | Faltam a matriz de limites de largura e as transições de dobrável. [Limites da entrega][H] |
+| DS-08 | Completar a validação adaptável dos novos componentes | **Em andamento** | 27/12: todas as telas conferidas em 17 formatos, com correções no pertin-android. Falta testar em aparelho ou emulador dobrável. [Registro][RS] |
 | DS-09 | Barras do sistema e respiro superior | **Concluída** | Insets reais e rolagem conjunta em altura compacta. [Registro](platforms/android/implementation-artifacts/2026-12-13-barras-do-sistema.md) |
 | DS-10 | Cantos e saída dos bottom sheets | **Concluída** | Cantos inferiores retos e saída animada, com repetição bloqueada. [Registro](platforms/android/implementation-artifacts/2026-12-13-bottom-sheets.md) |
 | DS-11 | Margens laterais dos avisos modais | **Concluída** | Margem mínima de 16 dp por lado. A checagem com fonte a 200% só passou na janela grande. [Registro e pendência do ambiente](platforms/android/implementation-artifacts/2026-12-13-margens-avisos.md) |
+| DS-12 | Animações do app do morador | **Em andamento** | 27/12: transições de tela, microinterações e R8 no release, mesclados no [pertin-android#4](https://github.com/victorers1/pertin-android/pull/4). Falta conferir em aparelho modesto e abrir o [APK](https://pt.wikipedia.org/wiki/APK) de release. [Registro](platforms/android/implementation-artifacts/2026-12-27-animacoes.md) |
 | INT-01 | Integrar as telas do morador à [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) | **Concluída** | 15/12: as telas consomem a API local. Faltam o provedor real, o push e a controladora, nas histórias. [Registro][I] |
 | INT-02 | Criar as telas do morador que faltavam e integrá-las à API | **Em andamento** | 27/12: nova senha e convite por link, histórico, notificações, permissão, tutorial e erros gerais mesclados no [pertin-android#3](https://github.com/victorers1/pertin-android/pull/3). Falta testar em emulador ou aparelho. [Registro][I2] |
 
@@ -119,6 +120,7 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 [L]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/login/presentation/AuthFlowViewModel.kt
 [N]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/navigation/AppDashboard.kt#L119
 [P]: https://github.com/victorers1/pertin-android/tree/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/history/presentation
+[RS]: platforms/android/implementation-artifacts/2026-12-27-responsividade.md
 [S]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/ui/pertin/PertinSurfaces.kt
 [T]: platforms/android/implementation-artifacts/tests/test-summary.md
 [W]: https://github.com/victorers1/pertin-android/tree/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/wallet

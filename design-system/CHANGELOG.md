@@ -1,5 +1,13 @@
 # Revisões do design system
 
+## 2026-12-27 — Adaptação a janelas e dobráveis
+
+A pedido do Victor, todas as telas do app foram conferidas em celulares, tablets e dobráveis. As regras que faltavam entraram em [Adaptação à janela](DESIGN.md#adaptação-à-janela): trilho lateral com ícones no celular deitado, larguras máximas de 640 dp e 1100 dp e uso dos dois lados da dobradiça. O [BottomSheet](components/BottomSheet/README.md) passa a abrir inteiro e a ficar de um lado só da dobradiça, e o [Dialog](components/Dialog/README.md) vira BottomSheet quando há dobradiça separadora. O design de referência só traz 390 × 844; o trilho, as larguras e o painel com a marca são propostas da implementação e precisam da revisão do designer.
+
+## 2026-12-27 — Movimento no Android
+
+A pedido do usuário, a seção [Movimento](README.md#movimento) passa a detalhar a transição de telas, o que pode ser animado e onde cabe destaque. Durações e curvas do handoff foram mantidas. As telas do app usavam 160ms para tudo, abaixo dos 300–350ms já definidos para transições de tela. [Registro da implementação](../platforms/android/implementation-artifacts/2026-12-27-animacoes.md).
+
 ## 2026-12-13 — Margens laterais dos avisos modais
 
 Os avisos apresentados como [BottomSheet](components/BottomSheet/README.md) devem manter 16 dp de margem externa em cada lado, além dos insets horizontais de segurança. O limite é calculado a partir da largura atual da janela, sem alterar a largura máxima existente em telas grandes. O ajuste se aplica à base compartilhada de autenticação, perfil, carteira, scan e showcase.

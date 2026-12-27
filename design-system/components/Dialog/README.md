@@ -10,3 +10,4 @@ Scrim (`scrim`) → painel `surface-raised`, `radius-xl` (15dp), `shadow-xl`, pa
 - Destrutivo: ícone com `tone="danger"` e botão `danger`.
 - Fecha com voltar (back gesture) e toque no scrim, exceto em decisões obrigatórias.
 - Prefira `BottomSheet` para escolhas com várias opções.
+- Com dobradiça separadora, apresente o mesmo conteúdo como `BottomSheet`: centralizado, ele cruzaria a dobra.

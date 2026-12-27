@@ -145,6 +145,9 @@ Todo componente interativo implementa os mesmos estados:
 - Durações: 150ms (cores, hover), 200–250ms (switch, tabs, entrada de snackbar), 300–350ms (sheet, dialog, transições de tela).
 - Easing: padrão `cubic-bezier(0.2, 0, 0, 1)`; saída `cubic-bezier(0.3, 0, 1, 1)`.
 - Respeite “Remover animações” do sistema (`prefers-reduced-motion` / `ANIMATOR_DURATION_SCALE` = 0).
+- Transição de tela no Android: a tela atual some em 90ms e só então a nova aparece, até completar 300ms. Ao avançar, ela vem 24dp da direita; ao voltar, da esquerda. Entre abas não há deslocamento, e a duração é 220ms.
+- Anime opacidade, posição e escala. Mudança de altura só em um item por vez, como a resposta do Accordion ou a linha do pedido.
+- Uma animação de destaque por tela, só em resultado positivo (ícone de sucesso). Movimento contínuo só no skeleton, no progresso e na linha do ScanFrame.
 
 ## Iconografia
 64 ícones próprios, **arredondados** (traço 2dp, pontas, junções e cantos arredondados — nada pontudo), cada um em duas versões:
