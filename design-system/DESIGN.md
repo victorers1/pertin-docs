@@ -54,7 +54,7 @@ components:
 
 # Design do Pertin
 
-Este contrato integra o design system oficial e registra as decisões visuais do app Android para planejamento e implementação em Compose. O handoff do Claude de 2026-12-12 foi incorporado conforme o [changelog](CHANGELOG.md); links antigos do Figma permanecem como registro histórico. O cabeçalho YAML reúne os tokens usados nesta especificação. O [guia do sistema visual Pertin](README.md) detalha a paleta, os estados, o movimento, a iconografia e os componentes.
+Este contrato integra o design system oficial e registra as decisões visuais do app Android para planejamento e implementação em Compose. O handoff do Claude de 2026-12-12 foi incorporado conforme o [changelog](CHANGELOG.md); links antigos do Figma permanecem como registro histórico. O cabeçalho [YAML](https://pt.wikipedia.org/wiki/YAML) reúne os tokens usados nesta especificação. O [guia do sistema visual Pertin](README.md) detalha a paleta, os estados, o movimento, a iconografia e os componentes.
 
 ## Brand & Style
 
@@ -118,7 +118,7 @@ Use cantos circulares do sistema em inputs, cards e sobreposições. Reserve cá
 | Scan de entrada | Moldura de câmera, instrução, retorno de leitura e ação de rodapé conforme o estado. |
 | Home | Marca, ícones de ajuda e sino, saudação e localização, card de saldo, lista de compras e barra inferior com scan central. |
 | Catálogo | Busca, categorias em lista com CategoryItem, lista de resultados e CalloutCard para sugerir produto. |
-| Compra pelo app | Leitura, lista e total do pedido, cards de escolha de pagamento, QR Pix e comprovante. |
+| Compra pelo app | Leitura, lista e total do pedido, cards de escolha de pagamento, [QR](https://pt.wikipedia.org/wiki/Código_QR) Pix e comprovante. |
 | Carteira | Card de saldo, cartões mascarados com CardBrand, lista de movimentações e formulários de recarga. |
 | Histórico e perguntas frequentes | Cabeçalho com voltar. Histórico com chips e grupos mensais. Perguntas com busca e acordeões. |
 | Perfil e notificações | Perfil com card de identificação e menu. Notificações com resumo de não lidas, itens agrupados por data e detalhe com imagem opcional. |
@@ -130,6 +130,6 @@ Use cantos circulares do sistema em inputs, cards e sobreposições. Reserve cá
 ## Do's and Don'ts
 
 - Use textos e ações com contraste de pelo menos 4,5:1 para texto comum e 3:1 para componentes e indicadores de foco.
-- Valide também os requisitos visuais dos níveis A, AA e AAA aplicáveis da WCAG 2.2 em ambos os temas, incluindo contraste reforçado quando aplicável, foco visível e comunicação independente de cor. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- Valide também os requisitos visuais dos níveis A, [AA](https://pt.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines) e AAA aplicáveis da WCAG 2.2 em ambos os temas, incluindo contraste reforçado quando aplicável, foco visível e comunicação independente de cor. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - Preserve área de toque de pelo menos 48 dp, inclusive em ícones compactos.
 - Use os vetores oficiais de marca e as variantes dos ícones correspondentes aos estados.

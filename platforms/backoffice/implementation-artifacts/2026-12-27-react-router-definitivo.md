@@ -4,9 +4,9 @@ Data: 2026-12-27. Escopo: repositório `pertin-backoffice`. Não conclui histór
 
 ## Decisão
 
-O responsável pelo produto escolheu, em 27/12, **React Router em modo framework como SPA** (`ssr: false`). A escolha encerra a parte de framework e renderização web da [RDY-11](../../../decisoes.md). As alternativas eram TanStack Start e Next.js.
+O responsável pelo produto escolheu, em 27/12, **React Router em modo framework como [SPA](https://pt.wikipedia.org/wiki/Aplicativo_de_página_única)** (`ssr: false`). A escolha encerra a parte de framework e renderização web da [RDY-11](../../../decisoes.md). As alternativas eram TanStack Start e Next.js.
 
-- O backoffice é autenticado e consome a API compartilhada, sem necessidade identificada de SEO ou renderização no servidor.
+- O backoffice é autenticado e consome a [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) compartilhada, sem necessidade identificada de [SEO](https://pt.wikipedia.org/wiki/Otimização_para_motores_de_busca) ou renderização no servidor.
 - O build gera só arquivos estáticos, sem um segundo servidor de aplicação para operar.
 - A avaliação completa está na [comparação dos três frameworks](https://github.com/victorers1/pertin-backoffice/blob/fbe7a5ac1dc5056fb41852c0c73b389afda401a1/pocs/COMPARACAO.md), preservada no histórico do Git.
 
@@ -16,11 +16,11 @@ O responsável pelo produto escolheu, em 27/12, **React Router em modo framework
 
 - A prova de conceito em React Router passa a ser o projeto (`app/`), com os pacotes em `packages/`. TanStack Start e Next.js saem do repositório.
 - O app usa a porta 5173, a mesma que o `.env.example` da pertin-backend libera em `CORS_ORIGINS` e `BACKOFFICE_URL`.
-- As telas e a integração com o backend não mudam. A API simulada continua como modo padrão de desenvolvimento.
+- As telas e a integração com o backend não mudam. A [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) simulada continua como modo padrão de desenvolvimento.
 
 ## Validação
 
-Typecheck, build de produção, 8 testes da API simulada e 2 fluxos Playwright (Equipe Pertin e administrador do condomínio) passaram. As capturas claro, escuro e celular saíram sem erro de JavaScript nem imagem faltando. Nesta entrega o app não foi executado contra a pertin-backend.
+Typecheck, build de produção, 8 testes da [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) simulada e 2 fluxos Playwright (Equipe Pertin e administrador do condomínio) passaram. As capturas claro, escuro e celular saíram sem erro de JavaScript nem imagem faltando. Nesta entrega o app não foi executado contra a pertin-backend.
 
 ## O que a integração já cobre
 
@@ -30,6 +30,6 @@ A [BO-04](../../../historico/2026-12-19-integracao-backend-pocs.md) listava nece
 
 - **Foto do produto:** o backend guarda só a chave da imagem e não recebe o arquivo. A foto continua simulada no navegador.
 - **E-mail:** convites e redefinições só aparecem no log do backend até a escolha do provedor.
-- **Hospedagem:** servir `index.html` para as rotas da SPA e encaminhar `/app/api` ao backend na mesma origem. O encaminhamento atual existe só no desenvolvimento. Por enquanto, o destino é o servidor próprio que o desenvolvedor do backend prepara.
-- **Telas sem desenho:** compras por loja, relatos, FAQ, incidentes, identidade do condomínio e auditoria.
+- **Hospedagem:** servir `index.html` para as rotas da [SPA](https://pt.wikipedia.org/wiki/Aplicativo_de_página_única) e encaminhar `/app/api` ao backend na mesma origem. O encaminhamento atual existe só no desenvolvimento. Por enquanto, o destino é o servidor próprio que o desenvolvedor do backend prepara.
+- **Telas sem desenho:** compras por loja, relatos, [FAQ](https://pt.wikipedia.org/wiki/FAQ), incidentes, identidade do condomínio e auditoria.
 - **Confirmação do produto:** o papel de desenvolvedor somente leitura e o perfil padrão do administrador do condomínio, implementados no [ADR 0009](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0009-contas-backoffice-portais-desenvolvedor.md).

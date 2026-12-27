@@ -14,7 +14,7 @@ sources:
 
 ## Fundação
 
-Aplicativo Android para moradores, em Jetpack Compose e Material 3, com [contrato visual oficial](../../design-system/DESIGN.md) como referência visual compartilhada. O ponto de venda físico, seu leitor e a maquineta também integram a jornada de compra. O design mostra compra pelo app após o fluxo de entrada e um histórico que distingue app e totem. O morador aprovado pode comprar pelo app durante a visita, conforme o PRD final. O backoffice web atende a Equipe Pertin e o administrador do condomínio e tem a [seção própria](#backoffice-web) abaixo; as seções de acessibilidade e de janelas descrevem o app Android.
+Aplicativo Android para moradores, em Jetpack Compose e Material 3, com [contrato visual oficial](../../design-system/DESIGN.md) como referência visual compartilhada. O ponto de venda físico, seu leitor e a maquineta também integram a jornada de compra. O design mostra compra pelo app após o fluxo de entrada e um histórico que distingue app e totem. O morador aprovado pode comprar pelo app durante a visita, conforme o [PRD](https://en.wikipedia.org/wiki/Product_requirements_document) final. O backoffice web atende a Equipe Pertin e o administrador do condomínio e tem a [seção própria](#backoffice-web) abaixo; as seções de acessibilidade e de janelas descrevem o app Android.
 
 ## Arquitetura da informação
 
@@ -23,9 +23,9 @@ O mapa abaixo reúne caminhos, alternativas e estados que orientam histórias e 
 | Página do canvas | Quadros | Caminho principal | Alternativas e estados |
 | --- | ---: | --- | --- |
 | 0. Login | 12 | Splash, boas-vindas, e-mail com "Lembrar e-mail" e senha de 6 números, que autentica ao sexto número. O app lembra o e-mail após autenticação e mostra a conta lembrada na tela de senha, com "Trocar". | E-mail ou senha incorretos, conta desativada com opção de cancelar a exclusão, cadastro não aprovado e exclusão cancelada. |
-| 1. Cadastro | 17 | Pedir a localização, selecionar o condomínio por proximidade, informar complemento, dados e CPF, consultar termos e privacidade, criar e confirmar a senha. Após o envio, mostrar o cadastro em análise e o que já dá para usar. | Condomínio ausente, CPF inválido, senhas diferentes, e-mail cadastrado (com atalho "Entrar com este e-mail") e localização incompatível, que permite continuar. Com localização negada, buscar pelo nome. |
+| 1. Cadastro | 17 | Pedir a localização, selecionar o condomínio por proximidade, informar complemento, dados e [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas), consultar termos e privacidade, criar e confirmar a senha. Após o envio, mostrar o cadastro em análise e o que já dá para usar. | Condomínio ausente, CPF inválido, senhas diferentes, e-mail cadastrado (com atalho "Entrar com este e-mail") e localização incompatível, que permite continuar. Com localização negada, buscar pelo nome. |
 | 2. Recuperação de senha/Nova senha | 10 | Confirmar o e-mail, avisar do link enviado, abrir o link, criar e confirmar a nova senha e voltar à entrada. "Alterar senha" no Perfil envia o mesmo link. | Link expirado ou usado, senha fácil demais ou igual à anterior e confirmação divergente. |
-| 3. Scan de entrada | 10 | Solicitar câmera no primeiro uso, procurar o QR e registrar a entrada. Entrada registrada ou "A porta está aberta" leva à leitura de produtos. | QR desconhecido, outra quitanda, falha de registro, câmera desativada e cadastro em validação. |
+| 3. Scan de entrada | 10 | Solicitar câmera no primeiro uso, procurar o [QR](https://pt.wikipedia.org/wiki/Código_QR) e registrar a entrada. Entrada registrada ou "A porta está aberta" leva à leitura de produtos. | QR desconhecido, outra quitanda, falha de registro, câmera desativada e cadastro em validação. |
 | 4. Home | 3 | Exibir saldo, últimas compras, ajuda e notificações. Dar acesso ao catálogo, scan, carteira e perfil. | Cadastro pendente sem compras e cadastro aprovado ainda sem compras. |
 | 5. Catálogo | 8 | Explorar categorias ou buscar produto, com unidades disponíveis e selos de estoque. Sugerir produto pela busca vazia ou direto pelo catálogo. | Busca vazia, formulário completo e confirmação de envio. |
 | 6. Compra de produtos | 15 | Câmera no topo e pedido embaixo, começando vazio. Ler produtos, revisar o total, escolher saldo ou Pix (QR e copia e cola) e abrir ou compartilhar o comprovante após a confirmação. | Produto desconhecido, cancelar compra, saldo insuficiente, Pix expirado, pagamento não concluído, troca de forma com Pix ainda válido e pagamento duplicado. |
@@ -39,13 +39,13 @@ O mapa abaixo reúne caminhos, alternativas e estados que orientam histórias e 
 
 ## Voz e tom
 
-Use pt-BR e verbos diretos, como “Ver todas”, “Escaneie o QR Code da porta” e “Adicionar saldo”. Informe o que aconteceu e qual ação está disponível. Para pagamentos, mostre o valor junto à ação e diferencie processamento de confirmação.
+Use pt-BR e verbos diretos, como “Ver todas”, “Escaneie o [QR](https://pt.wikipedia.org/wiki/Código_QR) Code da porta” e “Adicionar saldo”. Informe o que aconteceu e qual ação está disponível. Para pagamentos, mostre o valor junto à ação e diferencie processamento de confirmação.
 
 ## Padrões de componentes
 
 - Barra principal com Home, catálogo, scan central, carteira e perfil. A ação `{components.scanner-action}` abre o fluxo de entrada. Ajuda e notificações têm atalhos na Home.
 - Campos mantêm rótulo, estado e mensagem de validação junto ao valor. Os erros aparecem ao sair do campo, com a mensagem de como resolver. Em etapas de senha, o design não mostra os números digitados, só pontos (ver RDY-07).
-- Chips do histórico indicam o filtro selecionado. Acordeões da FAQ expõem o estado expandido ou recolhido. Itens de notificação indicam leitura e acionam o detalhe correspondente.
+- Chips do histórico indicam o filtro selecionado. Acordeões da [FAQ](https://pt.wikipedia.org/wiki/FAQ) expõem o estado expandido ou recolhido. Itens de notificação indicam leitura e acionam o detalhe correspondente.
 - Opções de pagamento mostram o meio e seu estado, com total visível na revisão. Cartões salvos usam dados mascarados.
 
 ## Padrões de estado
@@ -58,13 +58,13 @@ Use pt-BR e verbos diretos, como “Ver todas”, “Escaneie o QR Code da porta
 ## Interações
 
 - Voltar preserva a etapa e o contexto da lista ou formulário quando aplicável. Em ações de cancelamento, saída e exclusão, siga os estados do fluxo correspondente.
-- O app oferece QR e Pix copia e cola na compra. Exponha a ação de copiar com confirmação acessível. O comprovante de compra pelo app pode ser aberto e compartilhado.
+- O app oferece [QR](https://pt.wikipedia.org/wiki/Código_QR) e Pix copia e cola na compra. Exponha a ação de copiar com confirmação acessível. O comprovante de compra pelo app pode ser aberto e compartilhado.
 - O tutorial usa indicação de progresso textual e visual e mantém a ação “Pular” disponível conforme o frame.
 
 ### Decisões de interação
 
 - O app lembra o e-mail após entrar ou concluir o cadastro, quando a pessoa marca "Lembrar e-mail" na etapa do e-mail. A tela de senha mostra o nome e o e-mail conhecidos, com "Trocar", e não mostra o e-mail quando a lembrança está desligada. A senha tem 6 números, entra por um teclado numérico próprio e autentica sozinha ao sexto número, sem botão Entrar. O e-mail só é validado junto com a senha, e o erro é sempre "E-mail ou senha incorretos". A biometria e a opção de exibir os números aguardam RDY-07. As dicas de criação de senha acompanham a digitação.
-- Termos de uso e Política de privacidade vêm do backend. Cada aba exibe skeleton durante a requisição. Em caso de falha, o app tenta abrir o PDF oficial no navegador e oferece nova tentativa.
+- Termos de uso e Política de privacidade vêm do backend. Cada aba exibe skeleton durante a requisição. Em caso de falha, o app tenta abrir o [PDF](https://pt.wikipedia.org/wiki/Portable_Document_Format) oficial no navegador e oferece nova tentativa.
 - A Home tem um controle para ocultar e exibir saldo e compras recentes. O catálogo mostra produtos, preços e informações de estoque da loja, incluindo disponibilidade, quantidade restante, últimas unidades e esgotados. A decisão de 2026-12-13 (RDY-02) substitui a restrição anterior; o catálogo continua informativo, sem reserva ou compra remota.
 - A exclusão desativa a conta e pode ser cancelada durante os 15 dias de carência. Ao entrar dentro do prazo, o morador pode reativar a conta. O backend deve enviar um e-mail de lembrete 24 horas antes da eliminação dos dados e cancelar a tarefa de envio quando o morador reativar a conta.
 
@@ -72,12 +72,12 @@ Use pt-BR e verbos diretos, como “Ver todas”, “Escaneie o QR Code da porta
 
 O protótipo simula a exclusão e a reativação localmente. O backend é responsável pela validade do prazo, pela remoção dos dados pessoais e pelo envio do e-mail mesmo quando o app está fechado. O envio deve ser idempotente por solicitação e verificar se ela continua pendente antes de enviar. O backend já tem as rotinas de lembrete e de eliminação (`deletion-reminders` e `deletion-purge`); faltam o provedor de e-mail e o agendamento em produção.
 
-Configure `pertin.terms.url`, `pertin.privacy.url`, `pertin.terms.pdfUrl` e `pertin.privacy.pdfUrl` nas propriedades Gradle. Os endpoints HTTPS retornam JSON com `sections`, uma lista de objetos com `title` e `body`. Os URLs de PDF também devem usar HTTPS. O app exibe o conteúdo de demonstração quando as quatro propriedades ficam vazias.
+Configure `pertin.terms.url`, `pertin.privacy.url`, `pertin.terms.pdfUrl` e `pertin.privacy.pdfUrl` nas propriedades Gradle. Os endpoints [HTTPS](https://pt.wikipedia.org/wiki/Hyper_Text_Transfer_Protocol_Secure) retornam [JSON](https://pt.wikipedia.org/wiki/JSON) com `sections`, uma lista de objetos com `title` e `body`. Os [URLs](https://pt.wikipedia.org/wiki/URL) de PDF também devem usar HTTPS. O app exibe o conteúdo de demonstração quando as quatro propriedades ficam vazias.
 
 
 ## Acessibilidade
 
-Cada release do Pertin deve atender a todos os critérios de sucesso aplicáveis da WCAG 2.2, incluindo os níveis A, AA e AAA, em todas as versões do Android suportadas, nos dois temas e em todos os tamanhos e posturas de janela suportados. Use a WCAG2ICT para interpretar os critérios A e AA no software nativo. Para AAA, avalie cada critério diretamente na WCAG 2.2 e documente a interpretação para Android. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [WCAG2ICT](https://www.w3.org/TR/wcag2ict/)
+Cada release do Pertin deve atender a todos os critérios de sucesso aplicáveis da [WCAG](https://pt.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines) 2.2, incluindo os níveis A, AA e AAA, em todas as versões do Android suportadas, nos dois temas e em todos os tamanhos e posturas de janela suportados. Use a WCAG2ICT para interpretar os critérios A e AA no software nativo. Para AAA, avalie cada critério diretamente na WCAG 2.2 e documente a interpretação para Android. [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [WCAG2ICT](https://www.w3.org/TR/wcag2ict/)
 
 - **Percepção** — Forneça alternativas textuais para conteúdo informativo e instruções de câmera. Comunique erros, estados e seleção sem depender de cor. Preserve conteúdo e ações com texto ampliado e reflow.
 - **Operação** — Permita concluir os fluxos com TalkBack, teclado e acesso por interruptor. Mantenha ordem e visibilidade do foco, áreas de toque de `{spacing.touch-target}` e alternativas a gestos complexos. Respeite a redução de movimento e avalie limites de tempo e interrupções.
@@ -107,17 +107,17 @@ Em cada fluxo, use as recomendações Android para classes de tamanho de janela,
 
 ### Scan de entrada e compra virtual de Ana
 
-1. Ana toca em **Escanear**, permite o acesso à câmera e aponta para o QR da porta. Se a controladora só aceitar o comando, o app informa **Liberação solicitada**. Se a porta já estiver aberta, Ana pode selecionar **A porta está aberta**.
+1. Ana toca em **Escanear**, permite o acesso à câmera e aponta para o [QR](https://pt.wikipedia.org/wiki/Código_QR) da porta. Se a controladora só aceitar o comando, o app informa **Liberação solicitada**. Se a porta já estiver aberta, Ana pode selecionar **A porta está aberta**.
 2. Com a visita registrada, os dois caminhos levam ao leitor de produtos quando Ana inicia uma compra. Ela lê os produtos, revisa os itens e o total e escolhe pagar com saldo ou Pix. No piloto, o app orienta Ana a iniciar outra visita se os 30 minutos de validade já tiverem passado. [Contrato de entrada e visita](../../architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#qr-controladora-e-visita)
 3. Após a confirmação, Ana vê e pode compartilhar o comprovante. A compra aparece no histórico em **Pelo app**, e a saída continua pelo botão físico. [PRD final](../../prds/prd-Pertin-2026-10-28/prd.md)
 
 Se Ana voltar ao leitor antes de iniciar o pagamento, recupera os itens do rascunho da visita quando passou menos de 15 minutos em segundo plano. Se reabrir na Home, pode tocar em **Retomar compra**. O app confere a validade ao retomar. Se o prazo passou, informa que o rascunho expirou e abre o leitor vazio quando a compra estiver autorizada. O login aparece se a sessão estiver inválida.
 
-Se Ana voltar com uma compra em recuperação, a Home mostra **Ver pagamento**. A ação abre a mesma compra e consulta o estado no servidor. Se Ana ainda estiver na tela de pagamento ao voltar, o app atualiza o estado ali. Se o pagamento for confirmado durante sua ausência, o comprovante fica no detalhe da compra no histórico **Pelo app**. O MVP usa essas telas e ações de consulta para acompanhar o resultado. [RDY-04](../../decisoes.md#rdy-04--ciclo-do-rascunho-sessão-e-recuperação-de-pagamento)
+Se Ana voltar com uma compra em recuperação, a Home mostra **Ver pagamento**. A ação abre a mesma compra e consulta o estado no servidor. Se Ana ainda estiver na tela de pagamento ao voltar, o app atualiza o estado ali. Se o pagamento for confirmado durante sua ausência, o comprovante fica no detalhe da compra no histórico **Pelo app**. O [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo) usa essas telas e ações de consulta para acompanhar o resultado. [RDY-04](../../decisoes.md#rdy-04--ciclo-do-rascunho-sessão-e-recuperação-de-pagamento)
 
 ### Recargas, devoluções e exclusão
 
-O formulário de recarga informa a faixa de **R$ 5,00 a R$ 1.000,00** por Pix ou cartão em uma parcela. O extrato mostra o crédito da recarga e os estornos efetivados como movimentos distintos. A FAQ apresenta o uso de saldo na loja vinculada e o canal de atendimento para devoluções.
+O formulário de recarga informa a faixa de **R$ 5,00 a R$ 1.000,00** por Pix ou cartão em uma parcela. O extrato mostra o crédito da recarga e os estornos efetivados como movimentos distintos. A [FAQ](https://pt.wikipedia.org/wiki/FAQ) apresenta o uso de saldo na loja vinculada e o canal de atendimento para devoluções.
 
 | Resultado verificado no servidor | Estado apresentado na compra |
 | --- | --- |
@@ -132,7 +132,7 @@ Antes de confirmar a exclusão, mostre a carência de 15 dias, o valor do saldo 
 
 1. Carlos entra no mercado por QR de acesso ou porta disponível e escolhe seus produtos.
 2. No Ponto de Venda, a primeira leitura inicia a sessão física. As demais registram itens, quantidades e total.
-3. Carlos informa seu CPF no totem, finaliza o pedido e paga pelo QR Pix exibido na maquineta. Após a confirmação, a compra vinculada à sua conta fica disponível no histórico “No totem”. O CPF do morador é informado no equipamento, sem depender de dados pessoais retornados pelo Pix.
+3. Carlos informa seu [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) no totem, finaliza o pedido e paga pelo QR Pix exibido na maquineta. Após a confirmação, a compra vinculada à sua conta fica disponível no histórico “No totem”. O CPF do morador é informado no equipamento, sem depender de dados pessoais retornados pelo Pix.
 4. Ele sai pelo botão físico, conforme a jornada de produto já registrada no rascunho.
 
 ### Relato de problema em uma compra
@@ -145,12 +145,12 @@ Antes de confirmar a exclusão, mostre a carência de 15 dias, o valor do saldo 
 
 Fonte das telas: [canvas do backoffice no Claude Design](https://claude.ai/artifact/N4SDjQA2SCUVBtfRwYFwm6), com protótipos navegáveis para cada tipo de conta. Os nomes dos tipos de conta, o perfil padrão e as regras de acesso seguem o [registro de decisões de acesso e contas](../../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md) e a [arquitetura de acesso](../../architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md). Onde o canvas diverge desses registros, eles prevalecem; os ajustes pedidos ao design estão em BO-02 no registro de decisões.
 
-A UX web é planejada para operadores e administradores e não herda a do app. O fundo é branco, como no app, e o tema escuro é obrigatório.
+A [UX](https://pt.wikipedia.org/wiki/Experiência_do_usuário) web é planejada para operadores e administradores e não herda a do app. O fundo é branco, como no app, e o tema escuro é obrigatório.
 
 ### Contas e acesso
 
 - **Equipe Pertin:** administra todas as unidades e contas. Entra por login próprio.
-- **Administrador do condomínio:** opera uma única unidade e vê só os dados dela. Entra por outro login, em outra URL. Uma conta que tente entrar pelo login do outro tipo recebe o mesmo erro "E-mail ou senha incorretos".
+- **Administrador do condomínio:** opera uma única unidade e vê só os dados dela. Entra por outro login, em outra [URL](https://pt.wikipedia.org/wiki/URL). Uma conta que tente entrar pelo login do outro tipo recebe o mesmo erro "E-mail ou senha incorretos".
 - A senha vem de um convite por e-mail. Até a pessoa criar a senha, a conta fica "Convite enviado", com "Reenviar convite". "Acesso liberado" corta o login sem apagar o cadastro.
 - O menu mostra só o que a conta pode usar. A interface esconde as ações, mas o backend decide.
 
@@ -160,7 +160,7 @@ A UX web é planejada para operadores e administradores e não herda a do app. O
 | Início | 3 + 1 | Todas as unidades. Filtrar por condomínios (nenhum marcado = todos) e período de 7 ou 30 dias. | Só a unidade dele. O filtro tem apenas o período. |
 | Moradores | 11 + 4 | Listar, buscar, filtrar, cadastrar (já aprovado), editar, trocar o condomínio, analisar, aprovar, recusar com motivo, reativar e excluir. | Os mesmos, menos trocar o condomínio. O cadastro já vem com a unidade travada na dele. |
 | Estoque | 4 + 3 | Cadastrar, editar (a quantidade só muda aqui), repor e excluir produtos. | Consultar e solicitar produto faltante ou reposição à equipe. |
-| Unidades | 5 | Criar, editar e excluir unidades; baixar ou gerar o QR Code de entrada. | Não vê. |
+| Unidades | 5 | Criar, editar e excluir unidades; baixar ou gerar o [QR](https://pt.wikipedia.org/wiki/Código_QR) Code de entrada. | Não vê. |
 | Sugestões | 3 + 1 | Ver o pedido, adicionar ao estoque e dar destino. | Só consulta. |
 | Contas | 4 | Convidar, editar, liberar ou cortar o acesso e remover contas. O canvas chama o menu de "Usuários" e cobre só administradores de condomínio. | Não vê. |
 
@@ -171,7 +171,7 @@ Na coluna de telas, o segundo número é o do administrador do condomínio.
 - Cabeçalho com título e subtítulo de uma linha à esquerda e, à direita, busca (lupa), **Filtrar** e a ação principal. Não há abas: situação e demais recortes ficam no Filtrar, e fora dele só aparece a contagem, como "Filtrar (2)".
 - Tabelas sem imagem, com 10 linhas por página, linhas alternadas e paginação. A ordem é a do módulo: moradores com cadastro em análise primeiro; sugestões não atendidas primeiro; unidades e produtos em ordem alfabética.
 - Criar e editar acontecem em um painel lateral. Clicar fora ou em Cancelar só pede "Descartar as alterações?" quando houve edição.
-- Confirmações usam um modal largo, com os dados do registro e botões lado a lado. Ações destrutivas ficam em vermelho. O CPF aparece mascarado em toda tela, inclusive nos modais.
+- Confirmações usam um modal largo, com os dados do registro e botões lado a lado. Ações destrutivas ficam em vermelho. O [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) aparece mascarado em toda tela, inclusive nos modais.
 - Diferencie sempre por texto ou ícone, nunca só por cor. Variações do Início usam ▲ e ▼ além da cor, e o gráfico de barras oferece "Ver como tabela".
 - Toda tabela e todo painel de dados cobrem carregamento, sucesso, vazio e erro. O canvas ainda não desenha esses estados.
 
@@ -187,10 +187,10 @@ Na coluna de telas, o segundo número é o do administrador do condomínio.
 
 - Confirmar regras de início de checkout e pagamento, inclusive elegibilidade por presença, porta aberta e escopo de pagamento fora da quitanda.
 - Homologar os estados de pagamento e devolução com o provedor em RDY-06.
-- O identificador do morador no totem está definido: CPF informado no equipamento (RDY-03). Falta homologar o contrato do pedido e da tentativa Pix (RDY-06); compras pagas sem vínculo seguro seguem para revisão operacional e ficam fora do histórico até a atribuição.
-- Reconciliar a lembrança do e-mail, a biometria e a apresentação do PIN (RDY-07). O canvas do app mostra só "Lembrar e-mail", não tem tela de biometria e nunca exibe os números da senha; o texto desta especificação e os épicos (UX-04) preveem biometria e a opção de exibir ou ocultar.
+- O identificador do morador no totem está definido: [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) informado no equipamento (RDY-03). Falta homologar o contrato do pedido e da tentativa Pix (RDY-06); compras pagas sem vínculo seguro seguem para revisão operacional e ficam fora do histórico até a atribuição.
+- Reconciliar a lembrança do e-mail, a biometria e a apresentação do [PIN](https://pt.wikipedia.org/wiki/Número_de_identificação_pessoal) (RDY-07). O canvas do app mostra só "Lembrar e-mail", não tem tela de biometria e nunca exibe os números da senha; o texto desta especificação e os épicos (UX-04) preveem biometria e a opção de exibir ou ocultar.
 - Confirmar a faixa de recarga. O canvas usa R$ 10 a R$ 500 e marca como "a confirmar"; a regra vigente é R$ 5,00 a R$ 1.000,00 (RDY-05).
 - Pagamento duplicado: o canvas diz que vale o primeiro pagamento e que o último é desconsiderado. A regra vigente mostra o valor adicional e o estado da devolução, conforme o servidor (RDY-05).
 - Confirmar a validade do link de nova senha (o canvas usa 30 minutos, uso único, "a confirmar com o time") e a do código Pix (10 minutos).
 - Ligar o tutorial ao protótipo completo. RDY-09 já definiu a ordem do design (pedido de notificações depois do primeiro login ou cadastro e tutorial antes da Home) e que o backend é considerado sempre disponível; por isso a tela de manutenção programada do canvas fica sem requisito até nova decisão.
-- Aplicar no canvas os ajustes do backoffice registrados em BO-02: CPF mascarado, menu "Contas", sugestões sem tipo, permissões por ação, tema escuro e tokens, alvos de toque e estados de carregamento, vazio e erro. Faltam telas de auditoria, avisos de falta de produto, FAQ e marca por condomínio, compras, relatos e PDVs.
+- Aplicar no canvas os ajustes do backoffice registrados em BO-02: CPF mascarado, menu "Contas", sugestões sem tipo, permissões por ação, tema escuro e tokens, alvos de toque e estados de carregamento, vazio e erro. Faltam telas de auditoria, avisos de falta de produto, [FAQ](https://pt.wikipedia.org/wiki/FAQ) e marca por condomínio, compras, relatos e [PDVs](https://en.wikipedia.org/wiki/Point_of_sale).

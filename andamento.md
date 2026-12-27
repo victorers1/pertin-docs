@@ -5,7 +5,7 @@ Atualizado em **2026-12-27**. Esta é a lista única do andamento de Android, ba
 | Grupo | Concluídas | Em andamento | Pendentes | Pendentes de definição |
 | --- | --- | --- | --- | --- |
 | Histórias da V1 (36) | 0 | 14 | 2 | 20 |
-| Design system e app (13) | 10 | 2 | 1 | 0 |
+| Design system e app (14) | 10 | 3 | 1 | 0 |
 | Backoffice (6) | 4, mais 1 substituída | 0 | 1 | 0 |
 
 **Próxima tarefa local sugerida: DS-07.** Falta aplicar o truncamento em ProductCard. O contrato visual já está definido, e a alteração não depende de provedor ou hardware. É uma sugestão, não uma sprint aprovada.
@@ -27,16 +27,16 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 | DS-09 | Barras do sistema e respiro superior | **Concluída** | Insets reais e rolagem conjunta em altura compacta. [Registro](platforms/android/implementation-artifacts/2026-12-13-barras-do-sistema.md) |
 | DS-10 | Cantos e saída dos bottom sheets | **Concluída** | Cantos inferiores retos e saída animada, com repetição bloqueada. [Registro](platforms/android/implementation-artifacts/2026-12-13-bottom-sheets.md) |
 | DS-11 | Margens laterais dos avisos modais | **Concluída** | Margem mínima de 16 dp por lado. A checagem com fonte a 200% só passou na janela grande. [Registro e pendência do ambiente](platforms/android/implementation-artifacts/2026-12-13-margens-avisos.md) |
-| DS-12 | Animações do app do morador | **Em andamento** | 27/12: transições de tela, microinterações e R8 no release, mesclados no [pertin-android#4](https://github.com/victorers1/pertin-android/pull/4). Falta conferir em aparelho modesto e abrir o APK de release. [Registro](platforms/android/implementation-artifacts/2026-12-27-animacoes.md) |
-| INT-01 | Integrar as telas do morador à API | **Concluída** | 15/12: as telas consomem a API local. Faltam o provedor real, o push e a controladora, nas histórias. [Registro][I] |
+| DS-12 | Animações do app do morador | **Em andamento** | 27/12: transições de tela, microinterações e R8 no release, mesclados no [pertin-android#4](https://github.com/victorers1/pertin-android/pull/4). Falta conferir em aparelho modesto e abrir o [APK](https://pt.wikipedia.org/wiki/APK) de release. [Registro](platforms/android/implementation-artifacts/2026-12-27-animacoes.md) |
+| INT-01 | Integrar as telas do morador à [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) | **Concluída** | 15/12: as telas consomem a API local. Faltam o provedor real, o push e a controladora, nas histórias. [Registro][I] |
 | INT-02 | Criar as telas do morador que faltavam e integrá-las à API | **Em andamento** | 27/12: nova senha e convite por link, histórico, notificações, permissão, tutorial e erros gerais mesclados no [pertin-android#3](https://github.com/victorers1/pertin-android/pull/3). Falta testar em emulador ou aparelho. [Registro][I2] |
 
 ## Tarefas do backoffice
 
 | ID | Tarefa | Estado | Resultado ou o que falta |
 | --- | --- | --- | --- |
-| BO-01 | Telas da PoC TanStack | **Substituída** | 19/12: trocada pela BO-03. [Histórico](historico/2026-12-13-poc-tanstack-completa.md) |
-| BO-02 | Alinhar o design às decisões de acesso e contas | **Pendente** | Depende do designer: CPF mascarado, convite e redefinição, tipos de conta, exclusão e reativação com origem, sugestões sem tipo e rótulo do Totem. Não altera `pertin-design`. [Lista completa][G] |
+| BO-01 | Telas da [PoC](https://pt.wikipedia.org/wiki/Prova_de_conceito) TanStack | **Substituída** | 19/12: trocada pela BO-03. [Histórico](historico/2026-12-13-poc-tanstack-completa.md) |
+| BO-02 | Alinhar o design às decisões de acesso e contas | **Pendente** | Depende do designer: [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) mascarado, convite e redefinição, tipos de conta, exclusão e reativação com origem, sugestões sem tipo e rótulo do Totem. Não altera `pertin-design`. [Lista completa][G] |
 | BO-03 | Telas do design nas três PoCs | **Concluída** | 19/12: logins separados, Início, Moradores, Estoque, Unidades, Sugestões e Usuários. [Histórico][BO3] |
 | BO-04 | Integrar as três PoCs à pertin-backend | **Concluída** | 19/12: escopo de PoC, seguido pela BO-05. [Histórico][BO4] |
 | BO-05 | Tornar o React Router o projeto definitivo | **Concluída** | 27/12: TanStack Start e Next.js removidos no [pertin-backoffice#2](https://github.com/victorers1/pertin-backoffice/pull/2). A foto do produto segue simulada. [Registro][BO5] |
@@ -44,12 +44,12 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 
 ## Histórias da V1
 
-**API local** quer dizer que a tela já consome a pertin-backend em desenvolvimento ([registro][I]); isso não comprova aceite em produção. Uma história com telas e API integradas continua em andamento até a validação de ponta a ponta.
+**[API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) local** quer dizer que a tela já consome a pertin-backend em desenvolvimento ([registro][I]); isso não comprova aceite em produção. Uma história com telas e API integradas continua em andamento até a validação de ponta a ponta.
 
 | História | Plataforma | Estado | Pronto | Falta |
 | --- | --- | --- | --- | --- |
 | E1.1 — Criar conta e acompanhar análise | Android + API | **Em andamento** | Cadastro e estado pendente no [app][A], com API local. | Validar no servidor o vínculo e as restrições de entrada e compra. |
-| E1.2 — Entrar com PIN e lembrar e-mail | Android + API | **Pendente definição** | Login por PIN e troca de conta no [app][A], com API local. | Regra única de lembrança e biometria (RDY-07); validar autenticação real. |
+| E1.2 — Entrar com [PIN](https://pt.wikipedia.org/wiki/Número_de_identificação_pessoal) e lembrar e-mail | Android + API | **Pendente definição** | Login por PIN e troca de conta no [app][A], com API local. | Regra única de lembrança e biometria (RDY-07); validar autenticação real. |
 | E1.3 — Recuperar senha | Android + API/e-mail | **Pendente definição** | [Pedido do link][L] e criação da nova senha, com convite do morador ([registro][I2]). | Validade e uso do link (RDY-08), domínio dos links, e-mail real e resposta uniforme para qualquer conta. |
 | E1.4 — Provisionar conta e permissões do administrador do condomínio | Backoffice + API | **Em andamento** | Contas, convite e redefinição por link no [backend][BG] e no [backoffice][BO5], conforme as [decisões][G]. | Provedor de e-mail; confirmar o perfil padrão e o papel de desenvolvedor; validar revogação, autorização e auditoria de ponta a ponta. |
 | E1.5 — Garantir continuidade do acesso administrativo | API + operação | **Pendente** | Primeira conta por convite, recuperação auditada e proteção da última conta ativa no [backend][BG]. | Comprovar os três critérios em ambiente gerenciado, com e-mail real. |
@@ -57,10 +57,10 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 | E1.7 — Solicitar ou cancelar a exclusão da conta | Android + backoffice + API | **Pendente definição** | Exclusão e cancelamento no [app][A], com API local. A equipe exclui e reativa pelo [backoffice][BO5], e o [backend][BG] guarda a origem. | Validar carência, aviso, eliminação, retenção e baixa única do saldo; a carteira real depende de RDY-06. |
 | E2.1 — Consultar catálogo e preços da loja | Android + API | **Em andamento** | Catálogo, categorias e busca no [app][A], com API local. | Validar dados e versão publicada da loja no backend real. |
 | E2.2 — Publicar catálogo e preços | Backoffice + API | **Em andamento** | Cadastro, preço, quantidade e retirada no [backoffice][BO5]. | Envio da foto no backend; verificar rascunhos, publicação e isolamento por loja, com resultado no app. |
-| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta e busca no [app][A], com API local. Manutenção pela Equipe Pertin no [backoffice][BO6], sem desenho do designer. | Validar a manutenção pelo administrador do condomínio; incluir CPF no totem, saldo residual e estornos (RDY-03/RDY-05). |
+| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta e busca no [app][A], com API local. Manutenção pela Equipe Pertin no [backoffice][BO6], sem desenho do designer. | Validar a manutenção pelo administrador do condomínio; incluir [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) no totem, saldo residual e estornos (RDY-03/RDY-05). |
 | E2.4 — Acompanhar informações e notificações na Home | Android + API | **Em andamento** | Home e notificações com API local; tutorial, períodos, detalhe e permissão ([registro][I2]). | Envio de push no backend; validar dados reais, estado de leitura e destinos (RDY-09). |
-| E3.1 — Autorizar entrada por QR e registrar a visita | Android + API + controladora | **Pendente definição** | Leitura e envio do QR, com API local. Contrato interno definido. | Adaptador do equipamento e homologação em bancada (RDY-06). Até a compra pelo app ser ligada, a entrada leva ao [catálogo][N]. |
-| E3.2 — Entrar pela porta já aberta | Android + PDV + API | **Pendente definição** | Ação no [protótipo][T], sem pedir autorização pelo QR; abre o pedido quando a compra está disponível ([registro][CS]). | Validar o início da sessão física e a atribuição pelo CPF (RDY-06). |
+| E3.1 — Autorizar entrada por [QR](https://pt.wikipedia.org/wiki/Código_QR) e registrar a visita | Android + API + controladora | **Pendente definição** | Leitura e envio do QR, com API local. Contrato interno definido. | Adaptador do equipamento e homologação em bancada (RDY-06). Até a compra pelo app ser ligada, a entrada leva ao [catálogo][N]. |
+| E3.2 — Entrar pela porta já aberta | Android + [PDV](https://en.wikipedia.org/wiki/Point_of_sale) + API | **Pendente definição** | Ação no [protótipo][T], sem pedir autorização pelo QR; abre o pedido quando a compra está disponível ([registro][CS]). | Validar o início da sessão física e a atribuição pelo CPF (RDY-06). |
 | E3.3 — Sair e registrar o encerramento da visita | Controladora + API + operação | **Pendente definição** | Regra de saída e encerramento definida em RDY-06. | Homologar o botão, os sinais do equipamento e o registro operacional das visitas. |
 | E4.1 — Ativar e revogar tablet por loja | PDV + backoffice + API | **Pendente definição** | — | Credencial de uso único, vínculo entre tablet e loja e revogação em equipamento real (RDY-06). |
 | E4.2 — Montar e recuperar carrinho físico | PDV + API | **Pendente** | [Especificação do carrinho](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md). | Verificar implementação, persistência de revisão, recuperação, reenvio e cancelamento. |
@@ -96,10 +96,10 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 ## Fontes e limites
 
 - As linhas do Android vêm da leitura do código em `b409e4b` (13/12) e dos registros posteriores. As do backoffice foram revistas em 27/12, lendo a pertin-backend em `0fc13c9` e o backoffice em `fbe7a5a`, sem executar os dois juntos.
-- O backend, o PDV e a produção não passaram por auditoria completa. As pendências de integração precisam ser alinhadas com os responsáveis.
-- O build `debug` do app usa a API local, e o modo de demonstração usa `-Ppertin.auth.demo=true`. O backoffice usa a API simulada por padrão e a pertin-backend com `PERTIN_API=backend`.
-- O [resumo de testes do protótipo][T] é histórico; para os 44 componentes, use o [registro de 13/12][H]. As comparações das PoCs web estão no [repositório do backoffice][B].
-- Uma nota antiga, só no histórico git (`8438691`), punha cartão no MVP 2. Ela foi superada: a recarga por cartão está na [V1](epics.md#carteira-na-v1).
+- O backend, o [PDV](https://en.wikipedia.org/wiki/Point_of_sale) e a produção não passaram por auditoria completa. As pendências de integração precisam ser alinhadas com os responsáveis.
+- O build `debug` do app usa a [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) local, e o modo de demonstração usa `-Ppertin.auth.demo=true`. O backoffice usa a API simulada por padrão e a pertin-backend com `PERTIN_API=backend`.
+- O [resumo de testes do protótipo][T] é histórico; para os 44 componentes, use o [registro de 13/12][H]. As comparações das [PoCs](https://pt.wikipedia.org/wiki/Prova_de_conceito) web estão no [repositório do backoffice][B].
+- Uma nota antiga, só no histórico git (`8438691`), punha cartão no [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo) 2. Ela foi superada: a recarga por cartão está na [V1](epics.md#carteira-na-v1).
 - Esta lista não é um planejamento de sprint e não concede PASS à prontidão integrada.
 
 [A]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/AppDependencies.kt

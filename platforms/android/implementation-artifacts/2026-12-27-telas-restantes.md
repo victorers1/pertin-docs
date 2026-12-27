@@ -20,7 +20,7 @@
 | Aviso de atualização disponível | **Falta.** Nenhuma rota informa a versão mais recente do app. |
 | Manutenção | **Não criada.** RDY-09 decidiu não ter mensagem de manutenção por ora. |
 
-Login, Perfil, Carteira, Catálogo, FAQ e leitura do QR já existiam. Foi conferida a presença das telas, sem comparação visual detalhada com o design.
+Login, Perfil, Carteira, Catálogo, [FAQ](https://pt.wikipedia.org/wiki/FAQ) e leitura do [QR](https://pt.wikipedia.org/wiki/Código_QR) já existiam. Foi conferida a presença das telas, sem comparação visual detalhada com o design.
 
 ## Integração
 
@@ -35,8 +35,8 @@ Os links usam `https://<host>/redefinir-senha` e `https://<host>/criar-senha`. O
 
 ## Validação
 
-- Testes unitários novos para o link, os motivos de erro da API, os períodos das notificações, a navegação delas e o fluxo de nova senha e primeiro acesso.
-- Contra o backend local com MySQL 8.0 e o seed de desenvolvimento: PIN fraco recusado, senha trocada, link reutilizado recusado, login com o novo PIN, convite aceito, notificações lidas e histórico carregado. `ApiLoginTest` passou.
+- Testes unitários novos para o link, os motivos de erro da [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações), os períodos das notificações, a navegação delas e o fluxo de nova senha e primeiro acesso.
+- Contra o backend local com MySQL 8.0 e o seed de desenvolvimento: [PIN](https://pt.wikipedia.org/wiki/Número_de_identificação_pessoal) fraco recusado, senha trocada, link reutilizado recusado, login com o novo PIN, convite aceito, notificações lidas e histórico carregado. `ApiLoginTest` passou.
 - Telas novas conferidas em imagens geradas no computador, em um tamanho de tela.
 
 **Não validado:** testes instrumentados, abertura do link e pedido de permissão em emulador ou aparelho; fonte ampliada, tema escuro e telas largas nas telas novas.
@@ -49,5 +49,5 @@ Os links usam `https://<host>/redefinir-senha` e `https://<host>/criar-senha`. O
 | Código da compra na notificação | O app só abre os detalhes da compra quando o texto traz o código `PT-…`. As notificações do seed não trazem. |
 | Envio de push | O app pede a permissão, mas nenhum aviso chega com ele fechado. |
 | Versão mínima e versão mais recente do app | O código `CLIENT_UPGRADE_REQUIRED` existe, mas nenhuma rota o devolve. O aviso de atualização disponível depende da versão mais recente. |
-| Recusar a nova senha igual à anterior | O design prevê o aviso, mas a API aceita a mesma senha. |
+| Recusar a nova senha igual à anterior | O design prevê o aviso, mas a [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) aceita a mesma senha. |
 | Domínio dos links com `/.well-known/assetlinks.json` | Sem ele, o Android não abre o link direto no app. |

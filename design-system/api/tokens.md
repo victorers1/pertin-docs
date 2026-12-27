@@ -117,7 +117,7 @@ color: #055023;
 
 | token | light | dark | branco | usage |
 | --- | --- | --- | --- | --- |
-| `--verde-pertin` | #055023 | #055023 | #055023 | Cor oficial (brandbook). Presença institucional, títulos, botões primários e fundos de destaque. RGB 5, 80, 35. |
+| `--verde-pertin` | #055023 | #055023 | #055023 | Cor oficial (brandbook). Presença institucional, títulos, botões primários e fundos de destaque. [RGB](https://pt.wikipedia.org/wiki/RGB) 5, 80, 35. |
 | `--verde-lima` | #b8d427 | #b8d427 | #b8d427 | Cor oficial (brandbook). Acentos e chamadas pontuais; aqui só no botão de destaque e no ícone do app. Nunca como texto sobre bege. RGB 184, 212, 39. |
 | `--bege` | #f4f1e9 | #f4f1e9 | #f4f1e9 | Neutro de apoio (brandbook). Fundo de tela, áreas de respiro. |
 | `--bege-claro` | #fbfaf6 | #fbfaf6 | #fbfaf6 | Neutro do brandbook (placas e tela do app). Superfícies elevadas. |
@@ -132,7 +132,7 @@ color: #055023;
 | `--verde-claro` | #d9e4d2 | #d9e4d2 | #d9e4d2 | Texto de apoio sobre fundo verde (brandbook). |
 | `--verde-salvia` | #8fb08f | #8fb08f | #8fb08f | Texto discreto sobre fundo verde (brandbook). |
 | `--terracota` | #9a3b2e | #9a3b2e | #9a3b2e | Vermelho terroso do brandbook (“Em vez de”). Base do erro. |
-| `--cinza-porta` | #8c918a | #8c918a | #8c918a | Exclusivo da porta na logo grafite (brandbook). Não usar na UI. |
+| `--cinza-porta` | #8c918a | #8c918a | #8c918a | Exclusivo da porta na logo grafite (brandbook). Não usar na [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador). |
 | `--bg` | #f4f1e9 | #141813 | #ffffff | Fundo da tela. Claro: Bege Pertin. Escuro (derivado): grafite profundo. Claro · fundo branco: branco, para as telas do app (data-theme="branco"). |
 | `--primary` | #055023 | #4c9a63 | #055023 | Ação principal: botão primary, FAB, switch ligado, checkbox marcado, aba ativa. Escuro: verde derivado mais claro para ter contraste sobre fundo escuro. |
 | `--primary-hover` | #04431d | #5aa970 | #04431d | Hover/foco do primary (derivado). |
@@ -162,7 +162,7 @@ color: #055023;
 
 ## Type
 
-Set text in one of the styles below: write its values from the Styles and Families tables, or, on a page that links or inlines tokens.css, prefer its variable, where the Styles table’s CSS column gives one.
+Set text in one of the styles below: write its values from the Styles and Families tables, or, on a page that links or inlines tokens.css, prefer its variable, where the Styles table’s [CSS](https://pt.wikipedia.org/wiki/Cascading_Style_Sheets) column gives one.
 
 ### Use
 
@@ -184,7 +184,7 @@ font-family: var(--font-display);   /* the family alone */
 | `headline-md` | `.headline-md`, `--text-headline-md` | 20px / 28px | 600 | `display` | 20sp. Título de dialog e de seção principal. |
 | `headline-sm` | `.headline-sm`, `--text-headline-sm` | 18px / 26px | 600 | `display` | 18sp. Título da top app bar small, título de card. |
 | `body-lg` | `.body-lg`, `--text-body-lg` | 16px / 24px | 400 | `sans` | 16sp. Texto de leitura e valor de inputs. |
-| `body-md` | `.body-md`, `--text-body-md` | 14px / 20px | 400 | `sans` | 14sp. Texto padrão de UI, supporting text de listas. |
+| `body-md` | `.body-md`, `--text-body-md` | 14px / 20px | 400 | `sans` | 14sp. Texto padrão de [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador), supporting text de listas. |
 | `body-sm` | `.body-sm`, `--text-body-sm` | 12px / 16px | 400 | `sans` | 12sp. Helper text, legendas. Nunca menor que isso para leitura. |
 | `label-lg` | `.label-lg`, `--text-label-lg` | 14px / 20px | 600 | `sans` | 14sp. Botões, tabs, headline de list item. |
 | `label-md` | `.label-md`, `--text-label-md` | 12px / 16px | 500 | `sans` | 12sp. Label de input, chips, navigation bar. |
@@ -300,7 +300,7 @@ Dimensões de componentes em dp.
 | `--touch-target` | 48px | Área de toque mínima de qualquer elemento interativo (Android/WCAG). |
 | `--control-sm` | 40px | Botão/input compacto (a área de toque continua 48dp via margem). |
 | `--control-md` | 48px | Altura padrão de botão e input. |
-| `--control-lg` | 56px | Botão grande (CTA de rodapé), FAB. |
+| `--control-lg` | 56px | Botão grande ([CTA](https://en.wikipedia.org/wiki/Call_to_action_%28marketing%29) de rodapé), FAB. |
 | `--icon-sm` | 16px | Ícones em chips e badges. |
 | `--icon-md` | 20px | Ícones em inputs e botões. |
 | `--icon-lg` | 24px | Ícones de app bar, navigation bar e listas. |

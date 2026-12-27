@@ -14,7 +14,7 @@ Registros em [android/implementation-artifacts](android/implementation-artifacts
 - **Responsividade (DS-08, 27/12):** [telas pequenas, tablets e dobráveis](android/implementation-artifacts/2026-12-27-responsividade.md).
 - **Testes:** [resumo dos testes do showcase](android/implementation-artifacts/tests/test-summary.md).
 
-Os registros de 12/12 foram migrados do app e preservam seu contexto histórico, sem representar nova validação. As notas antigas de denúncias e de cartão no MVP 2 foram removidas e ficam no histórico git.
+Os registros de 12/12 foram migrados do app e preservam seu contexto histórico, sem representar nova validação. As notas antigas de denúncias e de cartão no [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo) 2 foram removidas e ficam no histórico git.
 
 ## Backoffice
 
@@ -27,4 +27,4 @@ Complementos web e registros em [backoffice](backoffice/README.md), com os regis
 - **BO-05 (27/12):** [React Router como projeto definitivo](backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md).
 - **BO-06 (27/12):** [telas que faltavam, ainda sem desenho](backoffice/implementation-artifacts/2026-12-27-telas-sem-desenho.md).
 
-A UX Android é referência de produto, mas não define a UX web.
+A [UX](https://pt.wikipedia.org/wiki/Experiência_do_usuário) Android é referência de produto, mas não define a UX web.

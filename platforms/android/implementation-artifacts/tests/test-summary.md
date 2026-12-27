@@ -25,11 +25,11 @@ As pausas dão tempo para comentar a troca de seção e tema, o resultado de uma
 ./gradlew :app:testDebugUnitTest :app:connectedDebugAndroidTest
 ```
 
-O relatório HTML do Gradle fica em `app/build/reports/androidTests/connected/debug/index.html`.
+O relatório [HTML](https://pt.wikipedia.org/wiki/HTML) do Gradle fica em `app/build/reports/androidTests/connected/debug/index.html`.
 
 ## Capturas dos testes E2E
 
-O comando `:app:connectedDebugAndroidTest` arquiva os PNGs em `captures/e2e/`, na raiz do repositório. As pastas identificam o dispositivo, a execução, a classe e o método de teste. Os arquivos seguem a ordem da captura e incluem os pontos de verificação das jornadas, os recortes dos cartões do showcase e a tela do fim do teste, inclusive em caso de falha.
+O comando `:app:connectedDebugAndroidTest` arquiva os [PNGs](https://pt.wikipedia.org/wiki/PNG) em `captures/e2e/`, na raiz do repositório. As pastas identificam o dispositivo, a execução, a classe e o método de teste. Os arquivos seguem a ordem da captura e incluem os pontos de verificação das jornadas, os recortes dos cartões do showcase e a tela do fim do teste, inclusive em caso de falha.
 
 As execuções anteriores ficam na pasta para consulta. O Git ignora `captures/`. Para copiar capturas de uma execução manual com `adb shell am instrument`, use:
 
@@ -40,7 +40,7 @@ adb pull /sdcard/Android/data/com.app.pertin/files/e2e/. captures/e2e/manual/
 
 ## Validação
 
-Os três testes E2E passaram na tela interna e na tela externa do Pixel Fold emulado. Os APKs de debug e de teste compilaram, e os testes unitários passaram.
+Os três testes E2E passaram na tela interna e na tela externa do Pixel Fold emulado. Os [APKs](https://pt.wikipedia.org/wiki/APK) de debug e de teste compilaram, e os testes unitários passaram.
 
 ## Protótipo de login, cadastro, Home, catálogo, FAQ e Perfil
 
@@ -50,7 +50,7 @@ A classe `ResidentPrototypeE2ETest` abre o protótipo Android e cobre nove jorna
 | --- | --- |
 | Login e categoria | Home com saldo e compras, navegação para o catálogo, categoria Bebidas e produto sem estoque. |
 | Busca e sugestão | Resultado para leite, busca vazia, preenchimento automático do nome do produto, edição da sugestão e confirmação de envio. |
-| Cadastro pendente | Busca de condomínio, complemento, digitação do CPF dígito a dígito, dica de PIN que desaparece ao corrigir o padrão, aceite dos termos, confirmação do PIN, acesso ao catálogo e envio de sugestão. |
+| Cadastro pendente | Busca de condomínio, complemento, digitação do [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) dígito a dígito, dica de [PIN](https://pt.wikipedia.org/wiki/Número_de_identificação_pessoal) que desaparece ao corrigir o padrão, aceite dos termos, confirmação do PIN, acesso ao catálogo e envio de sugestão. |
 | Conta aprovada sem compras | Home com saldo e estado vazio para uma conta aprovada. |
 | Correção de senha | Botão de avanço desativado com e-mail vazio, rejeição de PIN repetido e entrada com e-mail válido arbitrário após nova tentativa. |
 | Condomínio sem resultado | Negativa de localização simulada, busca sem correspondência e avanço desativado. |
@@ -75,7 +75,7 @@ Quatro testes foram adicionados a `ResidentPrototypeE2ETest` e o teste da câmer
 
 | Cenário | O que verifica |
 | --- | --- |
-| QR desconhecido | Os atalhos começam recolhidos, podem ser expandidos e recolhidos, e o QR inválido apresenta a mensagem de rejeição com retorno à Home. |
+| [QR](https://pt.wikipedia.org/wiki/Código_QR) desconhecido | Os atalhos começam recolhidos, podem ser expandidos e recolhidos, e o QR inválido apresenta a mensagem de rejeição com retorno à Home. |
 | QR de outro condomínio | A tentativa é recusada e uma nova leitura válida confirma a entrada. |
 | QR que informa porta aberta | A tela confirma a visita simulada e dá acesso ao catálogo. |
 | Serviço indisponível | A tela exibe a falha e permite uma segunda leitura que confirma a entrada. |
