@@ -70,7 +70,7 @@ Use pt-BR e verbos diretos, como “Ver todas”, “Escaneie o QR Code da porta
 
 ### Integração com o Android
 
-O protótipo simula a exclusão e a reativação localmente. O backend é responsável pela validade do prazo, pela remoção dos dados pessoais e pelo envio do e-mail mesmo quando o app está fechado. O envio deve ser idempotente por solicitação e verificar se ela continua pendente antes de enviar. O repositório Android ainda precisa do serviço que executa essa rotina.
+O protótipo simula a exclusão e a reativação localmente. O backend é responsável pela validade do prazo, pela remoção dos dados pessoais e pelo envio do e-mail mesmo quando o app está fechado. O envio deve ser idempotente por solicitação e verificar se ela continua pendente antes de enviar. O backend já tem as rotinas de lembrete e de eliminação (`deletion-reminders` e `deletion-purge`); faltam o provedor de e-mail e o agendamento em produção.
 
 Configure `pertin.terms.url`, `pertin.privacy.url`, `pertin.terms.pdfUrl` e `pertin.privacy.pdfUrl` nas propriedades Gradle. Os endpoints HTTPS retornam JSON com `sections`, uma lista de objetos com `title` e `body`. Os URLs de PDF também devem usar HTTPS. O app exibe o conteúdo de demonstração quando as quatro propriedades ficam vazias.
 
