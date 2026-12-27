@@ -1,6 +1,6 @@
 # Componentes do handoff no Android — 2026-12-13
 
-Entrega delimitada de UI: implementar os quatro componentes já incorporados ao design system oficial em 2026-12-12. Apoia o catálogo de E2.1 e a carteira de E5, sem concluir essas histórias nem alterar o veredito da [prontidão integrada](../../../historico/2026-12-12-prontidao-de-implementacao.md).
+Entrega delimitada de [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador): implementar os quatro componentes já incorporados ao design system oficial em 2026-12-12. Apoia o catálogo de E2.1 e a carteira de E5, sem concluir essas histórias nem alterar o veredito da [prontidão integrada](../../../historico/2026-12-12-prontidao-de-implementacao.md).
 
 ## Implementação
 
@@ -20,9 +20,9 @@ Os componentes têm previews locais em tema claro e escuro com fonte ampliada. A
 ## Validação
 
 - Compilação de debug e dos testes instrumentados concluída; 12 testes unitários passaram.
-- XML sem nomes de recurso duplicados; recursos referenciados pelos componentes conferidos.
+- [XML](https://pt.wikipedia.org/wiki/XML) sem nomes de recurso duplicados; recursos referenciados pelos componentes conferidos.
 - Inventário do showcase alinhado aos 44 nomes e à ordem da suíte E2E.
-- Sete testes instrumentados passaram no emulador Small Phone, API 37: quatro de componentes e três do showcase, sem falhas ou testes ignorados. A suíte percorreu os 44 componentes e arquivou as capturas no repositório Android.
+- Sete testes instrumentados passaram no emulador Small Phone, [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) 37: quatro de componentes e três do showcase, sem falhas ou testes ignorados. A suíte percorreu os 44 componentes e arquivou as capturas no repositório Android.
 - Capturas dos quatro novos componentes inspecionadas visualmente.
 - A primeira validação identificou recorte da bandeira com fonte a 200%; o componente foi ajustado para medir a largura intrínseca do texto.
 

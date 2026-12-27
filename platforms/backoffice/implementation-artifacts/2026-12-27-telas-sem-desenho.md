@@ -23,7 +23,7 @@ As telas usam os componentes e padrões das telas desenhadas e **esperam revisã
 
 ## Validação
 
-- Typecheck, builds, 15 testes da API simulada e 4 fluxos Playwright passaram.
+- Typecheck, builds, 15 testes da [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) simulada e 4 fluxos Playwright passaram.
 - As telas novas foram lidas e gravadas no navegador contra a pertin-backend local, com contas de equipe, condomínio e desenvolvedor, sem resposta de erro da API. O banco foi MySQL 8.0, não o 8.4 do projeto.
 - Temas claro e escuro e largura de celular conferidos por captura.
 
@@ -33,5 +33,5 @@ As telas usam os componentes e padrões das telas desenhadas e **esperam revisã
 - **Relatos:** o backend não informa quem enviou.
 - **Avisos:** não há rota que liste os publicados. A equipe vê o histórico pela auditoria, sem o texto; o administrador do condomínio não vê.
 - **Auditoria:** o backend não informa o total de registros.
-- **Permissões sem tela:** edição e atribuição de compras, PDV, incidentes e gestão de catálogo e sugestões pelo condomínio. São mantidas quando já concedidas.
+- **Permissões sem tela:** edição e atribuição de compras, [PDV](https://en.wikipedia.org/wiki/Point_of_sale), incidentes e gestão de catálogo e sugestões pelo condomínio. São mantidas quando já concedidas.
 - **Foto do produto:** segue simulada no navegador.

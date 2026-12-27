@@ -15,7 +15,7 @@ Para o administrador do condomínio, o Pertin organiza identidade, acesso, venda
 
 ### 2.1 Trabalhos a serem realizados
 
-- **Morador:** criar conta no app, saber o preço antes de descer, entrar com poucos passos (após aprovação do administrador do condomínio), escanear e pagar no local pelo app ou pelo PDV, inclusive com a porta já aberta, e consultar o histórico de compras.
+- **Morador:** criar conta no app, saber o preço antes de descer, entrar com poucos passos (após aprovação do administrador do condomínio), escanear e pagar no local pelo app ou pelo [PDV](https://en.wikipedia.org/wiki/Point_of_sale), inclusive com a porta já aberta, e consultar o histórico de compras.
 - **Administrador do condomínio:** revisar e aprovar cadastros de moradores do condomínio, atualizar o catálogo, acompanhar visitas, vendas e falhas, investigar divergências e decidir respostas operacionais com evidências.
 - **Síndico:** evitar instabilidades e reclamações recorrentes relacionadas ao mercado, sem operar o sistema.
 
@@ -27,16 +27,16 @@ A V1 não é voltada a entregadores, visitantes, funcionários como usuários re
 
 - **UJ-0. Novo morador cria conta e aguarda aprovação.**
   - Um novo morador baixa o app e realiza seu cadastro vinculado ao condomínio.
-  - Enquanto aguarda a aprovação do administrador do condomínio, ele pode navegar pelo catálogo/preços, editar seu perfil e consultar as Perguntas Frequentes (FAQ).
+  - Enquanto aguarda a aprovação do administrador do condomínio, ele pode navegar pelo catálogo/preços, editar seu perfil e consultar as Perguntas Frequentes ([FAQ](https://pt.wikipedia.org/wiki/FAQ)).
   - Após o administrador do condomínio validar e aprovar o cadastro, as funcionalidades de abertura de porta e compra física são liberadas.
 
 - **UJ-1. Carlos, morador aprovado, consulta um preço antes de visitar o mercado.**
   - Carlos abre o app e consulta os preços e as informações de estoque da loja do seu condomínio. O catálogo não oferece reserva ou início de compra remota.
-  - Ao chegar ao mercado, Carlos escaneia no app o QR code de entrada para iniciar a sua visita.
+  - Ao chegar ao mercado, Carlos escaneia no app o [QR](https://pt.wikipedia.org/wiki/Código_QR) code de entrada para iniciar a sua visita.
 
 - **UJ-2. Carlos, morador, compra fisicamente e sai do mercado.**
   - Carlos entra no mercado pelo QR code ou pela porta aberta e leva os produtos ao Ponto de Venda.
-  - A leitura do primeiro código de barras inicia o pedido. Carlos passa os demais produtos, informa seu CPF no totem para vincular a compra à sua conta e aperta o botão de finalizar pedido no próprio Ponto de Venda.
+  - A leitura do primeiro código de barras inicia o pedido. Carlos passa os demais produtos, informa seu [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) no totem para vincular a compra à sua conta e aperta o botão de finalizar pedido no próprio Ponto de Venda.
   - A maquineta acoplada exibe o QR code Pix como em uma maquineta convencional, e Carlos conclui o pagamento diretamente no seu banco ou carteira Pix.
   - O pagamento confirmado conclui o pedido. O sistema registra o comprovante e mostra a compra no histórico de Carlos em **No totem**.
   - Carlos sai apertando o botão físico de saída, sem se identificar.
@@ -58,7 +58,7 @@ A V1 não é voltada a entregadores, visitantes, funcionários como usuários re
   - A administração do condomínio revisa os relatos, sem alterar estoque ou catálogo automaticamente.
 
 - **UJ-6. Camila, administradora do condomínio, aprova moradores e configura o conteúdo.**
-  - Camila acessa o CMS e o painel do administrador do condomínio para revisar cadastros pendentes de moradores e aprovar seus acessos.
+  - Camila acessa o [CMS](https://pt.wikipedia.org/wiki/Sistema_de_gerenciamento_de_conteúdo) e o painel do administrador do condomínio para revisar cadastros pendentes de moradores e aprovar seus acessos.
   - Ela altera cores do app, logotipo, imagens, títulos de produtos, preços, disposição dos componentes da tela e perguntas frequentes (FAQ).
   - Ela publica o conteúdo e as atualizações de preço são refletidas instantaneamente no app dos moradores.
 
@@ -70,7 +70,7 @@ A V1 não é voltada a entregadores, visitantes, funcionários como usuários re
 - **Equipe Pertin:** administração geral do sistema (desenvolvimento, direção e donos do negócio). Não pertence a um condomínio, está um nível acima dos administradores do condomínio, acessa todas as lojas e gerencia contas, vínculos e permissões.
 - **Condomínio:** ambiente de um cliente residencial; reúne identidade visual, conteúdo, usuários, loja, catálogo e permissões.
 - **White-label:** modelo em que a mesma aplicação é apresentada para diferentes condomínios com identidade visual, cores, catálogo e layout configurados.
-- **CMS:** sistema de gestão de conteúdo compartilhado entre o Pertin central e os administradores do condomínio para gerenciar cadastros de moradores, produtos, preços, imagens, paleta de cores, disposição de componentes na tela e perguntas frequentes por condomínio.
+- **[CMS](https://pt.wikipedia.org/wiki/Sistema_de_gerenciamento_de_conteúdo):** sistema de gestão de conteúdo compartilhado entre o Pertin central e os administradores do condomínio para gerenciar cadastros de moradores, produtos, preços, imagens, paleta de cores, disposição de componentes na tela e perguntas frequentes por condomínio.
 - **Incidente:** divergência ou suspeita que exige revisão humana; não representa conclusão de furto.
 - **Evidência:** registros de visita, transação ou imagem utilizados na revisão de uma ocorrência.
 - **Sessão de compra física:** período iniciado pela primeira leitura de código de barras no Ponto de Venda e encerrado após o pagamento ou cancelamento do pedido. Todos os produtos identificados durante esse período pertencem à mesma compra até uma transação final ser registrada.
@@ -87,7 +87,7 @@ Não é possível utilizar o aplicativo sem ter uma conta criada. Todo morador d
 
 - O acesso a qualquer tela do app exige conta autenticada.
 - Um morador recém-cadastrado é registrado inicialmente com o status `Pendente de aprovação`.
-- O CPF é digitado por inteiro somente no cadastro e no totem. Depois de salvo, **toda tela, no app e no backoffice, mostra o CPF mascarado** (por exemplo, `***.***.***-25`), inclusive nos modais de análise, edição e exclusão. O CPF fica bloqueado para edição depois de criado.
+- O [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) é digitado por inteiro somente no cadastro e no totem. Depois de salvo, **toda tela, no app e no backoffice, mostra o CPF mascarado** (por exemplo, `***.***.***-25`), inclusive nos modais de análise, edição e exclusão. O CPF fica bloqueado para edição depois de criado.
 
 #### FR-4.0.2: Recursos do morador pendente de aprovação
 
@@ -95,8 +95,8 @@ Um morador no status `Pendente de aprovação` pode utilizar recursos informativ
 
 **Consequências:**
 
-- O morador pendente pode editar dados do seu perfil, consultar o catálogo e preços da loja do seu condomínio e visualizar as Perguntas Frequentes (FAQ).
-- O morador pendente **não pode** acionar a abertura da porta pelo QR code de entrada nem iniciar uma compra pelo app ou no Ponto de Venda.
+- O morador pendente pode editar dados do seu perfil, consultar o catálogo e preços da loja do seu condomínio e visualizar as Perguntas Frequentes ([FAQ](https://pt.wikipedia.org/wiki/FAQ)).
+- O morador pendente **não pode** acionar a abertura da porta pelo [QR](https://pt.wikipedia.org/wiki/Código_QR) code de entrada nem iniciar uma compra pelo app ou no Ponto de Venda.
 
 #### FR-4.0.3: Aprovação de cadastro pelo administrador do condomínio
 
@@ -174,10 +174,10 @@ O backoffice tem dois tipos de conta individual: **Equipe Pertin** e **administr
 
 - **Alcance.** A Equipe Pertin acessa todas as lojas e operações, e todas as suas contas têm as mesmas permissões. O administrador do condomínio acessa só a loja da sua unidade e só executa as ações que suas permissões permitem.
 - **Gestão de contas.** Só a Equipe Pertin vê e gerencia contas, vínculos e permissões. Cada mudança registra o responsável, a data e os valores anteriores e novos, sem senhas nem outros segredos.
-- **Permissões.** São acertadas com o cliente na contratação, a partir do [perfil padrão](../../architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md#perfil-padrão-do-administrador-do-condomínio). Consultar compras, tratar relatos, editar dados de compras, atribuir compras e ativar ou revogar PDVs são permissões independentes. O backend autoriza cada operação pela loja e pela ação, e uma alteração vale já na próxima requisição.
+- **Permissões.** São acertadas com o cliente na contratação, a partir do [perfil padrão](../../architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md#perfil-padrão-do-administrador-do-condomínio). Consultar compras, tratar relatos, editar dados de compras, atribuir compras e ativar ou revogar [PDVs](https://en.wikipedia.org/wiki/Point_of_sale) são permissões independentes. O backend autoriza cada operação pela loja e pela ação, e uma alteração vale já na próxima requisição.
 - **Convite.** Não há senha temporária. A Equipe Pertin informa nome, e-mail e, para o administrador do condomínio, a unidade. A pessoa define a própria senha pelo link do convite, que pode ser reenviado; até lá, a conta fica como "Convite enviado". A equipe nunca vê nem fornece senhas.
 - **Recuperação de senha.** "Esqueci minha senha" envia um link de uso único e validade curta, com a mesma resposta para e-mails conhecidos e desconhecidos. Redefinir a senha ou desativar a conta encerra as sessões existentes.
-- **Login.** Cada tipo de conta entra por uma URL própria. Quem tentar o login do outro tipo recebe o erro genérico "E-mail ou senha incorretos".
+- **Login.** Cada tipo de conta entra por uma [URL](https://pt.wikipedia.org/wiki/URL) própria. Quem tentar o login do outro tipo recebe o erro genérico "E-mail ou senha incorretos".
 - **Ambientes.** DEV, HOMOLOG e PROD não se misturam: uma conta ou sessão de um ambiente nunca vale em outro.
 - **Desativar e remover.** Desativar a conta (chave "Acesso liberado") bloqueia o login sem apagar o cadastro. Remover o acesso exige confirmação com nome, e-mail, unidade e último acesso. O sistema impede a desativação da última conta ativa da Equipe Pertin.
 
@@ -194,7 +194,7 @@ O morador (pendente ou aprovado) pode listar os produtos da loja vinculada ao se
 - O app não inicia finalização da compra, cria carrinho remotamente nem reserva estoque.
 - O catálogo pode mostrar disponibilidade, quantidade restante, indicação de falta e nível de estoque, incluindo os estados disponível, últimas unidades e esgotado.
 - **Níveis de estoque.** Quantidade 0 é **Esgotado**; de 1 a 5 unidades é **Últimas unidades**; acima de 5 é **Disponível**. O limiar de 5 vale para o app e para o backoffice (módulo Estoque, "Estoque para repor" e "Produtos esgotados" do painel). Ofertas criadas quando o padrão do backend era 3 mantêm o valor gravado.
-- A fonte dessas informações é o catálogo da loja no backend, que guarda a quantidade em estoque. Hoje a API do morador informa só se há estoque e se ele está baixo (`inStock` e `lowStock`); a quantidade (`stockQty`) aparece apenas nas rotas do backoffice. Mostrar a quantidade restante no app depende do backend.
+- A fonte dessas informações é o catálogo da loja no backend, que guarda a quantidade em estoque. Hoje a [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) do morador informa só se há estoque e se ele está baixo (`inStock` e `lowStock`); a quantidade (`stockQty`) aparece apenas nas rotas do backoffice. Mostrar a quantidade restante no app depende do backend.
 - O morador também pode enviar um aviso de falta; esse relato não altera automaticamente os dados de estoque publicados.
 
 #### FR-4.1.2: Publicação do catálogo e sincronização instantânea
@@ -203,7 +203,7 @@ O administrador do condomínio pode publicar e atualizar preços, nomes, imagens
 
 **Consequências:**
 
-- Toda alteração de preço ou produto publicada no CMS é refletida **quase instantaneamente** no app dos moradores.
+- Toda alteração de preço ou produto publicada no [CMS](https://pt.wikipedia.org/wiki/Sistema_de_gerenciamento_de_conteúdo) é refletida **quase instantaneamente** no app dos moradores.
 - Uma loja não é exibida fora do ambiente autorizado do administrador do condomínio.
 - Os preços retornados são sempre apresentados como atuais, sem aviso de discrepância de atualização.
 
@@ -253,7 +253,7 @@ O morador pode solicitar a abertura da porta de saída apertando um botão físi
 
 #### FR-4.2.4: Registro de visita sem compra
 
-O administrador do condomínio pode consultar visitas registradas que se encerraram sem compra atribuída. No MVP, a visita expira após **30 minutos a partir do registro no servidor** ou termina antes quando houver um evento de saída com vínculo verificável àquela visita.
+O administrador do condomínio pode consultar visitas registradas que se encerraram sem compra atribuída. No [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo), a visita expira após **30 minutos a partir do registro no servidor** ou termina antes quando houver um evento de saída com vínculo verificável àquela visita.
 
 **Consequências:**
 
@@ -275,7 +275,7 @@ O Ponto de Venda aguarda o primeiro código de barras sem exigir QR code, aplica
 
 #### FR-4.3.2: Escaneamento de produtos
 
-O Ponto de Venda pode escanear produtos e conservar SKU, quantidade, preço unitário, total e status da transação fornecidos pela infraestrutura instalada.
+O Ponto de Venda pode escanear produtos e conservar [SKU](https://en.wikipedia.org/wiki/Stock_keeping_unit), quantidade, preço unitário, total e status da transação fornecidos pela infraestrutura instalada.
 
 **Consequências:**
 
@@ -510,21 +510,21 @@ A Equipe Pertin cadastra e mantém as unidades (condomínio e loja). O administr
 
 ### 6.1 Dentro da MVP
 
-- Obrigatoriedade de criação de conta no app com fluxo de aprovação pelo administrador do condomínio no CMS/Painel.
-- Exclusão de conta sob demanda via app com carência de 15 dias para eliminação definitiva (LGPD).
-- Recursos para morador pendente: editar perfil, consultar catálogo/preços (sincronização instantânea) e informações de estoque da loja e visualizar FAQ.
-- Recursos para morador aprovado incluem abertura da porta por QR code e compra no local pelo app ou no Ponto de Venda.
+- Obrigatoriedade de criação de conta no app com fluxo de aprovação pelo administrador do condomínio no [CMS](https://pt.wikipedia.org/wiki/Sistema_de_gerenciamento_de_conteúdo)/Painel.
+- Exclusão de conta sob demanda via app com carência de 15 dias para eliminação definitiva ([LGPD](https://pt.wikipedia.org/wiki/Lei_Geral_de_Proteção_de_Dados_Pessoais)).
+- Recursos para morador pendente: editar perfil, consultar catálogo/preços (sincronização instantânea) e informações de estoque da loja e visualizar [FAQ](https://pt.wikipedia.org/wiki/FAQ).
+- Recursos para morador aprovado incluem abertura da porta por [QR](https://pt.wikipedia.org/wiki/Código_QR) code e compra no local pelo app ou no Ponto de Venda.
 - App Android em apresentação white-label com layout, cores e FAQ customizáveis.
 - CMS compartilhado (Pertin central e administrador do condomínio) para aprovação de cadastros, cores, logotipo, layout, catálogo, preços e perguntas frequentes por condomínio.
 - Entrada na loja por QR code escaneado pelo app; saída por botão físico instalado na porta ou próximo a ela, sem QR code ou aplicativo na saída.
 - Compra pelo app com leitura de produtos, pedido, pagamento por saldo ou Pix e comprovante.
 - Carteira por loja vinculada com recargas por Pix e cartão, extrato e devolução assistida.
-- Compra no Ponto de Venda com leitura de código de barras, CPF informado no totem, finalização por botão e pagamento Pix pela maquineta acoplada.
+- Compra no Ponto de Venda com leitura de código de barras, [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) informado no totem, finalização por botão e pagamento Pix pela maquineta acoplada.
 - Histórico de compras com filtros **Pelo app** e **No totem**.
 
 ### 6.2 Fora da MVP
 
-- Devolução de produtos. A devolução assistida de pagamentos faz parte do MVP, conforme a [política da carteira](#política-da-carteira-no-mvp).
+- Devolução de produtos. A devolução assistida de pagamentos faz parte do [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo), conforme a [política da carteira](#política-da-carteira-no-mvp).
 - Aplicativos nativos separados por cliente.
 - Reconhecimento automático de furto por câmera.
 - Início de compra remota pelo catálogo.
@@ -536,21 +536,21 @@ A Equipe Pertin cadastra e mantém as unidades (condomínio e loja). O administr
 
 ### Base técnica adotada e estado da implementação
 
-A arquitetura de referência é a já implementada no backend (decisão de 2026-12-13, RDY-01): monólito modular em TypeScript, com Fastify, Zod, Drizzle ORM e MySQL 8.4, sem RLS. Os detalhes estão na [stack oficial](../../architecture/architecture-Pertin-2026-11-28/stack-tecnica.md), na [arquitetura central](../../architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md) e nos [ADRs do backend](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr).
+A arquitetura de referência é a já implementada no backend (decisão de 2026-12-13, RDY-01): monólito modular em TypeScript, com Fastify, Zod, Drizzle [ORM](https://pt.wikipedia.org/wiki/Mapeamento_objeto-relacional) e MySQL 8.4, sem RLS. Os detalhes estão na [stack oficial](../../architecture/architecture-Pertin-2026-11-28/stack-tecnica.md), na [arquitetura central](../../architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md) e nos [ADRs do backend](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr).
 
-- **Base existente:** módulos de identidade, catálogo, consultas de pedidos, carteira, suporte, CMS e visitas. Isso não significa que todos os fluxos integrados da V1 estejam concluídos.
+- **Base existente:** módulos de identidade, catálogo, consultas de pedidos, carteira, suporte, [CMS](https://pt.wikipedia.org/wiki/Sistema_de_gerenciamento_de_conteúdo) e visitas. Isso não significa que todos os fluxos integrados da V1 estejam concluídos.
 - **Pendências:** `payments` e `pos` estão a implementar, e a carteira usa `FakePaymentGateway`. Provedor real, controladora, terminal, e-mail e infraestrutura de produção dependem das entregas correspondentes.
 - **Hospedagem:** servidor próprio enquanto não houver clientes, com o Google Cloud adiado. [Registro de hospedagem](../../architecture/architecture-Pertin-2026-11-28/hospedagem.md)
 
 ### RNF-01 · Testabilidade e diagnóstico
 
 - Separe regras de negócio de interface e operações de entrada e saída. Expresse cálculos monetários e regras de movimentação financeira como funções determinísticas com entradas e saídas explícitas.
-- Injete dependências de persistência, autenticação e pagamento por interfaces que aceitem implementações substitutas em testes. O MVP deve permitir testes unitários das regras sem UI, rede, banco real ou credenciais de terceiros. A meta de cobertura ampla será definida em etapa posterior.
+- Injete dependências de persistência, autenticação e pagamento por interfaces que aceitem implementações substitutas em testes. O [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo) deve permitir testes unitários das regras sem [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador), rede, banco real ou credenciais de terceiros. A meta de cobertura ampla será definida em etapa posterior.
 - Controle a verbosidade de logs de diagnóstico por ambiente. Em produção, preserve os registros necessários para operação e auditoria. Exclua credenciais, tokens e dados sensíveis dos logs em todos os ambientes.
 
 ### RNF-02 · Acessibilidade e adaptação de interface
 
-- Atenda à WCAG 2.2 AA na web e aplique os critérios pertinentes às interfaces nativas de morador e PDV. Nos fluxos financeiros críticos, adote critérios AAA aplicáveis quando viáveis. Considere limitações permanentes, temporárias e situacionais. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- Atenda à [WCAG](https://pt.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines) 2.2 AA na web e aplique os critérios pertinentes às interfaces nativas de morador e [PDV](https://en.wikipedia.org/wiki/Point_of_sale). Nos fluxos financeiros críticos, adote critérios AAA aplicáveis quando viáveis. Considere limitações permanentes, temporárias e situacionais. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - Ofereça suporte a leitores de tela, contraste suficiente e texto ampliável. Comunique estados e erros também por texto ou semântica acessível. Use linguagem simples, navegação previsível e controles consistentes.
 - Permita operar os fluxos por teclado, com ordem de foco coerente e foco visível. Use alvos de toque adequados e ofereça alternativas a interações que exijam precisão ou conclusão em tempo restrito. Se o Pix expirar, explique o estado e ofereça um caminho para retomar o pagamento.
 - Adapte as interfaces Android a janelas compactas, médias, grandes e dobráveis. Respeite insets e dobradiças e preserve seleção, rolagem e estado relevante ao redimensionar. Valide janelas compactas e grandes e, quando houver comportamento dependente da postura, teste a transição do dobrável.
@@ -558,15 +558,15 @@ A arquitetura de referência é a já implementada no backend (decisão de 2026-
 
 ### RNF-03 · Integridade financeira, segurança e isolamento
 
-- Represente valores em unidades monetárias inteiras, usando centavos para BRL. Use aritmética inteira de ponta a ponta, com arredondamento explícito onde houver divisão ou conversão.
-- Use transações ACID para gravar alterações financeiras que devam ocorrer juntas. Valide que reenvios, eventos duplicados e falhas parciais preservem a consistência de pedidos, pagamentos e saldos.
+- Represente valores em unidades monetárias inteiras, usando centavos para [BRL](https://pt.wikipedia.org/wiki/Real_%28moeda_brasileira%29). Use aritmética inteira de ponta a ponta, com arredondamento explícito onde houver divisão ou conversão.
+- Use transações [ACID](https://pt.wikipedia.org/wiki/ACID) para gravar alterações financeiras que devam ocorrer juntas. Valide que reenvios, eventos duplicados e falhas parciais preservem a consistência de pedidos, pagamentos e saldos.
 - Valide autenticação e autorização no servidor. Restrinja o acesso conforme papel, condomínio e vínculo com a conta ou recurso. O isolamento entre lojas e contas segue as regras de [isolamento no MySQL](../../architecture/architecture-Pertin-2026-11-28/stack-tecnica.md#isolamento-no-mysql) e é coberto por testes.
 - Valide entradas e eventos de integração, proteja credenciais e dados em trânsito e mantenha trilha de auditoria para ações financeiras e administrativas relevantes.
 
 ### RNF-04 · Compatibilidade e publicações independentes
 
-- Morador, PDV e backoffice usam a mesma API REST versionada. Cada requisição declara a versão maior do contrato na rota e informa a identidade e a versão do cliente em cabeçalhos.
-- O backend preserva a compatibilidade dentro de cada versão maior e mantém em paralelo os contratos suportados. O CI verifica a compatibilidade desses contratos.
+- Morador, PDV e backoffice usam a mesma [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) [REST](https://pt.wikipedia.org/wiki/Representational_State_Transfer) versionada. Cada requisição declara a versão maior do contrato na rota e informa a identidade e a versão do cliente em cabeçalhos.
+- O backend preserva a compatibilidade dentro de cada versão maior e mantém em paralelo os contratos suportados. O [CI](https://pt.wikipedia.org/wiki/Integração_contínua) verifica a compatibilidade desses contratos.
 - Cada cliente pode ser publicado com os fluxos já disponíveis. Funcionalidades que dependam de uma nova capacidade são ativadas quando o backend em produção anunciar suporte.
 - Para mudanças incompatíveis, o backend publica a nova versão maior junto com a anterior antes de publicar o app que usa o novo contrato. A versão anterior permanece disponível por um mês a partir da disponibilidade do app compatível na loja. Após o encerramento, o app do morador exibe uma tela de atualização obrigatória com acesso à loja de aplicativos.
 
@@ -585,6 +585,6 @@ A arquitetura de referência é a já implementada no backend (decisão de 2026-
 ## 8. Privacidade e LGPD
 
 - O Pertin minimiza a coleta de dados pessoais.
-- **Retenção de imagens das câmeras:** As imagens das câmeras de vigilância serão retidas por um período de **6 meses a 1 ano**. Esse prazo é uma escolha do Pertin: a Lei Geral de Proteção de Dados (LGPD) não fixa um período e exige que a retenção se limite ao necessário para a finalidade. A justificativa do prazo ainda precisa de validação jurídica.
+- **Retenção de imagens das câmeras:** As imagens das câmeras de vigilância serão retidas por um período de **6 meses a 1 ano**. Esse prazo é uma escolha do Pertin: a Lei Geral de Proteção de Dados ([LGPD](https://pt.wikipedia.org/wiki/Lei_Geral_de_Proteção_de_Dados_Pessoais)) não fixa um período e exige que a retenção se limite ao necessário para a finalidade. A justificativa do prazo ainda precisa de validação jurídica.
 - **Exclusão de conta e anonimização.** O morador solicita exclusão pelo app e dispõe de 15 dias para cancelá-la. Após esse prazo, o cadastro é excluído, e as compras antigas são anonimizadas para fins contábeis do administrador do condomínio. A retenção financeira e os protocolos de devolução seguem FR-4.0.4.
 - O acesso à identidade do morador e às imagens segue permissões por perfil.

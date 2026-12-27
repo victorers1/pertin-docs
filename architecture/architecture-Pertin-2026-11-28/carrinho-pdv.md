@@ -1,6 +1,6 @@
 # Carrinho físico do PDV
 
-Este é o contrato arquitetural para a implementação do PDV. O backend de referência ainda marca `pos` e a integração `payments` como módulos a implementar; as regras abaixo não constituem evidência de execução do fluxo físico.
+Este é o contrato arquitetural para a implementação do [PDV](https://en.wikipedia.org/wiki/Point_of_sale). O backend de referência ainda marca `pos` e a integração `payments` como módulos a implementar; as regras abaixo não constituem evidência de execução do fluxo físico.
 
 ## Identidade do tablet
 
@@ -10,21 +10,21 @@ Este é o contrato arquitetural para a implementação do PDV. O backend de refe
 ## Edição e sincronização
 
 - A primeira leitura aceita cria um carrinho com identificador estável, vinculado à loja e ao tablet de origem. O tablet de origem é o único editor do rascunho.
-- Cada alteração incrementa a revisão. O PDV grava o carrinho e a revisão pendente na mesma transação local, antes de refletir a leitura na tela. Ao reiniciar, recupera o carrinho ativo e retoma a sincronização pendente.
+- Cada alteração incrementa a revisão. O [PDV](https://en.wikipedia.org/wiki/Point_of_sale) grava o carrinho e a revisão pendente na mesma transação local, antes de refletir a leitura na tela. Ao reiniciar, recupera o carrinho ativo e retoma a sincronização pendente.
 - Durante uma queda de rede, o PDV consulta o último catálogo sincronizado e informa quando um produto precisa de consulta ao servidor.
 - Com conexão, o PDV envia em segundo plano a última revisão completa. O backend aceita revisões crescentes, trata o reenvio da mesma revisão e conteúdo como repetição e rejeita conteúdo diferente para a mesma revisão. Uma resposta de sincronização só confirma a revisão que o servidor recebeu. Uma edição local posterior segue pendente.
 - O backoffice autorizado pode consultar a última revisão recebida e a hora em que chegou ao servidor. O rascunho representa andamento da compra e não altera estoque, saldo ou histórico do morador.
 
 ## Finalização e pagamento
 
-- O morador informa seu CPF no totem, e o backend vincula o pedido à conta conforme o [FR-4.3.5](../../prds/prd-Pertin-2026-10-28/prd.md#fr-435-identificação-da-compra-pelo-cpf-informado-no-totem). Pagamento confirmado e atribuição são estados separados.
-- O PDV envia a revisão completa que o cliente viu, mesmo quando há sincronização em andamento. O backend valida o vínculo com o tablet, os itens e os preços. Se o total mudar, o PDV mostra o valor atualizado e coleta confirmação antes de solicitar o Pix.
+- O morador informa seu [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) no totem, e o backend vincula o pedido à conta conforme o [FR-4.3.5](../../prds/prd-Pertin-2026-10-28/prd.md#fr-435-identificação-da-compra-pelo-cpf-informado-no-totem). Pagamento confirmado e atribuição são estados separados.
+- O [PDV](https://en.wikipedia.org/wiki/Point_of_sale) envia a revisão completa que o cliente viu, mesmo quando há sincronização em andamento. O backend valida o vínculo com o tablet, os itens e os preços. Se o total mudar, o PDV mostra o valor atualizado e coleta confirmação antes de solicitar o Pix.
 - O backend cria o pedido oficial uma única vez por carrinho finalizado. Reenvios da mesma finalização recuperam o resultado já registrado. Atualizações de rascunho que chegarem depois da finalização não reabrem o carrinho nem alteram o pedido.
-- Iniciar a cobrança exige conexão. Se a resposta se perder ou a rede cair após a exibição do QR, o PDV recupera a tentativa existente antes de oferecer nova cobrança. A confirmação do provedor é processada uma única vez pelo backend.
+- Iniciar a cobrança exige conexão. Se a resposta se perder ou a rede cair após a exibição do [QR](https://pt.wikipedia.org/wiki/Código_QR), o PDV recupera a tentativa existente antes de oferecer nova cobrança. A confirmação do provedor é processada uma única vez pelo backend.
 
 ## Cancelamento e inatividade
 
-- Durante a edição, o cliente pode cancelar a compra. Após um prazo de inatividade configurável por loja, o PDV avisa que encerrará o carrinho e oferece **Continuar compra**.
+- Durante a edição, o cliente pode cancelar a compra. Após um prazo de inatividade configurável por loja, o [PDV](https://en.wikipedia.org/wiki/Point_of_sale) avisa que encerrará o carrinho e oferece **Continuar compra**.
 - Ao cancelar ou atingir o prazo sem resposta, o PDV persiste o encerramento como nova revisão, retorna à tela inicial e sincroniza o encerramento quando houver conexão. O backend preserva o estado encerrado diante de revisões anteriores que cheguem depois.
 - Com cobrança Pix iniciada, o PDV consulta o backend ao retomar a sessão. Exibe a conclusão quando o pagamento for confirmado. Se a cobrança expirar ou for cancelada, oferece nova tentativa ou encerramento. Enquanto o resultado estiver pendente, mantém a sessão em recuperação.
 

@@ -26,7 +26,7 @@ O design system oficial é esta pasta. `pertin-design` preserva artefatos de ent
 
 | Área | Documentação anterior | Handoff e decisão oficial |
 | --- | --- | --- |
-| Componentes | 39 especificações de componentes e API de RadioGroup. | 43 especificações e API de RadioGroup: adicionados [CardBrand](components/CardBrand/README.md), [CategoryItem](components/CategoryItem/README.md), [CalloutCard](components/CalloutCard/README.md) e [PageIndicator](components/PageIndicator/README.md). |
+| Componentes | 39 especificações de componentes e [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) de RadioGroup. | 43 especificações e API de RadioGroup: adicionados [CardBrand](components/CardBrand/README.md), [CategoryItem](components/CategoryItem/README.md), [CalloutCard](components/CalloutCard/README.md) e [PageIndicator](components/PageIndicator/README.md). |
 | [OptionCard](components/OptionCard/README.md) | Título em peso 600; seleção com `check-circle`. | Título 500 em repouso e 700 selecionado, borda/fundo e conteúdo semânticos; sem check ou radio visual. |
 | [PaymentOption](components/PaymentOption/README.md) | Título em peso 600 nos dois estados. | Título 500 em repouso e 700 selecionado; sem check ou radio visual. A semântica de escolha única permanece obrigatória nos dois componentes. |
 | [Tipografia](api/tokens.md) | `option-title` também atendia seleções. | Novos `selection-title` (16/24, 500), `selection-title-active` (16/24, 700) e `card-brand` (10/12, 700). `option-title` permanece 16/24, 600 para CategoryItem, CalloutCard, Accordion e preço do ProductCard. |
@@ -46,13 +46,13 @@ Os [tokens oficiais](tokens.json) correspondem ao handoff de 2026-12-12. As espe
 ### Divergências internas do protótipo
 
 - Em Compra, o título dos cards de pagamento está fixado localmente em peso 600. A regra oficial adota PaymentOption e os tokens de seleção 500/700 definidos pelo design system exportado.
-- A tela colore a lixeira por `.pt-danger-ic`, enquanto o componente atualizado expõe `tone="danger"`. Use o contrato do componente, sem reproduzir a correção CSS local.
+- A tela colore a lixeira por `.pt-danger-ic`, enquanto o componente atualizado expõe `tone="danger"`. Use o contrato do componente, sem reproduzir a correção [CSS](https://pt.wikipedia.org/wiki/Cascading_Style_Sheets) local.
 - O protótipo desenha parte das linhas e escolhas diretamente, apesar de existirem CartItem, QuantityStepper e PaymentOption. Implemente com os componentes equivalentes da plataforma.
 - O bundle exporta os quatro componentes novos, mas seu comentário de metadados ainda lista o conjunto anterior. As declarações globais de `window.Pertin` também estão incompletas. Esses detalhes do empacotamento não definem o catálogo oficial, disponível no [índice de componentes](components/README.md).
-- Os HTMLs referenciam o ambiente do artefato, incluindo `support.js` e `ds/pertin/`; dados, temporizadores, QR e ações simuladas não comprovam integração. Preserve os requisitos funcionais do PRD e dos épicos.
+- Os [HTMLs](https://pt.wikipedia.org/wiki/HTML) referenciam o ambiente do artefato, incluindo `support.js` e `ds/pertin/`; dados, temporizadores, [QR](https://pt.wikipedia.org/wiki/Código_QR) e ações simuladas não comprovam integração. Preserve os requisitos funcionais do [PRD](https://en.wikipedia.org/wiki/Product_requirements_document) e dos épicos.
 
 ### Organização dos repositórios
 
 Instalação e skills BMAD foram centralizadas em `pertin-docs`; os registros Android foram preservados em [platforms/android](../platforms/android/implementation-artifacts/). Foram removidos os submódulos de documentação de Android e backoffice e 88 documentos duplicados do pacote de design Android. Seu manifesto foi ajustado para listar somente os recursos restantes.
 
-Esta revisão altera documentação e organização. Tokens de execução, SVGs, fontes, bundles e previews locais do Android foram preservados. Atualizar a documentação oficial não afirma que o app já implementa os quatro novos componentes ou as regras revisadas.
+Esta revisão altera documentação e organização. Tokens de execução, [SVGs](https://pt.wikipedia.org/wiki/SVG), fontes, bundles e previews locais do Android foram preservados. Atualizar a documentação oficial não afirma que o app já implementa os quatro novos componentes ou as regras revisadas.

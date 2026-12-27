@@ -14,4 +14,5 @@
 - Os documentos de [historico](historico/README.md) foram superados. Não os atualize nem os use como fonte de regras.
 - Use o clone independente de `pertin-docs`. Não recrie submódulos ou cópias de BMAD em Android ou backoffice.
 - Links entre documentos deste repositório devem ser relativos. Para recursos de outras aplicações, use links GitHub com revisão explícita; evite caminhos que dependam da pasta de um desenvolvedor.
+- Ao escrever um documento, ligue cada sigla técnica à Wikipédia na primeira vez que ela aparecer em cada seção `##`. Prefira a página em português; use a inglesa quando não houver uma adequada.
 - Não modifique regras de negócio ou marque histórias como concluídas durante tarefas de organização documental.

@@ -2,7 +2,7 @@
 
 As especificações abaixo integram o design system oficial. A [comparação do handoff](../CHANGELOG.md) identifica as mudanças de 2026-12-12. Valores de referência vêm dos [tokens](../tokens.json).
 
-| Componente | Uso | API |
+| Componente | Uso | [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) |
 | --- | --- | --- |
 | [Accordion](Accordion/README.md) | Pergunta frequente que abre a resposta ao tocar. | [Props](../api/components/Accordion.md) |
 | [Alert](Alert/README.md) | Mensagem contextual persistente dentro da tela (banner inline). | [Props](../api/components/Alert.md) |
@@ -39,7 +39,7 @@ As especificações abaixo integram o design system oficial. A [comparação do 
 | [Progress](Progress/README.md) | Indica carregamento ou progresso de uma tarefa. | [Props](../api/components/Progress.md) |
 | [QuantityStepper](QuantityStepper/README.md) | Ajusta a quantidade de um item do pedido com diminuir, número e aumentar. | [Props](../api/components/QuantityStepper.md) |
 | [Radio](Radio/README.md) | Escolha única entre 2 a 5 opções que precisam estar todas visíveis. Mais que isso: use uma lista em `BottomSheet`. | [Props](../api/components/Radio.md) |
-| [ScanFrame](ScanFrame/README.md) | Moldura do leitor de QR Code da porta da quitanda, para usar sobre a câmera em `inverse-surface`. | [Props](../api/components/ScanFrame.md) |
+| [ScanFrame](ScanFrame/README.md) | Moldura do leitor de [QR](https://pt.wikipedia.org/wiki/Código_QR) Code da porta da quitanda, para usar sobre a câmera em `inverse-surface`. | [Props](../api/components/ScanFrame.md) |
 | [SectionHeader](SectionHeader/README.md) | Título de seção numa tela de conteúdo, com uma ação textual opcional à direita. | [Props](../api/components/SectionHeader.md) |
 | [Snackbar](Snackbar/README.md) | Confirmação breve de uma ação, na parte inferior da tela, acima da navigation bar e do FAB. | [Props](../api/components/Snackbar.md) |
 | [Switch](Switch/README.md) | Liga/desliga uma configuração com efeito **imediato** (sem botão de salvar). | [Props](../api/components/Switch.md) |

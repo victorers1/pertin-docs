@@ -1,6 +1,6 @@
 # Pertin Docs
 
-Repositório oficial de toda documentação BMAD do Pertin: requisitos, arquitetura, UX, histórias e registros de implementação. Toda documentação de design system fica em [design-system](design-system/README.md).
+Repositório oficial de toda documentação BMAD do Pertin: requisitos, arquitetura, [UX](https://pt.wikipedia.org/wiki/Experiência_do_usuário), histórias e registros de implementação. Toda documentação de design system fica em [design-system](design-system/README.md).
 
 ## Organização
 
@@ -10,7 +10,7 @@ Repositório oficial de toda documentação BMAD do Pertin: requisitos, arquitet
 - [epics.md](epics.md): épicos, histórias e critérios de aceite.
 - [architecture](architecture/): decisões técnicas compartilhadas.
 - [ux-designs](ux-designs/): jornadas e experiência do produto.
-- [design-system](design-system/README.md): guia, contrato visual, componentes, APIs e tokens oficiais.
+- [design-system](design-system/README.md): guia, contrato visual, componentes, [APIs](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) e tokens oficiais.
 - [platforms](platforms/README.md): complementos e registros de implementação de cada plataforma.
 - [research](research/): pesquisas que apoiam decisões.
 - [historico](historico/README.md): registros superados, guardados como contexto.

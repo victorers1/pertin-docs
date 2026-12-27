@@ -171,7 +171,7 @@ val LocalPertinColors = staticCompositionLocalOf { LightPertinColors }
 
 ## 3. Type.kt
 
-Fredoka (títulos) e Inter (texto e interface), do Google Fonts (OFL). Use **Downloadable Fonts** ou baixe os `.ttf` para `res/font/`.
+Fredoka (títulos) e Inter (texto e interface), do Google Fonts ([OFL](https://en.wikipedia.org/wiki/SIL_Open_Font_License)). Use **Downloadable Fonts** ou baixe os `.ttf` para `res/font/`.
 
 ```kotlin
 // build.gradle: implementation("androidx.compose.ui:ui-text-google-fonts:<versão do Compose>")

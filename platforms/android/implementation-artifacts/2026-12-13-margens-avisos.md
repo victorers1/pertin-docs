@@ -1,6 +1,6 @@
 # DS-11 — Margens laterais dos avisos modais
 
-**Estado:** concluída no escopo de UI em 2026-12-13. [Andamento](../../../andamento.md#tarefas-de-apoio-e-design-system) · [Contrato](../../../design-system/components/BottomSheet/README.md).
+**Estado:** concluída no escopo de [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador) em 2026-12-13. [Andamento](../../../andamento.md#tarefas-de-apoio-e-design-system) · [Contrato](../../../design-system/components/BottomSheet/README.md).
 
 ## Alteração
 
@@ -27,7 +27,7 @@ Comandos na raiz do repositório Android:
 
 ## Ambiente de teste
 
-As tentativas de usar a postura fechada do emulador entraram em repouso e não produziram validação de UI. A janela compacta foi validada por redimensionamento com a postura aberta. A postura original aberta foi restaurada.
+As tentativas de usar a postura fechada do emulador entraram em repouso e não produziram validação de [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador). A janela compacta foi validada por redimensionamento com a postura aberta. A postura original aberta foi restaurada.
 
 A resolução original chegou a ser restaurada após a suíte compacta. Uma nova redução para a checagem adicional de fonte foi autorizada, mas a execução e a restauração seguinte foram recusadas. O emulador pode permanecer com o override de 1080×2364. Para limpar somente esse override:
 

@@ -18,7 +18,7 @@ Botão de texto para ações. **Primary** no máximo uma vez por tela — é a a
 `default`, `hover` (mouse/trackpad em tablets e ChromeOS), `pressed` (toque — no Android vira ripple com `opacity-pressed`), `focus` (anel `focus-ring` 2dp, offset 2dp, para teclado/D-pad), `loading` (spinner, mantém a largura, bloqueia toques) e `disabled` (`disabled-bg` + `disabled-text`).
 
 ## Tamanhos
-`sm` 40dp · `md` 48dp (padrão) · `lg` 56dp (CTA fixo no rodapé, com `block`). Toda variante mantém área de toque ≥ 48dp.
+`sm` 40dp · `md` 48dp (padrão) · `lg` 56dp ([CTA](https://en.wikipedia.org/wiki/Call_to_action_%28marketing%29) fixo no rodapé, com `block`). Toda variante mantém área de toque ≥ 48dp.
 
 ## Forma
 Arredondado, com canto circular proporcional à altura:

@@ -1,6 +1,6 @@
 # DS-10 — Cantos e fechamento dos bottom sheets
 
-**Estado:** concluída em 2026-12-13 no escopo de UI. [Andamento](../../../andamento.md#tarefas-de-apoio-e-design-system) · [Contrato de BottomSheet](../../../design-system/components/BottomSheet/README.md).
+**Estado:** concluída em 2026-12-13 no escopo de [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador). [Andamento](../../../andamento.md#tarefas-de-apoio-e-design-system) · [Contrato de BottomSheet](../../../design-system/components/BottomSheet/README.md).
 
 ## Implementação
 
@@ -13,8 +13,8 @@
 
 ## Validação
 
-- APK de debug e testes instrumentados compilaram; 12 testes unitários passaram.
-- Sete testes instrumentados passaram no Pixel 10 Pro Fold, API 37, sem falhas ou testes ignorados: dois de forma/movimento, quatro da carteira e um de carência da exclusão.
+- [APK](https://pt.wikipedia.org/wiki/APK) de debug e testes instrumentados compilaram; 12 testes unitários passaram.
+- Sete testes instrumentados passaram no Pixel 10 Pro Fold, [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) 37, sem falhas ou testes ignorados: dois de forma/movimento, quatro da carteira e um de carência da exclusão.
 - A geometria verificada preserva os raios superiores do tema e zera os inferiores.
 - O teste de movimento abre cada um dos cinco tipos, clica duas vezes no botão, avança o relógio da animação e verifica descida antes da remoção e uma única execução do callback.
 - As regressões de carteira cobrem remoção de cartão, Pix expirado, recarga com cartão novo e nova tentativa com cartão salvo após falha. O teste de carência cobre os limites de cancelamento da exclusão; não é uma nova validação de integração de autenticação.

@@ -24,16 +24,16 @@ architectureReviewedOn: 2026-12-13
 
 # Pertin — preparação dos épicos e histórias
 
-Inventário inicial da V1 para os três produtos integrados: app do morador, PDV físico e backoffice. Os identificadores FR vêm do PRD. As referências CAR registram capacidades de carteira confirmadas para a V1 durante o planejamento. O protótipo Android fornece evidências de UI e testes, inclusive do Scan de entrada. A integração de produção deve ser verificada separadamente para cada história.
+Inventário inicial da V1 para os três produtos integrados: app do morador, [PDV](https://en.wikipedia.org/wiki/Point_of_sale) físico e backoffice. Os identificadores FR vêm do [PRD](https://en.wikipedia.org/wiki/Product_requirements_document). As referências CAR registram capacidades de carteira confirmadas para a V1 durante o planejamento. O protótipo Android fornece evidências de [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador) e testes, inclusive do Scan de entrada. A integração de produção deve ser verificada separadamente para cada história.
 
 **Consulta rápida:** [Andamento das tasks](andamento.md) · [Decisões e bloqueios](decisoes.md) · [Critérios de aceite](#histórias-de-usuário).
 
 ## Requisitos funcionais
 
-| ID do PRD | Capacidade |
+| ID do [PRD](https://en.wikipedia.org/wiki/Product_requirements_document) | Capacidade |
 |---|---|
 | FR-4.0.1 | Exigir conta e cadastrar o morador associado a condomínio e loja. |
-| FR-4.0.2 | Permitir perfil, catálogo e FAQ durante a análise e restringir entrada e compra conforme a elegibilidade. |
+| FR-4.0.2 | Permitir perfil, catálogo e [FAQ](https://pt.wikipedia.org/wiki/FAQ) durante a análise e restringir entrada e compra conforme a elegibilidade. |
 | FR-4.0.3 | Permitir ao administrador do condomínio aprovar cadastro e liberar o acesso do morador. |
 | FR-4.0.4 | Solicitar exclusão no app, desativar a conta, permitir reversão durante 15 dias e concluir eliminação conforme a política de retenção. |
 | FR-4.0.5 | Apresentar boas-vindas com entrada e criação de conta. |
@@ -44,15 +44,15 @@ Inventário inicial da V1 para os três produtos integrados: app do morador, PDV
 | FR-4.1.1 | Consultar produtos e preços publicados da loja associada. |
 | FR-4.1.2 | Publicar catálogo e preços e disponibilizar as mudanças aos clientes. |
 | FR-4.1.4 | Consultar FAQ do condomínio, mantida pelo administrador do condomínio. |
-| FR-4.2.1 | Autorizar entrada por QR de morador aprovado e registrar visita identificada. Rejeitar QR inválido, desativado ou de outra loja. |
-| FR-4.2.2 | Permitir compra no PDV mesmo quando a pessoa entrou com a porta aberta e sem leitura do QR. |
+| FR-4.2.1 | Autorizar entrada por [QR](https://pt.wikipedia.org/wiki/Código_QR) de morador aprovado e registrar visita identificada. Rejeitar QR inválido, desativado ou de outra loja. |
+| FR-4.2.2 | Permitir compra no [PDV](https://en.wikipedia.org/wiki/Point_of_sale) mesmo quando a pessoa entrou com a porta aberta e sem leitura do QR. |
 | FR-4.2.3 | Permitir saída pelo botão físico. |
 | FR-4.2.4 | Preservar registros de visita mesmo sem compra. |
 | FR-4.3.1 | Iniciar sessão física quando o PDV aceita a primeira leitura de código de barras. |
 | FR-4.3.2 | Registrar itens e quantidades no PDV e apresentar o total para revisão. |
 | FR-4.3.3 | Finalizar no PDV e pagar pelo Pix da maquineta acoplada. |
 | FR-4.3.4 | Disponibilizar comprovante da compra concluída. |
-| FR-4.3.5 | Vincular a compra à conta pelo CPF informado no totem e confirmar o pagamento pelo Pix do pedido. Encaminhar casos sem vínculo seguro à revisão operacional. |
+| FR-4.3.5 | Vincular a compra à conta pelo [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) informado no totem e confirmar o pagamento pelo Pix do pedido. Encaminhar casos sem vínculo seguro à revisão operacional. |
 | FR-4.3.6 | Ativar e revogar o PDV por loja e equipamento. |
 | FR-4.3.7 | Ler produtos e montar, revisar ou cancelar o pedido durante a visita pelo app. |
 | FR-4.3.8 | Pagar o pedido presencial pelo app usando saldo ou Pix e compartilhar o comprovante após confirmação. |
@@ -66,7 +66,7 @@ Inventário inicial da V1 para os três produtos integrados: app do morador, PDV
 | FR-4.7.1 | Enviar sugestão de produto à loja vinculada. |
 | FR-4.7.2 | Avisar sobre produto em falta por item conhecido ou descrição livre. |
 | FR-4.7.3 | Organizar sugestões e avisos por loja e registrar a triagem do administrador do condomínio. |
-| FR-4.8.1 | Configurar e publicar visual e conteúdo white-label por condomínio em um CMS compartilhado. |
+| FR-4.8.1 | Configurar e publicar visual e conteúdo white-label por condomínio em um [CMS](https://pt.wikipedia.org/wiki/Sistema_de_gerenciamento_de_conteúdo) compartilhado. |
 | FR-4.8.4 | Isolar dados e permissões por condomínio. |
 | FR-4.8.5 | Auditar mudanças e publicações do CMS e preservar histórico de versões. |
 | FR-4.9.1 | Mostrar o painel de Início do backoffice, com indicadores por período e escopo, vindos do backend. |
@@ -86,52 +86,52 @@ A decomposição em Pix e cartão segue o [fluxo da Carteira no Figma](https://w
 ## Requisitos não funcionais
 
 - **RNF-01 — Testabilidade e diagnóstico.** Isolar regras de negócio e cálculos monetários, injetar adaptadores substituíveis e controlar a verbosidade de logs por ambiente. Remover credenciais, tokens e dados sensíveis dos logs.
-- **RNF-02 — Acessibilidade e adaptação.** Aplicar WCAG 2.2 AA na web e critérios aplicáveis às interfaces nativas. Considerar critérios AAA aplicáveis nos fluxos financeiros críticos quando viáveis. Validar teclado, foco, leitor de tela, contraste, alvos de toque, escala de fonte e redimensionamento.
-- **RNF-03 — Integridade financeira, segurança e isolamento.** Usar centavos inteiros no BRL, transações ACID e processamento idempotente. Autorizar cada operação no servidor; aplicar escopo por loja/conta, FKs compostas, privilégios mínimos por tabela e testes de isolamento no MySQL. Validar entradas, proteger dados e auditar ações relevantes.
-- **RNF-04 — Compatibilidade e publicações.** Usar API REST versionada e clientes com versão independente. Verificar contratos no CI, ativar funcionalidades conforme capacidades do backend e suportar a transição entre versões maiores. Exibir atualização obrigatória ao retirar o contrato antigo.
+- **RNF-02 — Acessibilidade e adaptação.** Aplicar [WCAG](https://pt.wikipedia.org/wiki/Web_Content_Accessibility_Guidelines) 2.2 AA na web e critérios aplicáveis às interfaces nativas. Considerar critérios AAA aplicáveis nos fluxos financeiros críticos quando viáveis. Validar teclado, foco, leitor de tela, contraste, alvos de toque, escala de fonte e redimensionamento.
+- **RNF-03 — Integridade financeira, segurança e isolamento.** Usar centavos inteiros no [BRL](https://pt.wikipedia.org/wiki/Real_%28moeda_brasileira%29), transações [ACID](https://pt.wikipedia.org/wiki/ACID) e processamento idempotente. Autorizar cada operação no servidor; aplicar escopo por loja/conta, [FKs](https://pt.wikipedia.org/wiki/Chave_estrangeira) compostas, privilégios mínimos por tabela e testes de isolamento no MySQL. Validar entradas, proteger dados e auditar ações relevantes.
+- **RNF-04 — Compatibilidade e publicações.** Usar [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) [REST](https://pt.wikipedia.org/wiki/Representational_State_Transfer) versionada e clientes com versão independente. Verificar contratos no [CI](https://pt.wikipedia.org/wiki/Integração_contínua), ativar funcionalidades conforme capacidades do backend e suportar a transição entre versões maiores. Exibir atualização obrigatória ao retirar o contrato antigo.
 - **RNF-05 — Qualidade e desempenho.** Medir carregamento e interação em dispositivos e condições de rede representativos. Definir orçamentos com base nas medições e usar bibliotecas estáveis suportadas.
-- **RNF-06 — Monitoramento.** Registrar eventos persistentes e exibir saúde dos serviços, último contato de PDVs e revisões pendentes. Alertar sobre indisponibilidade, falhas de backup e cobranças Pix atrasadas. Publicar status externo.
+- **RNF-06 — Monitoramento.** Registrar eventos persistentes e exibir saúde dos serviços, último contato de [PDVs](https://en.wikipedia.org/wiki/Point_of_sale) e revisões pendentes. Alertar sobre indisponibilidade, falhas de backup e cobranças Pix atrasadas. Publicar status externo.
 
 ## Requisitos de arquitetura
 
-- Organizar o backend como monólito modular TypeScript/Fastify, com Zod, MySQL e migrações SQL pelo Drizzle. Preservar domínio e aplicação independentes dos adaptadores HTTP e de banco. Usar Android nativo em base compartilhada para as variantes de produto e React/TypeScript para o backoffice web.
+- Organizar o backend como monólito modular TypeScript/Fastify, com Zod, MySQL e migrações [SQL](https://pt.wikipedia.org/wiki/SQL) pelo Drizzle. Preservar domínio e aplicação independentes dos adaptadores [HTTP](https://pt.wikipedia.org/wiki/Hypertext_Transfer_Protocol) e de banco. Usar Android nativo em base compartilhada para as variantes de produto e React/TypeScript para o backoffice web.
 - Publicar OpenAPI por versão maior. Gerar clientes Kotlin e TypeScript a partir de uma revisão fixa. Nas alterações incompatíveis, manter o contrato anterior por um mês após o app compatível chegar à loja.
-- Aplicar os filtros de escopo autorizados e as permissões vigentes em cada operação. A credencial da API recebe somente os privilégios DML previstos por tabela; migrações e administração usam credenciais próprias. Testar acesso entre lojas e contas no MySQL real. Separar credenciais por ambiente, usar dados fictícios ou anonimizados em homologação e testar restauração isolada. Após restaurar produção, reconciliar o Pix antes de reativar cobranças.
+- Aplicar os filtros de escopo autorizados e as permissões vigentes em cada operação. A credencial da [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) recebe somente os privilégios [DML](https://pt.wikipedia.org/wiki/Linguagem_de_manipulação_de_dados) previstos por tabela; migrações e administração usam credenciais próprias. Testar acesso entre lojas e contas no MySQL real. Separar credenciais por ambiente, usar dados fictícios ou anonimizados em homologação e testar restauração isolada. Após restaurar produção, reconciliar o Pix antes de reativar cobranças.
 - Usar contas individuais de Equipe Pertin e de administrador do condomínio, convite por e-mail para definir a própria senha, redefinição por link, permissões vigentes por loja e revogação de sessões. Auditar administração e preservar ao menos uma conta ativa da Equipe Pertin.
 - Vincular a ativação de uso único a tablet e loja. Persistir localmente o carrinho e a revisão antes de exibir a alteração. Recuperar após reinício, sincronizar a última revisão e lidar com repetições, mensagens fora de ordem, cancelamento e inatividade.
-- Finalizar a revisão exibida no PDV. Pedir nova confirmação se o total mudar e recuperar pedido e cobrança após falha ou perda de resposta. Preservar os valores e itens do pedido finalizado e separar confirmação financeira de atribuição.
-- O [registro de hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) define um servidor próprio enquanto não houver clientes, com o Google Cloud (Cloud Run e Cloud SQL para MySQL) adiado desde 27/12; a proposta AWS do backend não foi adotada. Dimensionamento, metas de recuperação, retenção e provedor de e-mail dependem da preparação da infraestrutura.
+- Finalizar a revisão exibida no [PDV](https://en.wikipedia.org/wiki/Point_of_sale). Pedir nova confirmação se o total mudar e recuperar pedido e cobrança após falha ou perda de resposta. Preservar os valores e itens do pedido finalizado e separar confirmação financeira de atribuição.
+- O [registro de hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) define um servidor próprio enquanto não houver clientes, com o Google Cloud (Cloud Run e Cloud SQL para MySQL) adiado desde 27/12; a proposta [AWS](https://pt.wikipedia.org/wiki/Amazon_Web_Services) do backend não foi adotada. Dimensionamento, metas de recuperação, retenção e provedor de e-mail dependem da preparação da infraestrutura.
 
 ## Requisitos de UX
 
-- **UX-01 — Referência visual.** Consultar o [design system oficial](design-system/README.md) e o [contrato visual](design-system/DESIGN.md) antes de implementar UI. Aplicar tokens semânticos, tipografia, ícones e componentes do Pertin em ambos os temas.
+- **UX-01 — Referência visual.** Consultar o [design system oficial](design-system/README.md) e o [contrato visual](design-system/DESIGN.md) antes de implementar [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador). Aplicar tokens semânticos, tipografia, ícones e componentes do Pertin em ambos os temas.
 - **UX-02 — Janelas.** Usar classes oficiais do Android e insets. Manter controles fora de dobradiças e preservar etapas, formulários, filtros, seleção e rolagem. Priorizar conteúdo essencial em áreas compactas e validar uma janela compacta e outra expandida.
 - **UX-03 — Assets.** Dimensionar, comprimir, deduplicar e decodificar imagens conforme área útil e densidade. Preservar recorte e nitidez.
-- **UX-04 — Entrada na conta.** Expor a troca de e-mail lembrado, estados de PIN e biometria compatível após autenticação com senha. Mostrar termos e privacidade por abas com carregamento, fallback e nova tentativa.
-- **UX-05 — Scan.** Pedir câmera no contexto, mostrar orientação do QR, indicar registro em andamento e distinguir sucesso, código desconhecido ou desativado, loja incorreta, falha, permissão negada e conta pendente. Após a entrada registrada ou pela opção **A porta está aberta**, abrir o leitor de produtos do app com o pedido vazio.
-- **UX-06 — Catálogo e suporte.** Mostrar categorias, busca, estado vazio, sugestão e aviso de falta. Manter FAQ pesquisável com acordeões e notificações com estado de leitura e destino correspondente.
-- **UX-07 — Compras e atendimento.** Mostrar histórico, detalhe e relato conforme a compra. Distinguir espera, confirmação, expiração, recusa e duplicidade do Pix nos pontos aplicáveis do PDV.
+- **UX-04 — Entrada na conta.** Expor a troca de e-mail lembrado, estados de [PIN](https://pt.wikipedia.org/wiki/Número_de_identificação_pessoal) e biometria compatível após autenticação com senha. Mostrar termos e privacidade por abas com carregamento, fallback e nova tentativa.
+- **UX-05 — Scan.** Pedir câmera no contexto, mostrar orientação do [QR](https://pt.wikipedia.org/wiki/Código_QR), indicar registro em andamento e distinguir sucesso, código desconhecido ou desativado, loja incorreta, falha, permissão negada e conta pendente. Após a entrada registrada ou pela opção **A porta está aberta**, abrir o leitor de produtos do app com o pedido vazio.
+- **UX-06 — Catálogo e suporte.** Mostrar categorias, busca, estado vazio, sugestão e aviso de falta. Manter [FAQ](https://pt.wikipedia.org/wiki/FAQ) pesquisável com acordeões e notificações com estado de leitura e destino correspondente.
+- **UX-07 — Compras e atendimento.** Mostrar histórico, detalhe e relato conforme a compra. Distinguir espera, confirmação, expiração, recusa e duplicidade do Pix nos pontos aplicáveis do [PDV](https://en.wikipedia.org/wiki/Point_of_sale).
 - **UX-08 — Estados e acessibilidade.** Indicar carregamento, vazio, sucesso e erro por texto e semântica. Bloquear envios repetidos em andamento e preservar dados válidos. Validar leitor de tela, teclado, contraste e texto ampliado.
 - **UX-09 — Perfil e confirmação.** Exibir estados de análise, edição, troca de senha, confirmação de saída e exclusão. No tutorial, preservar indicação de progresso e opção de pular conforme a referência quando essa jornada for priorizada.
 
 ## Limites e decisões para revisar no detalhamento
 
-- **Escopo confirmado.** O PRD final prevalece. A V1 inclui a compra virtual no app durante a visita à quitanda (FR-4.3.7 e FR-4.3.8) e a compra no PDV. A compra remota e o início de pedido pelo catálogo ficam fora do escopo.
+- **Escopo confirmado.** O [PRD](https://en.wikipedia.org/wiki/Product_requirements_document) final prevalece. A V1 inclui a compra virtual no app durante a visita à quitanda (FR-4.3.7 e FR-4.3.8) e a compra no [PDV](https://en.wikipedia.org/wiki/Point_of_sale). A compra remota e o início de pedido pelo catálogo ficam fora do escopo.
 - A carteira foi confirmada para a V1. Cartão é meio de **recarga**. O checkout presencial do app descrito no PRD usa saldo ou Pix. A compra no PDV usa Pix na maquineta.
-- O crédito de saldo exige confirmação do provedor. RDY-05 define limites de recarga, devolução e tratamento de saldo residual. A escolha do provedor, a tokenização e a homologação permanecem em RDY-06. Os valores e cartões simulados no protótipo servem para testar a UI.
-- O QR da porta é fixo e impresso. Ainda faltam definir seu formato, a interface com a fechadura instalada e os contratos de conciliação do Pix. Isso afeta a preparação de histórias integradas, inclusive de um Scan que já tem UI e testes com repositório local.
-- O nível de acessibilidade requerido para cada fluxo deve ser alinhado entre o PRD e a meta mais ampla descrita em UX. Preserve as exigências aplicáveis do PRD ao escrever os critérios até que essa diferença seja resolvida.
+- O crédito de saldo exige confirmação do provedor. RDY-05 define limites de recarga, devolução e tratamento de saldo residual. A escolha do provedor, a tokenização e a homologação permanecem em RDY-06. Os valores e cartões simulados no protótipo servem para testar a [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador).
+- O [QR](https://pt.wikipedia.org/wiki/Código_QR) da porta é fixo e impresso. Ainda faltam definir seu formato, a interface com a fechadura instalada e os contratos de conciliação do Pix. Isso afeta a preparação de histórias integradas, inclusive de um Scan que já tem UI e testes com repositório local.
+- O nível de acessibilidade requerido para cada fluxo deve ser alinhado entre o PRD e a meta mais ampla descrita em [UX](https://pt.wikipedia.org/wiki/Experiência_do_usuário). Preserve as exigências aplicáveis do PRD ao escrever os critérios até que essa diferença seja resolvida.
 
 ## Épicos propostos e mapa de cobertura
 
-A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX se aplicam conforme o fluxo e devem aparecer nos critérios das histórias correspondentes.
+A ordem abaixo é uma proposta de entrega por valor. Os [RNFs](https://pt.wikipedia.org/wiki/Requisito_não_funcional) e requisitos de [UX](https://pt.wikipedia.org/wiki/Experiência_do_usuário) se aplicam conforme o fluxo e devem aparecer nos critérios das histórias correspondentes.
 
 | Épico | Resultado para o usuário | Requisitos |
 |---|---|---|
 | E1 — Conta do morador e aprovação | O morador consegue criar conta, acompanhar a análise e gerenciar o acesso. O administrador do condomínio autorizado decide a aprovação. | FR-4.0.1 a FR-4.0.9 |
 | E2 — Consulta à quitanda | O morador encontra produtos, preços e respostas da loja associada. | FR-4.1.1, FR-4.1.2, FR-4.1.4 |
-| E3 — Acesso e visita | O morador aprovado registra a entrada por QR, pode entrar pela porta aberta e sai pelo botão físico. | FR-4.2.1 a FR-4.2.4 |
-| E4 — Compra no PDV | O morador passa produtos, revisa o pedido, paga por Pix na maquineta e recebe o comprovante quando a compra é atribuída. | FR-4.3.1 a FR-4.3.6 |
+| E3 — Acesso e visita | O morador aprovado registra a entrada por [QR](https://pt.wikipedia.org/wiki/Código_QR), pode entrar pela porta aberta e sai pelo botão físico. | FR-4.2.1 a FR-4.2.4 |
+| E4 — Compra no [PDV](https://en.wikipedia.org/wiki/Point_of_sale) | O morador passa produtos, revisa o pedido, paga por Pix na maquineta e recebe o comprovante quando a compra é atribuída. | FR-4.3.1 a FR-4.3.6 |
 | E5 — Carteira e recargas | O morador consulta saldo e movimentações, gerencia cartões e adiciona crédito por Pix ou cartão. | CAR-01 a CAR-04 |
 | E6 — Compra presencial pelo app | O morador monta o pedido durante a visita, paga por saldo ou Pix e recebe o comprovante. | FR-4.3.7, FR-4.3.8 |
 | E7 — Histórico e atendimento | O morador acompanha compras por canal e relata problemas. O administrador do condomínio consulta e corrige atribuições autorizadas. | FR-4.4.1, FR-4.4.2, FR-4.4.3, FR-4.4.5 |
@@ -140,9 +140,9 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 
 ## Sequência e critérios transversais
 
-- **Primeira fatia de integração sugerida:** E1.4 e E1.6 habilitam a aprovação de cadastro. E3.1 leva a entrada por QR do Android ao serviço de autorização e registro de visita. A UI e os testes com repositório local são evidência de protótipo. A aceitação de produção exige validação com o controlador da porta.
-- E6.1 usa os caminhos de entrada de E3.1 e E3.2. E6.2 usa a carteira de E5 no pagamento com saldo. A compra no PDV tem suas próprias histórias de ativação, pedido e Pix em E4.
-- Para histórias com UI, consultar o design system oficial, usar componentes Pertin e validar tema, estados de erro, semântica acessível, fonte ampliada e janelas compactas e expandidas. Fluxos que dependem de postura precisam de teste da transição em dobrável. Aplicar UX-01 a UX-03 e UX-08 e os requisitos de desempenho e acessibilidade do PRD.
+- **Primeira fatia de integração sugerida:** E1.4 e E1.6 habilitam a aprovação de cadastro. E3.1 leva a entrada por [QR](https://pt.wikipedia.org/wiki/Código_QR) do Android ao serviço de autorização e registro de visita. A [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador) e os testes com repositório local são evidência de protótipo. A aceitação de produção exige validação com o controlador da porta.
+- E6.1 usa os caminhos de entrada de E3.1 e E3.2. E6.2 usa a carteira de E5 no pagamento com saldo. A compra no [PDV](https://en.wikipedia.org/wiki/Point_of_sale) tem suas próprias histórias de ativação, pedido e Pix em E4.
+- Para histórias com UI, consultar o design system oficial, usar componentes Pertin e validar tema, estados de erro, semântica acessível, fonte ampliada e janelas compactas e expandidas. Fluxos que dependem de postura precisam de teste da transição em dobrável. Aplicar UX-01 a UX-03 e UX-08 e os requisitos de desempenho e acessibilidade do [PRD](https://en.wikipedia.org/wiki/Product_requirements_document).
 - Para histórias integradas, definir contratos versionados, estados de falha e verificação de autorização por conta e loja. Para pagamentos, incluir testes de duplicidade, resultado incerto e conciliação. Aplicar RNF-01, RNF-03, RNF-04 e RNF-06 junto ao fluxo correspondente.
 - A preparação da sprint depende dos contratos e validações de cada história. As [propostas para as integrações](research/technical-integracoes-v1-2026-12-01/research.md) registram opções para QR e porta, Pix e cartão, conciliação no PDV e demais decisões operacionais.
 
@@ -156,11 +156,11 @@ Como novo morador, quero criar minha conta e consultar o que já está disponív
 
 - **Dado** uma sessão ausente, **quando** abro o app, **então** vejo a marca e as ações Entrar e Ainda não tenho uma conta.
 - **Dado** dados válidos e vínculo confirmado com a loja e o condomínio, **quando** concluo o cadastro, **então** minha conta fica pendente de aprovação.
-- **Dado** uma conta pendente, **quando** uso o app ou tento iniciar uma compra, **então** posso editar perfil, consultar catálogo e FAQ, e o servidor restringe abertura por QR e início de compra.
+- **Dado** uma conta pendente, **quando** uso o app ou tento iniciar uma compra, **então** posso editar perfil, consultar catálogo e [FAQ](https://pt.wikipedia.org/wiki/FAQ), e o servidor restringe abertura por [QR](https://pt.wikipedia.org/wiki/Código_QR) e início de compra.
 
 #### E1.2 — Entrar com PIN e lembrar e-mail
 
-Como morador cadastrado, quero entrar com meu e-mail e PIN para acessar minha conta com segurança. **FR-4.0.6, FR-4.0.7.**
+Como morador cadastrado, quero entrar com meu e-mail e [PIN](https://pt.wikipedia.org/wiki/Número_de_identificação_pessoal) para acessar minha conta com segurança. **FR-4.0.6, FR-4.0.7.**
 
 - **Dado** um e-mail com formato válido, **quando** avanço e digito os seis dígitos, **então** o app inicia a autenticação ao último dígito.
 - **Dado** uma credencial incorreta, **quando** tento entrar, **então** vejo um erro genérico, o PIN é limpo e posso corrigir o e-mail.
@@ -179,7 +179,7 @@ Como Equipe Pertin, quero criar contas de administrador do condomínio e da Equi
 
 - **Dado** uma conta criada pela Equipe Pertin, **quando** o convite é enviado, **então** a conta fica "Convite enviado", a pessoa define a própria senha pelo link de uso único e nenhuma senha passa pela equipe do Pertin.
 - **Dado** um convite pendente, **quando** a Equipe Pertin reenvia o convite, **então** o link anterior deixa de valer.
-- **Dado** um administrador do condomínio, **quando** tenta abrir os módulos de contas, vínculos ou permissões, **então** a UI não os mostra e o servidor rejeita a operação.
+- **Dado** um administrador do condomínio, **quando** tenta abrir os módulos de contas, vínculos ou permissões, **então** a [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador) não os mostra e o servidor rejeita a operação.
 - **Dado** uma conta que esqueceu a senha, **quando** pede a redefinição, **então** recebe um link de uso único com a mesma resposta para e-mails conhecidos e desconhecidos.
 - **Dado** uma sessão ativa e mudanças de vínculo ou permissão, **quando** o administrador do condomínio faz nova requisição, **então** o servidor aplica as permissões vigentes e rejeita acesso a lojas não autorizadas.
 - **Dado** uma redefinição de senha ou desativação, **quando** um token anterior tenta operar, **então** o servidor rejeita o acesso e a renovação; a ação administrativa fica auditada sem segredos.
@@ -198,9 +198,9 @@ Como administrador do condomínio autorizado ou Equipe Pertin, quero revisar con
 
 - **Dado** um cadastro pendente da minha loja, **quando** abro a fila e aprovo ou recuso o cadastro, **então** a decisão é registrada e o morador vê seu novo estado. A recusa exige um motivo, enviado ao morador por e-mail.
 - **Dado** a Equipe Pertin ou um administrador do condomínio autorizado, **quando** cadastro um morador no backoffice, **então** a conta entra como Aprovada e o morador recebe o convite por e-mail para criar a senha. Só a Equipe Pertin troca o condomínio de um morador existente.
-- **Dado** qualquer tela de morador no backoffice, **quando** exibo o CPF, **então** ele aparece mascarado, inclusive nos modais de análise, edição e exclusão.
+- **Dado** qualquer tela de morador no backoffice, **quando** exibo o [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas), **então** ele aparece mascarado, inclusive nos modais de análise, edição e exclusão.
 - **Dado** um cadastro aprovado, **quando** o morador volta ao fluxo de entrada, **então** o acesso por QR e a compra pelo app passam a respeitar a aprovação sem exigir novo cadastro.
-- **Dado** um cadastro de loja fora dos meus vínculos, **quando** tento decidir pela UI ou API, **então** a operação é rejeitada.
+- **Dado** um cadastro de loja fora dos meus vínculos, **quando** tento decidir pela UI ou [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações), **então** a operação é rejeitada.
 
 #### E1.7 — Solicitar ou cancelar a exclusão da conta
 
@@ -262,7 +262,7 @@ Como morador aprovado, quero escanear o QR da porta para entrar na quitanda com 
 
 #### E3.2 — Entrar pela porta já aberta
 
-Como morador aprovado, quero seguir para a compra com a porta aberta para usar o app ou o PDV sem escanear a porta. **FR-4.2.2.**
+Como morador aprovado, quero seguir para a compra com a porta aberta para usar o app ou o [PDV](https://en.wikipedia.org/wiki/Point_of_sale) sem escanear a porta. **FR-4.2.2.**
 
 - **Dada** uma conta aprovada no fluxo de entrada, **quando** seleciono **A porta está aberta**, **então** a API registra ou recupera uma visita da loja vinculada pela declaração e o app abre a compra sem solicitar abertura pelo QR, foto ou outra prova de presença.
 - **Dado** uma entrada sem leitura do QR, **quando** passo o primeiro produto no PDV, **então** a sessão física inicia; na finalização, informo meu CPF no totem para vincular o pedido à minha conta, independentemente dos dados pessoais retornados pelo Pix.
@@ -315,7 +315,7 @@ Como morador, quero receber a confirmação da minha compra física para consult
 
 Como morador autenticado, quero consultar meu saldo e minhas movimentações para acompanhar o crédito disponível. **CAR-01.**
 
-- **Dado** que a carteira foi carregada, **quando** abro a tela, **então** vejo o saldo em BRL e o extrato da minha própria conta, com data, valor e identificação de cada lançamento.
+- **Dado** que a carteira foi carregada, **quando** abro a tela, **então** vejo o saldo em [BRL](https://pt.wikipedia.org/wiki/Real_%28moeda_brasileira%29) e o extrato da minha própria conta, com data, valor e identificação de cada lançamento.
 - **Dado** que ainda não tenho movimentações ou que a consulta falhou, **quando** abro o extrato, **então** o app apresenta o estado correspondente e oferece nova tentativa na falha, sem apresentar saldo desconhecido como zero.
 - **Dado** que a V1 restringe recarga a moradores aprovados, **quando** um morador pendente consulta a carteira em um fluxo permitido, **então** vê a restrição da recarga.
 - **Dado** um saldo vinculado à minha loja, **quando** consulto o extrato, **então** vejo apenas meus lançamentos e as devoluções efetivadas como movimentos individuais. Uma compra em outra loja fica inelegível para uso desse saldo.
@@ -458,7 +458,7 @@ Como Equipe Pertin ou administrador do condomínio, quero ver um resumo da loja 
 
 Como administrador do condomínio autorizado, quero publicar a identidade e o conteúdo do meu condomínio para personalizar a experiência dos moradores. **FR-4.8.1.**
 
-- **Dado** um ambiente autorizado, **quando** edito visual, textos ou conteúdo no CMS, **então** o rascunho é preservado até a publicação.
+- **Dado** um ambiente autorizado, **quando** edito visual, textos ou conteúdo no [CMS](https://pt.wikipedia.org/wiki/Sistema_de_gerenciamento_de_conteúdo), **então** o rascunho é preservado até a publicação.
 - **Dado** uma publicação válida, **quando** o morador da loja abre o app, **então** as configurações publicadas são aplicadas à sua conta na base compartilhada.
 
 #### E9.3 — Gerenciar unidades

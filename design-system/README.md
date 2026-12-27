@@ -7,7 +7,7 @@ Esta é a documentação oficial do design system compartilhado pelo Android e p
 - [Guia Android](android.md) e [índice de componentes](components/README.md).
 - [Padrão de compra pelo app](patterns/compra.md): composição e estados do fluxo de compra.
 
-SVGs, fontes, CSS, bundles e previews usados em execução permanecem nas aplicações. O pacote Android de origem está registrado nesta [revisão histórica](https://github.com/victorers1/pertin-android/tree/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System). Seus recursos locais precisam ser atualizados explicitamente a partir das decisões oficiais; esta revisão documental não altera a UI em execução. As medidas Android exigem adaptação explícita para a web.
+[SVGs](https://pt.wikipedia.org/wiki/SVG), fontes, [CSS](https://pt.wikipedia.org/wiki/Cascading_Style_Sheets), bundles e previews usados em execução permanecem nas aplicações. O pacote Android de origem está registrado nesta [revisão histórica](https://github.com/victorers1/pertin-android/tree/d72194a90219550e5643733a90dbea4fdca5f1a8/Pertin%20-%20Design%20System). Seus recursos locais precisam ser atualizados explicitamente a partir das decisões oficiais; esta revisão documental não altera a [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador) em execução. As medidas Android exigem adaptação explícita para a web.
 
 Pertin é o design system do app Pertin — autoatendimento para quitandas e pontos de conveniência dentro do condomínio. Construído a partir do **brandbook Pertin** (cores, tipografia, voz e personalidade) sobre a base do Lumen: dimensões Android (dp, sp, 48dp de toque), cantos circulares e ícones arredondados.
 
@@ -34,7 +34,7 @@ A Pertin **não deve ser** distante, burocrática, excessivamente técnica, infa
 | Verde-lima | `#B8D427` | Acento pontual → `accent`, só no botão de destaque e no ícone do app. **Nunca como texto sobre bege.** |
 | Bege de apoio | `#F4F1E9` | Fundo de tela, áreas de respiro → `bg` |
 | Grafite de apoio | `#20251F` | Texto → `text`, snackbar → `inverse-surface` |
-| Cinza da porta | `#8C918A` | Exclusivo da porta na logo grafite. **Não usar na UI.** |
+| Cinza da porta | `#8C918A` | Exclusivo da porta na logo grafite. **Não usar na [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador).** |
 
 Neutros do brandbook completam o sistema: `#FBFAF6` (superfícies elevadas), `#EAE5D6` (tonal), `#E3DFD2` e `#DAD5C6` (linhas), `#4A574D` e `#5A675D` (textos de apoio), `#D9E4D2` e `#8FB08F` (texto sobre verde).
 
@@ -76,7 +76,7 @@ Tamanhos em **sp** — respeitam a escala de fonte do usuário; teste a 200%.
 | `headline-md` | Fredoka | 20 / 28 | 600 | Título de dialog |
 | `headline-sm` | Fredoka | 18 / 26 | 600 | App bar, título de card, categoria |
 | `body-lg` | Inter | 16 / 24 | 400 | Leitura, valor de input |
-| `body-md` | Inter | 14 / 20 | 400 | Texto padrão de UI |
+| `body-md` | Inter | 14 / 20 | 400 | Texto padrão de [UI](https://pt.wikipedia.org/wiki/Interface_do_utilizador) |
 | `body-sm` | Inter | 12 / 16 | 400 | Helper text, legendas |
 | `label-lg` | Inter | 14 / 20 | 600 | Botões, tabs |
 | `label-md` | Inter | 12 / 16 | 500 | Labels, chips, navigation bar |
@@ -152,7 +152,7 @@ Todo componente interativo implementa os mesmos estados:
 - **Contorno** (`outline`) — padrão, para estados normais.
 - **Preenchido** (`filled`) — estado ativo/selecionado (navigation bar, tabs, favorito), status em alerts e destaques.
 
-Duas categorias: **Geral** (40, com `help` para ajuda e FAQ) e **Compras** (24 — carrinho, cesta, sacola, loja, etiqueta, desconto, cupom, nota, código de barras, scan, QR, cartão, dinheiro, carteira, pacote, entrega, presente, fruta, laticínios, balança). Tamanhos `icon-sm` 16 · `icon-md` 20 · `icon-lg` 24. Ícones de ação pequenos lado a lado (ajuda, notificações no topo) usam todos `IconButton` `standard`, na mesma cor e tamanho. Cada SVG é um único path em `currentColor`: no Android importe como Vector Drawable e aplique `tint`. Arquivos em **Assets › Icons-Outline / Icons-Filled**; o componente `Icon` traz o mesmo conjunto.
+Duas categorias: **Geral** (40, com `help` para ajuda e [FAQ](https://pt.wikipedia.org/wiki/FAQ)) e **Compras** (24 — carrinho, cesta, sacola, loja, etiqueta, desconto, cupom, nota, código de barras, scan, [QR](https://pt.wikipedia.org/wiki/Código_QR), cartão, dinheiro, carteira, pacote, entrega, presente, fruta, laticínios, balança). Tamanhos `icon-sm` 16 · `icon-md` 20 · `icon-lg` 24. Ícones de ação pequenos lado a lado (ajuda, notificações no topo) usam todos `IconButton` `standard`, na mesma cor e tamanho. Cada [SVG](https://pt.wikipedia.org/wiki/SVG) é um único path em `currentColor`: no Android importe como Vector Drawable e aplique `tint`. Arquivos em **Assets › Icons-Outline / Icons-Filled**; o componente `Icon` traz o mesmo conjunto.
 
 ## Logo
 Os arquivos do brandbook estão em **Assets › Logos**: logo positiva (verde, porta lima, sobre bege), símbolo positivo e símbolo negativo (branco, porta lima, sobre Verde Pertin). O ícone do app é o símbolo negativo sobre Verde Pertin, com cantos circulares.

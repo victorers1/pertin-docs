@@ -7,7 +7,7 @@ Este documento detalha AD-7, AD-8 e a visita de [Contratos de integração da V1
 ## Regras comuns
 
 - Prefixo `/app/api/v1/resident`, com `Authorization: Bearer` de um morador aprovado. Conta e loja vêm da sessão, nunca do corpo.
-- Valores em centavos, como inteiros. Instantes em UTC (ISO 8601).
+- Valores em centavos, como inteiros. Instantes em [UTC](https://pt.wikipedia.org/wiki/Tempo_Universal_Coordenado) ([ISO 8601](https://pt.wikipedia.org/wiki/ISO_8601)).
 - `Idempotency-Key` obrigatória onde indicada. A mesma chave com o mesmo corpo devolve a mesma resposta. A mesma chave com outro corpo é recusada.
 - Erros no formato atual, `{"error": {"code": "..."}}`. O app decide pelo `code`, por isso os códigos abaixo são estáveis.
 - Um pedido de outra conta responde 404.
@@ -31,7 +31,7 @@ A visita vale 30 minutos a partir do registro no servidor. Depois disso, criar o
 
 ### Produto
 
-O app envia EAN-13 ou EAN-8. Um código UPC-A chega como EAN-13, com zero à esquerda. A busca usa `products.barcode` e considera só o que está à venda na loja da conta.
+O app envia [EAN-13](https://pt.wikipedia.org/wiki/EAN-13) ou EAN-8. Um código [UPC-A](https://en.wikipedia.org/wiki/Universal_Product_Code) chega como EAN-13, com zero à esquerda. A busca usa `products.barcode` e considera só o que está à venda na loja da conta.
 
 Um código sem produto responde 404 com `PRODUCT_NOT_FOUND`. O código próprio é necessário porque uma rota inexistente já responde 404 `NOT_FOUND`, e o app não pode tratar uma falha de publicação como produto desconhecido.
 
