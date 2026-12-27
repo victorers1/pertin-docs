@@ -92,9 +92,13 @@ O rascunho fica no aparelho por conta e visita. Ele expira após 15 minutos em s
 - **Histórico:** incluir `paymentMethod` em `GET /resident/purchases` quando houver mais de uma forma de pagamento.
 - **OpenAPI:** publicar as operações. O Android então passa a gerá-las por `openapi/generate.mjs` e remove a propriedade `pertin.checkout.api`.
 
-## Decisão de produto em aberto
+## Venda com estoque registrado em zero
 
-O que fazer quando o estoque registrado é zero e o morador está com o produto na mão? A recomendação é **não bloquear a venda**: manter o saldo de estoque em zero e registrar a divergência para o administrador. Bloquear impediria pagar por um item que a pessoa já pegou.
+**Decisão de Victor em 27/12/2026: vender.** Se o estoque registrado for zero ou menor que a quantidade do pedido e o morador estiver com o produto na mão, a compra segue normalmente.
+
+- A leitura do produto, a criação do pedido e o pagamento não são recusados por falta de estoque.
+- O pagamento reduz o estoque registrado até zero, sem ficar negativo.
+- O backend registra a quantidade vendida além do estoque como divergência, para o administrador conferir a contagem.
 
 ## Pix, em outra entrega
 
