@@ -7,7 +7,7 @@ Revisão de 2026-12-12: os ADRs aceitos do [backend a32684d](https://github.com/
 | Área | Direção técnica | Decisões em aberto |
 | --- | --- | --- |
 | Android | Kotlin e Jetpack Compose, com Clean Architecture, MVVM e portas e adaptadores. Uma base Android para cliente, backoffice Android e PDV; a diferenciação usa flavors quando essas variantes forem implementadas. A interface atual é a do cliente. | Configuração dos futuros flavors e integrações por produto. |
-| Web e backoffice | React, TypeScript e Redux Toolkit. | Framework web e estratégia de renderização. |
+| Web e backoffice | React, TypeScript, Redux Toolkit e React Router em modo framework como SPA, publicada como arquivos estáticos. | Serviço de hospedagem dos arquivos e encaminhamento de `/app/api`. |
 | Backend | Monólito modular TypeScript com Fastify, Zod e `fastify-type-provider-zod` no HTTP; Drizzle ORM e mysql2 na persistência. Módulos hexagonais e composição manual de dependências. | Contratos das integrações externas ainda não homologadas. |
 | API | REST compartilhada por Android e web. O checkout existente usa `API_PREFIX=/app/api` e acrescenta `/v1`; saúde e prontidão ficam fora da versão. | Implementação do anúncio de capacidades e das transições previstas pela política de compatibilidade. |
 | Persistência | MySQL 8.4, transações ACID, migrações SQL geradas por drizzle-kit e aplicadas pelo migrator Drizzle. Isolamento por autorização, filtros por loja, FKs compostas, privilégios mínimos e testes. | Dimensionamento, mecanismo gerenciado e preparação dos ambientes de produção. |

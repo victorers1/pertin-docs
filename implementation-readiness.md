@@ -10,7 +10,7 @@ scope: "Planejamento integrado da V1: morador, PDV, backoffice e backend"
 
 # Prontidão de implementação do Pertin
 
-**Veredito da auditoria integrada da V1 — FAIL.** RDY-01 a RDY-05 foram reconciliados documentalmente. RDY-06 a RDY-11 permanecem abertos. A atualização visual está incorporada. A implementação integrada ainda depende de decisões funcionais, contratos de integração e critérios de aceite.
+**Veredito da auditoria integrada da V1 — FAIL.** RDY-01 a RDY-05 foram reconciliados documentalmente. RDY-09 foi definido em 19/12, e a parte de framework web da RDY-11, em 27/12. O restante de RDY-06 e RDY-11 e RDY-07, RDY-08 e RDY-10 permanecem abertos. A atualização visual está incorporada. A implementação integrada ainda depende de decisões funcionais, contratos de integração e critérios de aceite.
 
 Esta auditoria entrega o diagnóstico de prontidão. Preserva requisitos, histórias, decisões e status existentes. O acompanhamento de sprint permanece sem geração.
 
@@ -159,9 +159,11 @@ O [RNF-06](prds/prd-Pertin-2026-10-28/prd.md), linha 523, exige painel de saúde
 
 ### RDY-11 — O sequenciamento e a preparação das plataformas precisam ser explicitados
 
-**Evidências.** [E2.4](epics.md), linha 245, depende de saldo e histórico, detalhados depois em E5.1 e E7.1. [E6.3](epics.md), linha 368, verifica histórico completo, cuja história E7.1 vem depois. A [sequência proposta](epics.md), linha 152, prioriza E1.4/E1.6/E3.1, sem ordenar todas essas dependências. A [stack](architecture/architecture-Pertin-2026-11-28/stack-tecnica.md), linha 8, ainda deixa framework/renderização web em aberto.
+**Evidências.** [E2.4](epics.md), linha 245, depende de saldo e histórico, detalhados depois em E5.1 e E7.1. [E6.3](epics.md), linha 368, verifica histórico completo, cuja história E7.1 vem depois. A [sequência proposta](epics.md), linha 152, prioriza E1.4/E1.6/E3.1, sem ordenar todas essas dependências. A [stack](architecture/architecture-Pertin-2026-11-28/stack-tecnica.md), na data da auditoria, ainda deixava framework/renderização web em aberto.
 
-**Encaminhamento.** Ordenar histórias por dependências reais ou ajustar suas fronteiras de aceite, preservando os identificadores. Definir o alvo web antes da primeira história que dependa dele. Registrar quais entregas são de Android, backend, backoffice e PDV e quais dependem de homologação. A ordem atual dos títulos não deve ser interpretada como uma sequência automaticamente executável. `bmad-architecture` e `bmad-create-epics-and-stories`.
+**Decisão de 2026-12-27.** O backoffice usa React Router em modo framework como SPA. [Registro](platforms/backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md). O sequenciamento das histórias continua pendente.
+
+**Encaminhamento.** Ordenar histórias por dependências reais ou ajustar suas fronteiras de aceite, preservando os identificadores. Registrar quais entregas são de Android, backend, backoffice e PDV e quais dependem de homologação. A ordem atual dos títulos não deve ser interpretada como uma sequência automaticamente executável. `bmad-architecture` e `bmad-create-epics-and-stories`.
 
 ## Matriz dos fluxos do Claude
 

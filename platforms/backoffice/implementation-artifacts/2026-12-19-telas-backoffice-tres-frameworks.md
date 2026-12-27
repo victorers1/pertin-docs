@@ -36,7 +36,7 @@ Ajustes próprios da implementação, a confirmar com o design:
 - Uma só foto no login das duas contas; o desenho tem uma por tipo de conta.
 - O botão "Entrar" fica desabilitado até a página hidratar, para não perder o que foi digitado em PoCs com SSR.
 
-Ficaram fora por não terem desenho: contas da Equipe Pertin em "Usuários" e a tela de criar senha pelo convite (itens da [BO-02](../../../epics.md#pocs-do-backoffice) e da [lista de ajustes ao design](2026-12-19-decisoes-acesso-contas.md#ajustes-pedidos-ao-design-bo-02)).
+Ficaram fora por não terem desenho: contas da Equipe Pertin em "Usuários" e a tela de criar senha pelo convite (itens da [BO-02](../../../epics.md#tarefas-do-backoffice) e da [lista de ajustes ao design](2026-12-19-decisoes-acesso-contas.md#ajustes-pedidos-ao-design-bo-02)).
 
 ## Como cada framework foi usado
 

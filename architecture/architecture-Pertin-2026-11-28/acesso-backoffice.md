@@ -42,4 +42,6 @@
 
 ## Dependências no backend (somente referência)
 
-Em `openapi/v1.json` (revisão `a32684d`), o backoffice cria contas de equipe com senha temporária exibida uma única vez, emite nova senha temporária e não tem convite nem redefinição por e-mail para a equipe. O backend também não tem exclusão nem reativação de moradores pela equipe. O backend também não guarda a origem da exclusão. Essas necessidades estão registradas em [necessidades de integração](../../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md#necessidades-de-integração-com-o-backend) e dependem do responsável pelo backend.
+Desde 22/12 o backend atende a essas necessidades ([guia de integração](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md)); falta o provedor de e-mail. O registro abaixo é histórico.
+
+Em `openapi/v1.json` (revisão `a32684d`), o backoffice criava contas de equipe com senha temporária exibida uma única vez, emitia nova senha temporária e não tinha convite nem redefinição por e-mail para a equipe. O backend também não tinha exclusão nem reativação de moradores pela equipe. O backend também não guardava a origem da exclusão. Essas necessidades estão registradas em [necessidades de integração](../../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md#necessidades-de-integração-com-o-backend) e dependem do responsável pelo backend.

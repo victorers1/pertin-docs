@@ -22,5 +22,6 @@ Complementos web e registros em [backoffice](backoffice/README.md), com os regis
 - **BO-03 (19/12):** [telas nas três provas de conceito](backoffice/implementation-artifacts/2026-12-19-telas-backoffice-tres-frameworks.md).
 - **BO-04 (19/12):** [integração das três provas com o backend](backoffice/implementation-artifacts/2026-12-19-integracao-backend-pocs.md).
 - **BO-02 (19/12):** [decisões de acesso e contas](backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md), com o perfil padrão do administrador do condomínio e os ajustes pedidos ao design.
+- **BO-05 (27/12):** [React Router como projeto definitivo](backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md).
 
 A UX Android é referência de produto, mas não define a UX web.
