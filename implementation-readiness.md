@@ -12,6 +12,8 @@ scope: "Planejamento integrado da V1: morador, PDV, backoffice e backend"
 
 **Veredito da auditoria integrada da V1 — FAIL.** RDY-01 a RDY-05 foram reconciliados documentalmente. RDY-09 foi definido em 19/12, e a parte de framework web da RDY-11, em 27/12. O restante de RDY-06 e RDY-11 e RDY-07, RDY-08 e RDY-10 permanecem abertos. A atualização visual está incorporada. A implementação integrada ainda depende de decisões funcionais, contratos de integração e critérios de aceite.
 
+> **Como ler este relatório.** A auditoria é de 12/12/2026. As contagens (34 histórias e 37 requisitos FR) e os números de linha citados se referem aos arquivos daquela data. Em 27/12/2026 são 36 histórias e 39 requisitos FR. O estado atual está em [andamento das tasks](epics.md#andamento-das-tasks).
+
 Esta auditoria entrega o diagnóstico de prontidão. Preserva requisitos, histórias, decisões e status existentes. O acompanhamento de sprint permanece sem geração.
 
 ## Decisões confirmadas — 2026-12-13

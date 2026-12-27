@@ -2,7 +2,7 @@
 title: "Adendo: PRD Pertin"
 status: draft
 created: 2026-10-28
-updated: 2026-12-13
+updated: 2026-12-27
 ---
 
 ## Entradas confirmadas do produto
@@ -14,7 +14,7 @@ updated: 2026-12-13
 - O Ponto de Venda existente escaneia produtos e a maquineta acoplada processa o pagamento por Pix.
 - O app Android apresenta o histórico de compras do morador.
 - A V1 também oferece compra virtual pelo app durante a visita à quitanda, com leitura de produtos e pagamento por saldo ou Pix. O [PRD final](prd.md) prevalece em caso de divergência.
-- Operadores comparam manualmente registros de compras e imagens das câmeras ao investigar suspeitas de furto.
+- Administradores do condomínio comparam manualmente registros de compras e imagens das câmeras ao investigar suspeitas de furto.
 - O morador pode sugerir novos produtos ou informar produtos em falta na loja associada à sua conta.
 
 ## Funcionalidades futuras
@@ -25,9 +25,9 @@ Funcionalidades de interação social entre moradores serão avaliadas em uma ve
 
 - Uma sugestão pode conter nome, marca, apresentação, categoria e comentário opcional.
 - Um aviso de falta deve se referir ao produto conhecido ou permitir descrição livre quando não houver correspondência exata.
-- O operador recebe os dados agrupados por loja e pode atualizar status ou registrar ação manual.
+- O administrador do condomínio recebe os dados agrupados por loja e pode atualizar status ou registrar ação manual.
 - O relatório não deve afirmar automaticamente que o produto está ou não está disponível.
-- Um aviso não altera o catálogo nem estoque sem uma ação explícita do operador.
+- Um aviso não altera o catálogo nem estoque sem uma ação explícita de uma conta autorizada.
 - A V1 não inclui votação pública nem ranking de sugestões entre moradores.
 
 ## Detalhes técnicos e decisões em aberto
@@ -37,7 +37,6 @@ Funcionalidades de interação social entre moradores serão avaliadas em uma ve
 - QR de entrada fixo, impresso na frente da porta, sem prova de presença. Falta identificar o equipamento instalado que recebe o comando de destravar e sua interface de integração.
 - Selecionar o provedor de Pix e cartão de menor custo efetivo entre os que suportam recargas e cartões salvos.
 - Mapear os estados e eventos do provedor escolhido ao contrato interno de pagamentos e homologar criação, consulta, confirmação, conciliação e devolução. O contrato do totem separa o CPF informado, o pedido e a tentativa Pix. [Integrações V1](../../architecture/architecture-Pertin-2026-11-28/integracoes-v1.md)
-- Modelo de perfis para administradores, supervisores e revisores do operador.
 - Classificação e retenção de imagens e históricos de compras.
 
 ## Identificação da compra pelo CPF informado no totem
@@ -62,7 +61,7 @@ Riscos que precisam ser decididos:
 - Comportamento para Pix recusado, cancelado, expirado ou incompleto.
 - Tratamento de falha de rede entre app, Ponto de Venda, maquineta e serviço.
 - Proteção contra duplicidade, cobrança, reprocessamento ou transações simultâneas em equipamentos próximos.
-- Correção manual pelo operador de uma transação não atribuída.
+- Correção manual, por uma conta autorizada, de uma transação não atribuída.
 
 Alternativas rejeitadas:
 
@@ -85,17 +84,16 @@ Alternativas rejeitadas:
 ## White-label e CMS
 
 - A plataforma vende o mesmo app Android como uma solução white-label para clientes e condomínios diferentes.
-- Cada cliente é representado por um Tenant com identidade visual, usuários, loja, catálogo e conteúdo próprios.
+- Cada cliente é representado por um condomínio com identidade visual, usuários, loja, catálogo e conteúdo próprios.
 - O CMS controla cores, logotipo, imagens, textos, catálogo, nomes de produtos, preços e perguntas frequentes.
-- Publicações são separadas por Tenant; uma alteração não é propagada para outros clientes sem ação explícita.
-- Administradores só podem visualizar, editar ou publicar recursos dentro dos Tenants autorizados.
+- Publicações são separadas por condomínio; uma alteração não é propagada para outros clientes sem ação explícita.
+- O administrador do condomínio só pode visualizar, editar ou publicar recursos da própria unidade, conforme suas permissões.
 - O conteúdo usa estados de rascunho, publicado e desativado, com histórico de versões.
 - Customizações exclusivas de fluxo não serão implementadas por versões separadas na V1.
 
 Decisões em aberto:
 
-- Quem administra globalmente os Tenants: Pertin, operador ou ambos.
 - Quais perfis podem alterar visual, catálogo, preço e FAQ.
 - Se exigirá aprovação em dois níveis para publicar preços ou identidade visual.
-- Limites de arquivos, imagens, textos, versões e tamanho por Tenant.
+- Limites de arquivos, imagens, textos, versões e tamanho por condomínio.
 - Estratégia de pré-visualização antes da publicação.
