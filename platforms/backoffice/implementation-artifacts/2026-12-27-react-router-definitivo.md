@@ -12,7 +12,7 @@ O responsável pelo produto escolheu, em 27/12, **React Router em modo framework
 
 ## Entrega
 
-[PR 2 do backoffice](https://github.com/victorers1/pertin-backoffice/pull/2), revisão [`4994fa7`](https://github.com/victorers1/pertin-backoffice/tree/4994fa7f9b6957aac4a0e5709826290c6beed787), em revisão:
+[PR 2 do backoffice](https://github.com/victorers1/pertin-backoffice/pull/2), mesclado em 27/12 na revisão [`4a4f2d3`](https://github.com/victorers1/pertin-backoffice/tree/4a4f2d3a8691bbf6a0fdc4d49e2a487fcf2b4525):
 
 - A prova de conceito em React Router passa a ser o projeto (`app/`), com os pacotes em `packages/`. TanStack Start e Next.js saem do repositório.
 - O app usa a porta 5173, a mesma que o `.env.example` da pertin-backend libera em `CORS_ORIGINS` e `BACKOFFICE_URL`.
@@ -30,6 +30,6 @@ A [BO-04](2026-12-19-integracao-backend-pocs.md) listava necessidades do backend
 
 - **Foto do produto:** o backend guarda só a chave da imagem e não recebe o arquivo. A foto continua simulada no navegador.
 - **E-mail:** convites e redefinições só aparecem no log do backend até a escolha do provedor.
-- **Hospedagem:** servir `index.html` para as rotas da SPA e encaminhar `/app/api` ao backend na mesma origem. O encaminhamento atual existe só no desenvolvimento. O serviço do Google Cloud ainda não foi escolhido.
+- **Hospedagem:** servir `index.html` para as rotas da SPA e encaminhar `/app/api` ao backend na mesma origem. O encaminhamento atual existe só no desenvolvimento. Por enquanto, o destino é o servidor próprio que o desenvolvedor do backend prepara.
 - **Telas sem desenho:** compras por loja, relatos, FAQ, incidentes, identidade do condomínio e auditoria.
 - **Confirmação do produto:** o papel de desenvolvedor somente leitura e o perfil padrão do administrador do condomínio, implementados no [ADR 0009](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0009-contas-backoffice-portais-desenvolvedor.md).
