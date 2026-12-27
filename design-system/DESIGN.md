@@ -78,6 +78,22 @@ Exporte vetores para ícones e marcas. Dimensione e comprima imagens raster para
 
 O handoff do Claude usa 390 × 844 como tamanho de referência. Em Compose, o conteúdo deve adaptar-se à largura útil do contêiner. A base do sistema usa margens de 16 dp abaixo de 600 dp, 24 dp a partir de 600 dp e prevê barra lateral e colunas a partir de 840 dp. Mantenha formulários e textos corridos com largura de leitura limitada, cerca de 640 dp. O app deve adaptar todas as telas a smartphones e tablets de qualquer tamanho e a dispositivos dobráveis. A distribuição de cada fluxo em janelas redimensionadas e com dobradiça separadora deve ser validada na implementação. [Guia do sistema](README.md)
 
+### Adaptação à janela
+
+Decida pela janela disponível, nunca pelo tipo de aparelho: em tela dividida, um tablet pode ter a largura de um celular.
+
+| Janela | Navegação | Conteúdo |
+| --- | --- | --- |
+| Largura abaixo de 600 dp | Barra inferior | Uma coluna |
+| Largura a partir de 600 dp e altura abaixo de 480 dp (celular deitado) | Trilho lateral só com ícones | Foto ao lado do formulário na entrada; ilustração ao lado do texto no tutorial |
+| Largura a partir de 600 dp e altura a partir de 480 dp | Barra lateral com rótulos | Home em duas colunas quando houver 680 dp livres |
+
+- Formulários, listas e textos ficam em até 640 dp. Home, catálogo e categoria chegam a 1100 dp e ganham colunas.
+- Dobradiça separadora na vertical (livro): menu de um lado e conteúdo do outro. Na câmera de compras, câmera de um lado e pedido do outro. Nas telas sem menu, o lado livre mostra a foto ou a marca, sem função.
+- Dobradiça separadora na horizontal (mesa): conteúdo e ações embaixo; câmera, foto ou marca em cima.
+- Nenhum texto ou controle cruza uma dobradiça separadora.
+- Com letra ampliada, pares de rótulo e valor passam para linhas diferentes em vez de quebrar palavras.
+
 ### Barras do sistema Android
 
 Adaptação aprovada em 2026-12-13: a status bar permanece transparente. Reserve os insets reais de `safeDrawing` para logos, textos e controles e acrescente 16 dp (`space-4`) de respiro superior ao conteúdo, sem fixar uma altura de status bar. Preserve a proteção inferior para gestos, navegação por três botões e teclado; não duplique insets já consumidos pelo contêiner.
