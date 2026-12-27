@@ -59,7 +59,7 @@ Esta é a política de evolução aprovada. O backend inspecionado registra `/v1
 
 ## Hospedagem de produção
 
-- A hospedagem de produção é o Google Cloud (Cloud Run e Cloud SQL para MySQL, São Paulo), decidida em 2026-12-21. A adoção de MySQL substitui a premissa do PostgreSQL do registro anterior, e a proposta AWS do ADR 0006 do backend não foi adotada. A decisão não comprova implantação. Consulte o [registro de hospedagem](hospedagem.md) antes de preparar os ambientes.
+- A hospedagem de produção é o Google Cloud (Cloud Run e Cloud SQL para MySQL, São Paulo), decidida em 2026-12-21. A adoção de MySQL substitui a premissa do PostgreSQL do registro anterior, e a proposta AWS do ADR 0006 do backend não foi adotada. A decisão não comprova implantação. Consulte o [registro de hospedagem](hospedagem.md) antes de preparar os ambientes. Em 27/12, o responsável pelo produto adiou essa contratação: enquanto não houver clientes, o Pertin usa um servidor próprio, preparado pelo desenvolvedor do backend.
 
 ## Ambientes e dados de homologação
 

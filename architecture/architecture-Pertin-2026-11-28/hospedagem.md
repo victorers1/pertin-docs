@@ -2,11 +2,13 @@
 
 Revisão de 2026-12-21. A [stack adotada](stack-tecnica.md) é Fastify/Drizzle/MySQL. A hospedagem de produção está **decidida: Google Cloud**. Esta decisão não comprova infraestrutura implantada: nenhum recurso foi provisionado e o backend ainda não tem pipeline de deploy.
 
+**Atualização de 2026-12-27.** Enquanto não houver clientes, o Pertin usa um **servidor próprio**, preparado pelo desenvolvedor do backend, em vez de hospedagem de terceiros. O Google Cloud fica adiado e continua como referência para quando houver clientes. O domínio também está com o desenvolvedor do backend. As características do servidor ainda não foram informadas; os requisitos abaixo que não dependem do provedor continuam valendo.
+
 ## Decisão
 
 | Registro | Situação |
 | --- | --- |
-| **Google Cloud: Cloud Run e Cloud SQL para MySQL, São Paulo** | **Decisão vigente**, confirmada pelo responsável pelo produto em 2026-12-21. Retoma a escolha aprovada no planejamento de 2026-11-28, trocando o banco: a premissa de PostgreSQL foi substituída pelos ADRs aceitos de MySQL, e o Cloud SQL passa a ser o do MySQL. O registro histórico está no [log de decisões](.memlog.md). |
+| **Google Cloud: Cloud Run e Cloud SQL para MySQL, São Paulo** | **Adiada em 2026-12-27**, enquanto não houver clientes. Decisão confirmada pelo responsável pelo produto em 2026-12-21. Retoma a escolha aprovada no planejamento de 2026-11-28, trocando o banco: a premissa de PostgreSQL foi substituída pelos ADRs aceitos de MySQL, e o Cloud SQL passa a ser o do MySQL. O registro histórico está no [log de decisões](.memlog.md). |
 | AWS ECS Fargate e Aurora/RDS MySQL, São Paulo | **Não adotada.** Era a proposta do [ADR 0006 do backend](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0006-aws.md), sem infraestrutura implementada. O backend o marcou como superado pelo [ADR 0008](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0008-google-cloud.md). |
 | Recursos verificados no repositório | Dockerfile Node 24, ambiente local MySQL 8.4 e suporte à configuração de CA do banco. Esses recursos não equivalem a provisionamento, pipeline de deploy ou conta de nuvem. |
 
@@ -26,7 +28,7 @@ O backend é mantido por outro desenvolvedor e não é alterado por esta documen
 - O CI produz um plano de mudanças por ambiente; a etapa de aplicação usa o plano revisado. Este é um requisito de implantação, sem comprovação de pipeline implementado nesta revisão.
 - Backups automáticos, recuperação para um ponto no tempo e restauração testada são requisitos de produção. Retenção, RTO, RPO e configuração de disponibilidade precisam ser definidos antes da operação. Após restauração, concilie o Pix do período afetado antes de criar novas cobranças.
 - O [monitoramento externo e a página de status](monitoramento.md) permanecem requisitos operacionais. Endereços, canais, limiares e configuração dependem da preparação de produção.
-- O backoffice é uma SPA em React Router, publicada como arquivos estáticos (decisão de 2026-12-27). A hospedagem precisa responder `index.html` para as rotas da SPA e encaminhar `/app/api` ao backend na mesma origem. O serviço do Google Cloud para isso ainda não foi escolhido.
+- O backoffice é uma SPA em React Router, publicada como arquivos estáticos (decisão de 2026-12-27). A hospedagem precisa responder `index.html` para as rotas da SPA e encaminhar `/app/api` ao backend na mesma origem. No servidor próprio, um proxy reverso pode cumprir os dois papéis.
 
 ## Detalhamento necessário antes do provisionamento
 
