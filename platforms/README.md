@@ -10,6 +10,7 @@ Registros em [android/implementation-artifacts](android/implementation-artifacts
 
 - **Design system (DS-09 a DS-11 e componentes do handoff, 13/12):** [barras do sistema](android/implementation-artifacts/2026-12-13-barras-do-sistema.md), [bottom sheets](android/implementation-artifacts/2026-12-13-bottom-sheets.md), [margens dos avisos](android/implementation-artifacts/2026-12-13-margens-avisos.md) e [componentes do handoff](android/implementation-artifacts/2026-12-13-componentes-handoff.md).
 - **Integração com o backend (15/12):** [telas do morador e a API](android/implementation-artifacts/2026-12-15-integracao-backend.md).
+- **Telas restantes (27/12):** [levantamento, integração e necessidades para o backend](android/implementation-artifacts/2026-12-27-telas-restantes.md).
 - **Testes:** [resumo dos testes do showcase](android/implementation-artifacts/tests/test-summary.md).
 
 Os registros de 12/12 foram migrados do app e preservam seu contexto histórico, sem representar nova validação. As notas antigas de denúncias e de cartão no MVP 2 foram removidas e ficam no histórico git.
