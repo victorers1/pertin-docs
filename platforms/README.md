@@ -2,6 +2,8 @@
 
 Consulte a [lista única de andamento das tasks](../andamento.md) para acompanhar histórias, entregas de apoio e pendências de Android e backoffice.
 
+Um registro novo não precisa entrar nas listas abaixo: basta criá-lo na pasta da plataforma e ligá-lo no item da tarefa em `andamento.md`. As listas ficam como índice dos registros até 27/12.
+
 Todo complemento de planejamento, história, sprint e evidência documental BMAD fica neste repositório, separado por plataforma. Código, testes executáveis, capturas, binários e relatórios gerados permanecem nas aplicações.
 
 ## Android

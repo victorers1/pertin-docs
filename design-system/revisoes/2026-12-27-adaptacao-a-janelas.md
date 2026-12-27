@@ -1,0 +1,3 @@
+# 2026-12-27 — Adaptação a janelas e dobráveis
+
+A pedido do Victor, todas as telas do app foram conferidas em celulares, tablets e dobráveis. As regras que faltavam entraram em [Adaptação à janela](../DESIGN.md#adaptação-à-janela): trilho lateral com ícones no celular deitado, larguras máximas de 640 dp e 1100 dp e uso dos dois lados da dobradiça. O [BottomSheet](../components/BottomSheet/README.md) passa a abrir inteiro e a ficar de um lado só da dobradiça, e o [Dialog](../components/Dialog/README.md) vira BottomSheet quando há dobradiça separadora. O design de referência só traz 390 × 844; o trilho, as larguras e o painel com a marca são propostas da implementação e precisam da revisão do designer.
