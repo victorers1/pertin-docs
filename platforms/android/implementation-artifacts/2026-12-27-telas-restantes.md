@@ -1,7 +1,7 @@
 # Telas que faltavam no app do morador — Android
 
 - **Data:** 27/12/2026
-- **Tarefa:** INT-02 ([andamento](../../../epics.md#andamento-das-tasks))
+- **Tarefa:** INT-02 ([andamento](../../../andamento.md))
 - **Código:** [pertin-android#3](https://github.com/victorers1/pertin-android/pull/3)
 - **Contrato:** `pertin-backend/openapi/v1.json` na revisão `0fc13c9`, fixada pelo gerador `openapi/generate.mjs`
 - **Design:** protótipos em `pertin-design/telas/`

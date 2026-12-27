@@ -1,6 +1,6 @@
 # Contratos de integração da V1
 
-Este contrato descreve o comportamento que Android, PDV, backoffice e API devem compartilhar no piloto. A implementação usa as fronteiras de AD-1 a AD-4 e as regras financeiras de AD-7 e AD-8. As entregas de bancada e homologação definem os detalhes específicos do equipamento e do provedor. [Arquitetura central](ARCHITECTURE-SPINE.md) · [RDY-06](../../implementation-readiness.md#rdy-06--contratos-de-integração-e-homologação)
+Este contrato descreve o comportamento que Android, PDV, backoffice e API devem compartilhar no piloto. A implementação usa as fronteiras de AD-1 a AD-4 e as regras financeiras de AD-7 e AD-8. As entregas de bancada e homologação definem os detalhes específicos do equipamento e do provedor. [Arquitetura central](ARCHITECTURE-SPINE.md) · [RDY-06](../../decisoes.md#rdy-06--contratos-de-integração-e-homologação)
 
 ## QR, controladora e visita
 
@@ -26,7 +26,7 @@ O botão físico libera a saída localmente, inclusive com API ou conectividade 
 
 O backend registra a tentativa associada ao pedido antes de solicitar cobrança. O adaptador da maquineta precisa vincular a cobrança a essa tentativa por referência estável, consultar o resultado após perda de resposta e recuperar uma confirmação verificável. O Pix fica na maquineta instalada quando ela atender ao contrato. Comandos repetidos com o mesmo identificador recuperam a tentativa anterior. Uma nova cobrança exige resultado definitivo da anterior, conforme AD-7. Se o terminal não conseguir vincular cobrança e pedido, a integração do terminal permanece pendente de homologação.
 
-O CPF informado **no totem** é usado pelo backend para identificar a conta da loja. A referência da transação do terminal ou do provedor é usada para confirmar o pagamento do pedido. A associação a uma visita exige referência verificável àquela visita. Uma compra paga sem identificação segura mantém o estado pago, segue para revisão autorizada e fica fora do histórico individual até a atribuição. O comprovante fica visível em **No totem** depois do vínculo com a conta. [Identificação aprovada](../../prds/prd-Pertin-2026-10-28/addendum.md#identificação-da-compra-pelo-cpf-informado-no-totem)
+O CPF informado **no totem** é usado pelo backend para identificar a conta da loja. A referência da transação do terminal ou do provedor é usada para confirmar o pagamento do pedido. A associação a uma visita exige referência verificável àquela visita. Uma compra paga sem identificação segura mantém o estado pago, segue para revisão autorizada e fica fora do histórico individual até a atribuição. O comprovante fica visível em **No totem** depois do vínculo com a conta. [Identificação aprovada](../../historico/2026-10-28-adendo-prd.md#identificação-da-compra-pelo-cpf-informado-no-totem)
 
 ## Pagamentos, recargas e devoluções
 

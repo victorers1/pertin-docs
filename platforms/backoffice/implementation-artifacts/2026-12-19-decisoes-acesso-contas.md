@@ -30,14 +30,7 @@ Estas premissas foram deduzidas do design e não foram ditas explicitamente. Cor
 
 ## Perfil padrão do administrador do condomínio (design)
 
-| Módulo | Administrador do condomínio | Equipe Pertin |
-| --- | --- | --- |
-| Início | Só a própria unidade, com filtro apenas de período. | Todas as unidades, com filtro de condomínios e período. |
-| Moradores | Listar, cadastrar (já aprovado), editar, aprovar, recusar, excluir e reativar. | Tudo isso, mais trocar o condomínio de um morador. |
-| Estoque | Consultar e **solicitar** produto ou reposição. | Cadastrar, editar e repor. |
-| Sugestões | Só consulta. | Ver pedido, adicionar ao estoque e dar destino. |
-| Unidades | Não vê. | Gerencia. |
-| Contas (Administradores do condomínio e contas da Equipe Pertin) | Não vê. | Gerencia. |
+O quadro está em [acesso ao backoffice](../../../architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md#perfil-padrão-do-administrador-do-condomínio).
 
 ## Ajustes pedidos ao design (BO-02)
 

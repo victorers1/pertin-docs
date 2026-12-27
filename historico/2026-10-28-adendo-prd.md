@@ -1,19 +1,23 @@
 ---
 title: "Adendo: PRD Pertin"
-status: draft
+status: archived
 created: 2026-10-28
 updated: 2026-12-27
 ---
 
+# Adendo do PRD
+
+> Registro histórico, arquivado em 27/12/2026. As regras vigentes estão no [PRD](../prds/prd-Pertin-2026-10-28/prd.md), e as questões em aberto, em [decisões](../decisoes.md).
+
 ## Entradas confirmadas do produto
 
 - Catálogo, preços e informações de estoque são informativos fora do mercado, sem compra remota nem reserva. A exibição de disponibilidade, falta, quantidade e nível de estoque foi autorizada em 2026-12-13 (RDY-02).
-- A arquitetura adotada é a base já implementada no backend: monólito modular TypeScript, Fastify/Zod, Drizzle/mysql2 e MySQL, conforme o [PRD](prd.md#base-técnica-adotada-e-estado-da-implementação).
+- A arquitetura adotada é a base já implementada no backend: monólito modular TypeScript, Fastify/Zod, Drizzle/mysql2 e MySQL, conforme o [PRD](../prds/prd-Pertin-2026-10-28/prd.md#base-técnica-adotada-e-estado-da-implementação).
 - O morador é criado já associado ao condomínio e à loja correspondente, sem seleção manual na consulta inicial.
 - O morador escaneia os produtos em um Ponto de Venda físico já instalado.
 - O Ponto de Venda existente escaneia produtos e a maquineta acoplada processa o pagamento por Pix.
 - O app Android apresenta o histórico de compras do morador.
-- A V1 também oferece compra virtual pelo app durante a visita à quitanda, com leitura de produtos e pagamento por saldo ou Pix. O [PRD final](prd.md) prevalece em caso de divergência.
+- A V1 também oferece compra virtual pelo app durante a visita à quitanda, com leitura de produtos e pagamento por saldo ou Pix. O [PRD final](../prds/prd-Pertin-2026-10-28/prd.md) prevalece em caso de divergência.
 - Administradores do condomínio comparam manualmente registros de compras e imagens das câmeras ao investigar suspeitas de furto.
 - O morador pode sugerir novos produtos ou informar produtos em falta na loja associada à sua conta.
 
@@ -36,7 +40,7 @@ Funcionalidades de interação social entre moradores serão avaliadas em uma ve
 - Fornecedor da câmera e API usada apenas para investigação humana de incidentes.
 - QR de entrada fixo, impresso na frente da porta, sem prova de presença. Falta identificar o equipamento instalado que recebe o comando de destravar e sua interface de integração.
 - Selecionar o provedor de Pix e cartão de menor custo efetivo entre os que suportam recargas e cartões salvos.
-- Mapear os estados e eventos do provedor escolhido ao contrato interno de pagamentos e homologar criação, consulta, confirmação, conciliação e devolução. O contrato do totem separa o CPF informado, o pedido e a tentativa Pix. [Integrações V1](../../architecture/architecture-Pertin-2026-11-28/integracoes-v1.md)
+- Mapear os estados e eventos do provedor escolhido ao contrato interno de pagamentos e homologar criação, consulta, confirmação, conciliação e devolução. O contrato do totem separa o CPF informado, o pedido e a tentativa Pix. [Integrações V1](../architecture/architecture-Pertin-2026-11-28/integracoes-v1.md)
 - Classificação e retenção de imagens e históricos de compras.
 
 ## Identificação da compra pelo CPF informado no totem

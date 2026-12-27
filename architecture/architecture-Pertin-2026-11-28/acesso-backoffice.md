@@ -5,10 +5,23 @@
 - O backoffice tem dois tipos de conta individual: **Equipe Pertin** e **Administrador do condomínio**. A Equipe Pertin é a administração geral do sistema (desenvolvimento, direção e donos do negócio), não pertence a um condomínio e está um nível acima dos administradores do condomínio. O administrador do condomínio é responsável por uma única unidade (condomínio e loja).
 - A Equipe Pertin acessa todas as lojas e todas as operações administrativas e operacionais. Todas as contas da Equipe Pertin têm as mesmas permissões. O administrador do condomínio acessa só a loja da sua unidade e só executa as ações permitidas por suas permissões. O menu de contas, vínculos e permissões é exclusivo da Equipe Pertin.
 - A identidade autenticada, a loja do recurso e a permissão da ação são verificadas pelo backend. Consultas e listagens retornam somente recursos das lojas autorizadas. A interface usa as permissões para apresentar as ações disponíveis.
-- Consultar compras, tratar relatos, editar dados de compras, atribuir compras e administrar a ativação e revogação de PDVs têm permissões próprias. A composição das permissões de cada administrador do condomínio é acordada com o cliente na contratação. O perfil padrão de administrador do condomínio usado nas telas está no [registro de decisões de acesso e contas](../../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md).
+- Consultar compras, tratar relatos, editar dados de compras, atribuir compras e administrar a ativação e revogação de PDVs têm permissões próprias. A composição das permissões de cada administrador do condomínio é acordada com o cliente na contratação. O [perfil padrão](#perfil-padrão-do-administrador-do-condomínio) está abaixo, e a origem das regras está no [registro de decisões de acesso e contas](../../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md).
 - A credencial individual do tablet é emitida no fluxo de ativação e autoriza operações de PDV na loja vinculada. A conta que opera o backoffice identifica a pessoa responsável pelas ações.
 - O backend autoriza cada requisição com os vínculos por loja e as permissões vigentes. Após uma alteração, a próxima requisição usa as novas permissões, inclusive com uma sessão aberta ou um token emitido antes da mudança.
 - O backend recompõe o papel (Equipe Pertin ou administrador do condomínio) a cada requisição. Um administrador do condomínio nunca alcança operações globais, mesmo que a interface as esconda.
+
+## Perfil padrão do administrador do condomínio
+
+Perfil usado nas telas do design. As permissões de cada conta continuam por ação e são acertadas na contratação.
+
+| Módulo | Administrador do condomínio | Equipe Pertin |
+| --- | --- | --- |
+| Início | Só a própria unidade, com filtro apenas de período. | Todas as unidades, com filtro de condomínios e período. |
+| Moradores | Listar, cadastrar (já aprovado), editar, aprovar, recusar, excluir e reativar. | Tudo isso, mais trocar o condomínio de um morador. |
+| Estoque | Consultar e **solicitar** produto ou reposição. | Cadastrar, editar e repor. |
+| Sugestões | Só consulta. | Ver pedido, adicionar ao estoque e dar destino. |
+| Unidades | Não vê. | Gerencia. |
+| Contas (Administradores do condomínio e contas da Equipe Pertin) | Não vê. | Gerencia. |
 
 ## Entrada, convite e senha
 

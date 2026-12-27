@@ -1,6 +1,6 @@
 # DS-11 — Margens laterais dos avisos modais
 
-**Estado:** concluída no escopo de UI em 2026-12-13. [Andamento](../../../epics.md#tarefas-de-apoio-e-design-system) · [Contrato](../../../design-system/components/BottomSheet/README.md).
+**Estado:** concluída no escopo de UI em 2026-12-13. [Andamento](../../../andamento.md#tarefas-de-apoio-e-design-system) · [Contrato](../../../design-system/components/BottomSheet/README.md).
 
 ## Alteração
 

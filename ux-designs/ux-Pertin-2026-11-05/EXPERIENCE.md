@@ -113,7 +113,7 @@ Em cada fluxo, use as recomendações Android para classes de tamanho de janela,
 
 Se Ana voltar ao leitor antes de iniciar o pagamento, recupera os itens do rascunho da visita quando passou menos de 15 minutos em segundo plano. Se reabrir na Home, pode tocar em **Retomar compra**. O app confere a validade ao retomar. Se o prazo passou, informa que o rascunho expirou e abre o leitor vazio quando a compra estiver autorizada. O login aparece se a sessão estiver inválida.
 
-Se Ana voltar com uma compra em recuperação, a Home mostra **Ver pagamento**. A ação abre a mesma compra e consulta o estado no servidor. Se Ana ainda estiver na tela de pagamento ao voltar, o app atualiza o estado ali. Se o pagamento for confirmado durante sua ausência, o comprovante fica no detalhe da compra no histórico **Pelo app**. O MVP usa essas telas e ações de consulta para acompanhar o resultado. [RDY-04](../../implementation-readiness.md#rdy-04--ciclo-do-rascunho-sessão-e-recuperação-de-pagamento)
+Se Ana voltar com uma compra em recuperação, a Home mostra **Ver pagamento**. A ação abre a mesma compra e consulta o estado no servidor. Se Ana ainda estiver na tela de pagamento ao voltar, o app atualiza o estado ali. Se o pagamento for confirmado durante sua ausência, o comprovante fica no detalhe da compra no histórico **Pelo app**. O MVP usa essas telas e ações de consulta para acompanhar o resultado. [RDY-04](../../decisoes.md#rdy-04--ciclo-do-rascunho-sessão-e-recuperação-de-pagamento)
 
 ### Recargas, devoluções e exclusão
 
@@ -126,7 +126,7 @@ O formulário de recarga informa a faixa de **R$ 5,00 a R$ 1.000,00** por Pix ou
 | Duas transações efetivamente confirmadas | Valor do pagamento adicional e devolução em análise ou em andamento, conforme o estado registrado. |
 | Devolução confirmada | Valor devolvido e comprovante original em registros distintos. |
 
-Antes de confirmar a exclusão, mostre a carência de 15 dias, o valor do saldo e o aviso de que o saldo residual será perdido na exclusão definitiva. As tentativas em aberto e os estornos independentes seguem em atendimento pelo protocolo enviado por e-mail. [RDY-05](../../implementation-readiness.md#rdy-05--política-financeira-da-carteira-e-do-checkout)
+Antes de confirmar a exclusão, mostre a carência de 15 dias, o valor do saldo e o aviso de que o saldo residual será perdido na exclusão definitiva. As tentativas em aberto e os estornos independentes seguem em atendimento pelo protocolo enviado por e-mail. [RDY-05](../../decisoes.md#rdy-05--política-financeira-da-carteira-e-do-checkout)
 
 ### UJ-2 — Compra física de Carlos
 
