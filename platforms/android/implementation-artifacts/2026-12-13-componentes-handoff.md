@@ -1,6 +1,6 @@
 # Componentes do handoff no Android — 2026-12-13
 
-Entrega delimitada de UI: implementar os quatro componentes já incorporados ao design system oficial em 2026-12-12. Apoia o catálogo de E2.1 e a carteira de E5, sem concluir essas histórias nem alterar o veredito da [prontidão integrada](../../../implementation-readiness.md).
+Entrega delimitada de UI: implementar os quatro componentes já incorporados ao design system oficial em 2026-12-12. Apoia o catálogo de E2.1 e a carteira de E5, sem concluir essas histórias nem alterar o veredito da [prontidão integrada](../../../historico/2026-12-12-prontidao-de-implementacao.md).
 
 ## Implementação
 

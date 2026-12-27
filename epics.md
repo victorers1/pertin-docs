@@ -4,7 +4,7 @@ approvedOn: 2026-12-01
 stepsCompleted: [1, 2, 3]
 inputDocuments:
   - prds/prd-Pertin-2026-10-28/prd.md
-  - prds/prd-Pertin-2026-10-28/addendum.md
+  - historico/2026-10-28-adendo-prd.md
   - architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md
   - architecture/architecture-Pertin-2026-11-28/stack-tecnica.md
   - architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md
@@ -26,7 +26,7 @@ architectureReviewedOn: 2026-12-13
 
 Inventário inicial da V1 para os três produtos integrados: app do morador, PDV físico e backoffice. Os identificadores FR vêm do PRD. As referências CAR registram capacidades de carteira confirmadas para a V1 durante o planejamento. O protótipo Android fornece evidências de UI e testes, inclusive do Scan de entrada. A integração de produção deve ser verificada separadamente para cada história.
 
-**Consulta rápida:** [Andamento das tasks](#andamento-das-tasks) · [Tarefas de apoio](#tarefas-de-apoio-e-design-system) · [Pendências por história](#histórias-da-v1) · [Decisões e bloqueios](#decisões-e-bloqueios-conhecidos) · [Critérios de aceite](#histórias-de-usuário).
+**Consulta rápida:** [Andamento das tasks](andamento.md) · [Decisões e bloqueios](decisoes.md) · [Critérios de aceite](#histórias-de-usuário).
 
 ## Requisitos funcionais
 
@@ -137,136 +137,6 @@ A ordem abaixo é uma proposta de entrega por valor. Os RNFs e requisitos de UX 
 | E7 — Histórico e atendimento | O morador acompanha compras por canal e relata problemas. O administrador do condomínio consulta e corrige atribuições autorizadas. | FR-4.4.1, FR-4.4.2, FR-4.4.3, FR-4.4.5 |
 | E8 — Operação da loja | O administrador do condomínio acompanha o painel, as sugestões, os avisos de falta e os incidentes nas lojas autorizadas. | FR-4.5.1, FR-4.5.3, FR-4.5.4, FR-4.7.1 a FR-4.7.3, FR-4.9.1 |
 | E9 — Publicação por condomínio | O administrador do condomínio publica identidade e conteúdo do próprio ambiente e consulta o histórico dessas mudanças. | FR-4.8.1, FR-4.8.4, FR-4.8.5, FR-4.9.2 |
-
-## Andamento das tasks
-
-Atualizado em **2026-12-27**. Esta é a lista única de consulta do andamento de Android, backoffice e dependências da V1. Os critérios de aceite estão nas [histórias de usuário](#histórias-de-usuário). Os detalhes e evidências de execução ficam em `platforms/<plataforma>/implementation-artifacts/`.
-
-**Resumo.** Das 36 histórias, 14 estão em andamento, 2 estão pendentes e 20 estão pendentes de definição. As nove tarefas DS-01 a DS-06 e DS-09 a DS-11 estão concluídas no escopo de UI. DS-07 está em andamento e DS-08 está pendente. Dos 11 itens de decisões e bloqueios, RDY-01 a RDY-05 estão concluídos no escopo documental e RDY-06 tem contratos internos definidos. RDY-09 está definido e a RDY-11 tem o framework web escolhido. O restante de RDY-06 e RDY-11 e RDY-07, RDY-08 e RDY-10 seguem abertos. [Decisões e bloqueios](#decisões-e-bloqueios-conhecidos)
-
-Não foi feita uma auditoria completa do backend, do PDV ou de produção. As pendências de integração abaixo precisam de alinhamento com seus responsáveis; o trabalho de implementação local está restrito a Android e backoffice.
-
-### Tarefas de apoio e design system
-
-Os IDs `DS-*` identificam tarefas locais desta lista e não substituem os IDs das histórias.
-
-| ID | Tarefa / plataforma | Estado | Evidência ou trabalho restante |
-| --- | --- | --- | --- |
-| DS-01 | CardBrand — Android | **Concluída** | Componente, previews, uso na carteira e nas opções de recarga; medição ajustada para fonte a 200%. [Entrega e validação][H]. Apoia E5.3/E5.4. |
-| DS-02 | CategoryItem — Android | **Concluída** | Componente e uso nas categorias do catálogo, contagem com plural e ação na linha. [Entrega e validação][H]. Apoia E2.1. |
-| DS-03 | CalloutCard — Android | **Concluída** | Componente e uso no convite à sugestão do catálogo. [Entrega e validação][H]. Apoia E2.1/E8.1. |
-| DS-04 | PageIndicator — Android | **Concluída** | Componente acessível, demonstração e fallback textual; showcase ampliado para 44 componentes. [Entrega e validação][H]. Não inclui implementação do tutorial. |
-| DS-05 | Ajustar OptionCard/PaymentOption — Android | **Concluída** | 27/12: título 500/700, borda de 2 dp na cor `primary` e sem radio visual, com a semântica de escolha única. Usado no pagamento e na recarga. [Entrega e validação][CS]. |
-| DS-06 | Ações destrutivas — Android | **Concluída** | 27/12: tom `danger` no IconButton e lixeira no QuantityStepper com uma unidade, com rótulos que citam o produto. [Entrega e validação][CS]. |
-| DS-07 | Truncamento de nomes de produtos — Android | **Em andamento** | 27/12: CartItem com uma linha, reticências e nome completo acessível [CS][CS]. Falta aplicar em ProductCard. [Contrato e diferenças][D]; [superfícies atuais][S]. |
-| DS-08 | Completar validação adaptável dos novos componentes — Android | **Pendente** | A entrega já tem previews e teste com fonte a 200%; faltam a matriz completa de limites de largura e transições de dobrável, conforme os [limites da execução][H]. |
-| DS-09 | Respeitar barras do sistema e ampliar respiro superior — Android | **Concluída** | Insets reais e 16 dp de respiro superior; painel de Welcome/Login protegido e rolagem conjunta em altura compacta; status bar transparente. Compilação, 12 testes unitários, três instrumentados e matriz com fonte a 200% passaram. [Registro e evidências](platforms/android/implementation-artifacts/2026-12-13-barras-do-sistema.md). |
-| DS-10 | Corrigir cantos e saída dos bottom sheets — Android | **Concluída** | Base compartilhada com cantos inferiores retos e saída animada antes do fechamento; repetição da ação bloqueada durante a animação. Compilação, 12 testes unitários e sete instrumentados passaram. [Registro e evidências](platforms/android/implementation-artifacts/2026-12-13-bottom-sheets.md). |
-| DS-11 | Acrescentar margens laterais aos avisos modais — Android | **Concluída** | Margem externa mínima de 16 dp por lado, respeitando a janela e os insets, com limites máximos anteriores preservados. Compilação, 12 testes unitários e suíte de três instrumentados passaram em janela compacta e grande. Checagem final de fonte a 200% passou somente na janela grande; repetição compacta e restauração final do emulador não autorizadas. [Registro, evidências e pendência do ambiente](platforms/android/implementation-artifacts/2026-12-13-margens-avisos.md). |
-| INT-01 | Integrar as telas do morador à API — Android | **Concluída** | 15/12: login, cadastro, perfil e exclusão, FAQ, catálogo, compras, relatos, notificações, entrada por QR e carteira consomem a API local. Também foram corrigidos os POST/DELETE sem corpo e a confirmação do Pix por consulta à carteira. `RemoteScreensTest` (2 testes) passou no emulador contra uma API descartável. [Registro, validação e limites][I]. Não conclui histórias: faltam provedor real, push, controladora e as definições RDY de cada linha. |
-| INT-02 | Criar as telas do morador que faltavam e integrá-las à API — Android | **Em andamento** | 27/12: nova senha e convite por link, histórico, notificações com detalhe, permissão, tutorial e erros gerais implementados e em revisão no [pertin-android#3](https://github.com/victorers1/pertin-android/pull/3). Falta testar em emulador ou aparelho. [Levantamento, validação e necessidades para o backend][I2]. Não conclui histórias. |
-
-**Próxima tarefa local sugerida: DS-07, restante.** Falta aplicar o truncamento em ProductCard. O contrato visual já está definido e a alteração não depende de provedor ou hardware. É uma sugestão de sequência, não uma sprint aprovada. Para uma história funcional, selecione explicitamente seu ID e o escopo de plataforma antes de iniciar.
-
-### Tarefas do backoffice
-
-| ID | Tarefa / plataforma | Estado | Evidência ou trabalho restante |
-| --- | --- | --- | --- |
-| BO-01 | Completar as telas da PoC TanStack — Backoffice | **Substituída** | 19/12: substituída pela BO-03, que removeu este código das PoCs. Registro original: 14 áreas operacionais adicionadas às dez rotas existentes, com ações locais, persistência por usuário/loja e navegação adaptada. Build/TypeScript e conferência focada no navegador aprovados. [Entrega, decisões e limites](platforms/backoffice/implementation-artifacts/2026-12-13-poc-tanstack-completa.md). Escopo de PoC; não conclui histórias integradas. |
-| BO-02 | Alinhar o design do backoffice às decisões de acesso e contas — Design | **Pendente** | 19/12: ajustar o artefato do designer (CPF mascarado, convite e redefinição, Equipe Pertin × administrador do condomínio, contas gerenciadas pela Equipe Pertin, ações de exclusão e reativação com a origem da exclusão, sugestões sem tipo, rótulo do Totem, nome "administrador do condomínio" no lugar de "operador"). Segunda rodada em 19/12. [Lista de ajustes e decisões abertas][G]. Não altera `pertin-design` nem o backend. |
-| BO-03 | Implementar as telas do design nas três PoCs (Equipe Pertin e administrador do condomínio) — Backoffice | **Concluída** | 19/12: logins separados, Início, Moradores, Estoque, Unidades, Sugestões e Usuários em TanStack Start, Next.js e React Router, aplicando as decisões de acesso e contas. Typecheck, builds, 8 testes da API, 6 cenários Playwright e capturas claro/escuro/celular passaram. [Entrega, validação e necessidades de integração][BO3]. Escopo de PoC; não conclui histórias integradas nem a BO-02. |
-| BO-04 | Integrar as telas das três PoCs à pertin-backend — Backoffice | **Concluída** | 19/12: com `PERTIN_API=backend`, logins, sessão por refresh em cookie, primeiro acesso com senha temporária, Início, Moradores (aprovar/recusar), Estoque, Unidades (com QR), Sugestões e Usuários usam os endpoints prontos; o que ainda não tem endpoint é simulado no navegador, com latência e a rota proposta registrada no console, para as telas ficarem completas. Navegador nos três frameworks e escritas reversíveis passaram contra o backend local; typecheck, build e Playwright no modo demonstração passaram. [Mapeamento, validação e necessidades de integração][BO4]. 23/12: convite por e-mail, unidades, moradores e painel passaram a vir do backend; só a foto do produto segue simulada. Escopo de PoC; não conclui histórias integradas. |
-| BO-05 | Tornar o React Router o projeto definitivo — Backoffice | **Concluída** | 27/12: framework escolhido; TanStack Start e Next.js removidos no [PR 2](https://github.com/victorers1/pertin-backoffice/pull/2), mesclado em 27/12 (`4a4f2d3`). Typecheck, build, 8 testes da API simulada e 2 fluxos Playwright passaram. [Decisão, validação e pendências][BO5]. Não conclui histórias integradas. |
-| BO-06 | Criar as telas que faltavam e o backend já atende — Backoffice | **Concluída** | 27/12: compras, relatos, entradas, avisos, conteúdo do app, auditoria, permissões por conta e movimentações de estoque no [PR 3](https://github.com/victorers1/pertin-backoffice/pull/3), mesclado em 27/12. Sem desenho do designer: falta a revisão de design. Typecheck, builds, 15 testes da API simulada, 4 fluxos Playwright e conferência no navegador contra a API local passaram. [Levantamento, entrega e pendências][BO6]. Não conclui histórias integradas. |
-
-### Histórias da V1
-
-A evidência de protótipo Android é identificada por [A][A], os registros históricos de execução por [T][T], os novos componentes por [H][H] e as PoCs web por [B][B], o backoffice atual por [BO5][BO5] e o contrato do backend para o backoffice por [BG][BG]. Cada linha informa o que ainda falta para avaliar a história completa. Os critérios detalhados permanecem nos [épicos](#histórias-de-usuário). A implementação web usa React Router em modo SPA (RDY-11). Uma história com telas e API integradas continua em andamento até a validação de ponta a ponta.
-
-| História | Plataforma envolvida | Estado | Evidência disponível / próxima pendência |
-| --- | --- | --- | --- |
-| E1.1 — Criar conta e acompanhar análise | Android + API | **Em andamento** | Cadastro e estado pendente no protótipo [A][A]/[T][T]. Validar vínculo real e restrições de entrada/compra no servidor. API local integrada (cadastro e estado pendente) [I][I]. |
-| E1.2 — Entrar com PIN e lembrar e-mail | Android + API | **Pendente definição** | Login, troca de conta e persistência local no protótipo [A][A]/[T][T]. Reconciliar lembrança/biometria (RDY-07) e validar autenticação real. API local integrada (login por PIN) [I][I]. |
-| E1.3 — Recuperar senha | Android + API/e-mail | **Pendente definição** | Solicitação e confirmação visível no [fluxo Android][L]. Detalhar a redefinição, validade e uso do link (RDY-08); validar envio e tratamento uniforme das contas. API local integrada (pedido do link) [I][I]. Criação da nova senha pelo link e convite do morador integrados em 27/12 [I2][I2]; faltam o domínio dos links e o e-mail real. |
-| E1.4 — Provisionar conta e permissões do administrador do condomínio | Backoffice + API | **Em andamento** | Contas de Equipe Pertin e de administrador do condomínio, convite por e-mail e redefinição por link, sem senha temporária, decididos em 19/12 [G][G] e entregues no backend em 22/12 [BG][BG] e no backoffice em 23/12 [BO5][BO5]. Falta o provedor de e-mail, confirmar o perfil padrão de permissões e o papel de desenvolvedor e validar revogação, autorização e auditoria de ponta a ponta. |
-| E1.5 — Garantir continuidade do acesso administrativo | API + operação | **Pendente** | O backend tem convite para a primeira conta, recuperação auditada por script e recusa desativar ou remover a última conta ativa da Equipe Pertin [BG][BG]. Falta comprovar os três critérios em um ambiente gerenciado, com e-mail real [G][G]. |
-| E1.6 — Decidir uma solicitação de cadastro | Backoffice + API + Android | **Em andamento** | Fila, aprovação e recusa com motivo, com CPF mascarado, no backoffice integrado ao backend [BO5][BO5]. Validar de ponta a ponta a atualização do acesso no app e o isolamento por loja; depende do acesso operacional de E1.4 [G][G]. |
-| E1.7 — Solicitar ou cancelar a exclusão da conta | Android + backoffice + API | **Pendente definição** | Fluxo de exclusão e simulação de carência no app [A][A]/[T][T]. Validar carência, aviso e baixa única do saldo residual na exclusão definitiva, eliminação e retenção. A aplicação da política à carteira real depende de RDY-06. API local integrada (exclusão e cancelamento) [I][I]. Decidido em 19/12: a equipe também exclui e reativa (Equipe Pertin e administrador do condomínio autorizado) contas pelo backoffice, e o morador só reverte a exclusão que ele mesmo iniciou [G][G]. Desde 22/12 o backend guarda a origem da exclusão e recusa o login quando a equipe excluiu [BG][BG], e o backoffice exclui e reativa por ele [BO5][BO5]. O app não muda. |
-| E2.1 — Consultar catálogo e preços da loja | Android + API | **Em andamento** | Catálogo, categorias, busca e estados de UI [A][A]/[T][T]/[H][H]. Exibição de estoque autorizada (RDY-02 concluído); validar dados e versão publicada da loja no backend real. API local integrada (catálogo) [I][I]. |
-| E2.2 — Publicar catálogo e preços | Backoffice + API | **Em andamento** | Cadastro, preço, quantidade e retirada de produtos no backoffice integrado ao backend [BO5][BO5]. Faltam o envio da foto no backend e a verificação de rascunhos, publicação e isolamento por loja, com resultado consumido pelo app. |
-| E2.3 — Consultar e manter perguntas frequentes | Android + backoffice + API | **Pendente definição** | Consulta, busca e acordeões no Android [A][A]/[T][T]. Validar manutenção/publicação pelo administrador do condomínio e aplicar as orientações de identificação no totem, saldo residual e estornos (RDY-03/RDY-05). API local integrada (consulta da FAQ) [I][I]. Manutenção e publicação pela Equipe Pertin no backoffice, ainda sem desenho do designer [BO6][BO6]. |
-| E2.4 — Acompanhar informações e notificações na Home | Android + API | **Em andamento** | Home, resumos e notificações no protótipo [A][A]/[T][T]. Validar dados reais, estado de leitura e destinos; tutorial na ordem do design e notificações com tipos, por gatilho do backend (RDY-09, decidido em 19/12). API local integrada (notificações e leitura) [I][I]. Tutorial, períodos, detalhe e permissão prontos em 27/12 [I2][I2]; falta o envio de push no backend. |
-| E3.1 — Autorizar entrada por QR e registrar a visita | Android + API + controladora | **Pendente definição** | Câmera e resultados simulados com testes históricos [T][T]. A navegação atual leva ao [catálogo][N]. O contrato interno do QR e dos resultados da controladora está definido em RDY-06. Faltam o adaptador do equipamento e a homologação em bancada. API local integrada (envio do QR e resultados) [I][I]. |
-| E3.2 — Entrar pela porta já aberta | Android + PDV + API | **Pendente definição** | Ação sem solicitar autorização pelo QR no protótipo [T][T]. Corrigir o destino atual para pedido vazio [N][N]; validar início da sessão física e atribuição pelo CPF informado no totem (RDY-03 concluído; integração em RDY-06). |
-| E3.3 — Sair e registrar o encerramento da visita | Controladora + API + operação | **Pendente definição** | RDY-06 define saída local e encerramento por prazo ou evento verificável. Homologar o botão, eventuais sinais do equipamento e o registro operacional de visitas. |
-| E4.1 — Ativar e revogar tablet por loja | PDV + backoffice + API | **Pendente definição** | Verificar credencial de ativação de uso único, vínculo tablet/loja e revogação nos contratos/equipamentos reais (RDY-06). |
-| E4.2 — Montar e recuperar carrinho físico | PDV + API | **Pendente** | Existe [especificação do carrinho](architecture/architecture-Pertin-2026-11-28/carrinho-pdv.md). Verificar implementação, persistência de revisão, recuperação, reenvio e cancelamento. |
-| E4.3 — Finalizar pedido e recuperar Pix na maquineta | PDV + API + terminal/provedor | **Pendente definição** | Homologar revisão de preços, criação única de pedido/cobrança, perda de resposta, expiração e repetição (RDY-06). |
-| E4.4 — Atribuir compra física e disponibilizar comprovante | PDV + API + Android/operação | **Pendente definição** | CPF informado no totem definido (RDY-03 concluído). Validar vínculo CPF/conta/pedido, pagamento confirmado, compra paga não atribuída, comprovante e solicitação fiscal; contrato e homologação em RDY-06. |
-| E5.1 — Consultar saldo e extrato | Android + API | **Em andamento** | Tela e repositório de demonstração [W][W]; há [testes de carteira][WT] no código. Validar saldo real, autorização por conta, estados desconhecidos e restrição de recarga. API local integrada (saldo e extrato) [I][I]. |
-| E5.2 — Adicionar saldo por Pix | Android + API + provedor | **Pendente definição** | QR, cópia, expiração e repetição na demonstração [W][W]/[WT][WT]. Implementar a faixa de recarga definida em RDY-05 e homologar confirmação, recuperação e crédito único em RDY-06. API local integrada (Pix com confirmação por consulta) [I][I]. |
-| E5.3 — Gerenciar cartões para recarga | Android + API + provedor | **Pendente definição** | Formulário, cartões fictícios, remoção e CardBrand [W][W]/[WT][WT]/[H][H]. Definir contrato de tokenização com o provedor (RDY-06); falta tokenização homologada e verificação de que dados completos não são persistidos nem registrados. API local integrada (cartões) [I][I]. |
-| E5.4 — Adicionar saldo com cartão | Android + API + provedor | **Pendente definição** | Processamento e resultados simulados [W][W]/[WT][WT]/[H][H]. Aplicar recarga em uma parcela e a mesma faixa do Pix, definidas em RDY-05. Homologar autorização, recusa, recuperação e crédito único em RDY-06. API local integrada (recarga com chave idempotente) [I][I]. |
-| E6.1 — Montar o pedido pelo app durante a visita | Android + API | **Em andamento** | 27/12: leitor, quantidades, código desconhecido, cancelamento e rascunho de 15 minutos prontos no Android [CS][CS], no modo de demonstração. Faltam as rotas do [contrato proposto][CA] no backend e o teste da câmera em aparelho. |
-| E6.2 — Pagar o pedido no app com saldo ou Pix | Android + API + provedor | **Em andamento** | 27/12: pagamento com saldo e recuperação do resultado prontos no Android [CS][CS], no modo de demonstração. Faltam as rotas do [contrato proposto][CA] no backend, o Pix (sem ele, falta de saldo leva à recarga) e a devolução assistida. O provedor depende de RDY-06. |
-| E6.3 — Consultar o comprovante da compra pelo app | Android + API | **Em andamento** | 27/12: resumo, comprovante, compartilhamento e orientação de saída prontos no Android [CS][CS]. Validar a inclusão da compra em E7.1 com o backend real. |
-| E7.1 — Consultar compras próprias por canal | Android + API | **Em andamento** | Lista, filtros e detalhes no [histórico Android][P], com dados de demonstração [A][A]. Validar filtragem por conta/canal e exclusão de compras pendentes ou não atribuídas. API local integrada (compras recentes) [I][I]. Histórico completo, por mês e com filtros, em 27/12 [I2][I2]. |
-| E7.2 — Pesquisar transações por loja | Backoffice + API | **Pendente definição** | O backend já lista compras por loja [BG][BG] e o backoffice tem a tela, ainda sem desenho do designer [BO6][BO6]. Verificar busca e filtros operacionais; comprovar recusa de consulta a outra loja no servidor. |
-| E7.3 — Corrigir atribuição e dados operacionais da compra | Backoffice + API | **Pendente definição** | Falta o desenho da tela e o contrato da correção. Verificar evidência/motivo da atribuição, auditoria anterior/nova e impossibilidade de alterar itens e valores finalizados. |
-| E7.4 — Enviar e acompanhar relato de compra | Android + backoffice + API | **Pendente definição** | Há formulário, envio e indicação de relato no [código Android][F]. Validar autorização por compra, tratamento pelo administrador do condomínio e preservação do registro financeiro; detalhamento pendente em RDY-08. API local integrada (envio e consulta de relato) [I][I]. Fila de tratamento no backoffice, ainda sem desenho do designer [BO6][BO6]. |
-| E8.1 — Sugerir produto ou avisar falta | Android + backoffice + API | **Pendente definição** | Sugestão coberta pelo protótipo [T][T]; aviso de falta presente no [código Android][F]. Validar recebimento na fila da loja e manutenção do catálogo apenas pelo administrador do condomínio; estoque autorizado (RDY-02 concluído), detalhamento dos avisos em RDY-08. API local integrada (sugestão) [I][I]. |
-| E8.2 — Organizar e responder à fila de sugestões | Backoffice + API | **Em andamento** | Fila com não atendidas primeiro [G][G], descarte, reabertura e inclusão no estoque, com aviso a quem sugeriu, no backoffice integrado ao backend [BO5][BO5]. Validar de ponta a ponta o agrupamento de duplicatas, a justificativa e a privacidade dos demais moradores. |
-| E8.3 — Abrir e revisar incidentes manualmente | Backoffice + API + operação | **Pendente definição** | Falta o desenho da tela e o contrato de incidentes. Verificar abertura, consulta autorizada de evidências e conclusão humana; preservar ausência de acusação ou suspensão automática. |
-| E8.4 — Acompanhar o painel de Início | Backoffice + API | **Em andamento** | Painel do FR-4.9.1 [G][G] entregue no backend em 22/12 [BG][BG] e ligado ao Início do backoffice [BO5][BO5]. Validar as definições de cada indicador com dados reais de venda, que dependem da compra em E4 e E6. |
-| E9.1 — Configurar e publicar identidade e conteúdo | Backoffice/CMS + API + Android | **Pendente definição** | Falta o desenho da tela de identidade e conteúdo. Verificar edição, preservação de rascunho, publicação e aplicação do conteúdo correto no app da loja. |
-| E9.2 — Isolar administração e auditar publicação | Backoffice/CMS + API | **Pendente definição** | O backend já oferece consulta de auditoria [BG][BG]. Falta o desenho da tela. Verificar isolamento de dados/imagens/configurações e auditoria de cada publicação por autor, condomínio e versão. |
-| E9.3 — Gerenciar unidades | Backoffice + API | **Em andamento** | Módulo do FR-4.9.2 [G][G], com endereço, situação, atributo de totem e QR de entrada, integrado ao backend [BO5][BO5]. Validar que o QR anterior deixa de valer e que uma unidade com moradores só é desativada. |
-
-### Decisões e bloqueios conhecidos
-
-Os IDs e o diagnóstico vêm do [relatório de prontidão][R]. Esta lista acompanha suas pendências; não altera requisitos nem reexecuta o gate.
-
-| ID | Estado | O que falta |
-| --- | --- | --- |
-| RDY-01 | **Concluída** | Arquitetura existente do backend adotada em 13/12 e registrada no PRD: monólito modular TypeScript, Fastify/Zod, Drizzle/mysql2 e MySQL. Hospedagem decidida em 21/12 (Google Cloud); a preparação da infraestrutura continua como pendência própria. [Decisão e limites][R]. |
-| RDY-02 | **Concluída** | Exibição de disponibilidade, falta, quantidade e nível de estoque autorizada em 13/12. PRD, EXPERIENCE e E2.1 alinhados; catálogo segue sem compra remota ou reserva. [Decisão][R]. |
-| RDY-03 | **Concluída** | CPF informado no totem identifica o morador; Pix confirma o pagamento do pedido. PRD, adendo, UX e histórias alinhados à FAQ do Claude. Contrato técnico e homologação permanecem em RDY-06. [Decisão][R]. |
-| RDY-04 | **Concluída** | Rascunho, validade da sessão e recuperação da tentativa reconciliados no planejamento de Android e API. Critérios de E6.1/E6.2 atualizados. Homologação em RDY-06. [Decisão][R]. |
-| RDY-05 | **Concluída** | Política de carteira, limites, saldo residual, tratamento de duplicidade e representação monetária definidos para Android, API e atendimento financeiro. Critérios de E1.7/E5/E6.2 atualizados. Contratos e homologação em RDY-06. [Decisão][R]. |
-| RDY-06 | **Em andamento** | Contratos internos de Android, API, PDV e backoffice definidos. Pendentes a identificação e a bancada da controladora e da maquineta, cotação e homologação do PSP, revisão integrada do OpenAPI e validação da carteira real. [Entregas de integração](architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#entregas-de-integração-e-homologação) |
-| RDY-07 | **Pendente definição** | Unificar lembrança de e-mail, biometria e apresentação do PIN. |
-| RDY-08 | **Pendente definição** | Completar aceite da redefinição, relatos, avisos de falta, perfil e preferências. Código de UI existente não resolve sozinho o detalhamento. |
-| RDY-09 | **Definido** | 19/12: tutorial na ordem do design; notificações com tipos (compra, catálogo e loja), disparadas por gatilhos do backend; backend considerado sempre disponível, sem mensagem de manutenção por ora. |
-| RDY-10 | **Pendente definição** | Definir matriz de acessibilidade e entregas verificáveis de monitoramento, alertas e status externo. |
-| RDY-11 | **Em andamento** | Framework web definido em 27/12: React Router em modo SPA [BO5][BO5]. Falta ordenar histórias por dependências e plataforma e depois reavaliar a prontidão da fatia selecionada. |
-
-### Fontes, limites e manutenção
-
-- Consolidação por leitura de documentação e trechos de código em 13/12. A base Android consultada é `b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462`, acrescida das mudanças locais documentadas em [H][H]; a PoC web é `2b8b13adbdf087b6587df22c03fa10c92c40a0e1`. As linhas do backoffice foram revistas em 27/12 por leitura da pertin-backend em `0fc13c9` e do backoffice em `fbe7a5a`, sem executar os dois juntos.
-- [T][T] é um registro histórico: nomes de classes e inventário de 40 componentes antecedem a atualização de 13/12. Use [H][H] para a validação recente dos 44 componentes. A existência dos demais testes no código não significa que foram reexecutados nesta consolidação.
-- Desde 15/12, o build `debug` do app usa a API local [I][I]; o modo de demonstração [A][A] fica disponível com `-Ppertin.auth.demo=true`. A integração com a API local não comprova aceite no backend de produção. O backoffice usa a API simulada por padrão e a pertin-backend com `PERTIN_API=backend` [BO5][BO5].
-- As antigas notas de denúncias fora do MVP e de cartão em MVP 2 foram removidas da árvore e ficam no histórico git (commit `8438691`, em `platforms/android/implementation-artifacts/`). A de cartão foi superada pela inclusão da recarga por cartão na V1 dos [épicos](#carteira-na-v1); não deve ser usada para retirar E5.3/E5.4 desta lista.
-- Ao iniciar trabalho, informe o ID e o escopo de plataforma e marque a tarefa como **Em andamento**. Use **Pendente** quando o trabalho puder começar e **Pendente definição** quando uma decisão em aberto impedir o avanço; registre a decisão necessária na própria linha. Ao terminar, atualize a linha existente, registre a data e vincule código/revisão, validação e limites no registro da plataforma. Para subtarefas, use o ID da história como prefixo e preserve o estado de aceite da história completa.
-- **Concluída** exige todos os critérios da tarefa e suas validações aplicáveis. Uma história ou épico só muda para concluído após aceite completo, incluindo integrações. Mantenha a pendência explícita quando a entrega for parcial.
-- Esta consulta não é um planejamento de sprint: não gera `sprint-status.yaml`, não escolhe fornecedor/framework e não concede PASS ao readiness integrado. Não há percentual global de entrega porque histórias, tarefas de apoio e decisões têm escopos diferentes.
-
-## Status de entrega da V1
-
-O quadro abaixo preserva a revisão histórica dos épicos.
-
-Revisão de 2026-12-03. Um épico recebe **DONE** quando há evidência de que todas as histórias atendem aos critérios de aceite, incluindo as integrações aplicáveis. Os [testes do app Android](platforms/android/implementation-artifacts/tests/test-summary.md) registram a cobertura do protótipo. Nesta revisão, os nove épicos seguem em aberto.
-
-| Épico | Pendência para concluir |
-|---|---|
-| E1 | Validar o provisionamento e a aprovação no backoffice e o ciclo de exclusão no servidor. |
-| E2 | Validar a publicação de catálogo, preços e FAQ pelo administrador do condomínio e a consulta pelo morador da loja vinculada. |
-| E3 | Validar autorização e resultado da controladora, abertura do pedido após registro e encerramento por prazo ou evento de saída verificável. |
-| E4 | Validar o PDV com ativação por loja, recuperação de carrinho, cobrança na maquineta e conciliação. |
-| E5 | Validar recargas com o provedor de pagamentos, incluindo tokenização e crédito único por confirmação. |
-| E6 | Validar o fluxo do pedido durante a visita até o pagamento, a conciliação e o comprovante. |
-| E7 | Validar a consulta por loja, as correções auditadas de atribuição e o atendimento dos relatos pelo administrador do condomínio. |
-| E8 | Validar a fila de sugestões e avisos e a revisão manual de incidentes no backoffice. |
-| E9 | Validar a publicação pelo CMS, o isolamento entre condomínios e a auditoria das mudanças. |
 
 ## Sequência e critérios transversais
 
@@ -605,28 +475,3 @@ Como Equipe Pertin, quero acompanhar mudanças por condomínio para rastrear err
 
 - **Dado** uma conta sem autorização para um condomínio, **quando** tenta acessar dados, imagens, configuração ou publicação dele, **então** as consultas e alterações são negadas pelo servidor.
 - **Dado** uma configuração publicada por administrador do condomínio autorizado, **quando** consulto a auditoria, **então** vejo autor, condomínio, data, ação e valores anterior e novo, vinculados à publicação.
-
-[A]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/AppDependencies.kt
-[B]: https://github.com/victorers1/pertin-backoffice/blob/2b8b13adbdf087b6587df22c03fa10c92c40a0e1/pocs/COMPARACAO.md
-[C]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/ui/pertin/PertinControls.kt
-[CA]: architecture/architecture-Pertin-2026-11-28/compra-app.md
-[CS]: platforms/android/implementation-artifacts/2026-12-27-compra-com-saldo.md
-[D]: design-system/CHANGELOG.md
-[F]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/storeactions/presentation/StoreReportScreen.kt
-[H]: platforms/android/implementation-artifacts/2026-12-13-componentes-handoff.md
-[G]: platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md
-[BO3]: platforms/backoffice/implementation-artifacts/2026-12-19-telas-backoffice-tres-frameworks.md
-[BO4]: platforms/backoffice/implementation-artifacts/2026-12-19-integracao-backend-pocs.md
-[BO5]: platforms/backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md
-[BO6]: platforms/backoffice/implementation-artifacts/2026-12-27-telas-sem-desenho.md
-[BG]: https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md
-[I]: platforms/android/implementation-artifacts/2026-12-15-integracao-backend.md
-[I2]: platforms/android/implementation-artifacts/2026-12-27-telas-restantes.md
-[L]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/login/presentation/AuthFlowViewModel.kt
-[N]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/navigation/AppDashboard.kt#L119
-[P]: https://github.com/victorers1/pertin-android/tree/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/history/presentation
-[R]: implementation-readiness.md
-[S]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/ui/pertin/PertinSurfaces.kt
-[T]: platforms/android/implementation-artifacts/tests/test-summary.md
-[W]: https://github.com/victorers1/pertin-android/tree/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/main/java/com/app/pertin/feature/wallet
-[WT]: https://github.com/victorers1/pertin-android/blob/b409e4b7ecac0df4ef21ddc634acfeb9fa7f0462/app/src/androidTest/java/com/app/pertin/WalletE2ETest.kt

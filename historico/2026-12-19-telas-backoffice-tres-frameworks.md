@@ -20,7 +20,7 @@ Estados de carregamento, erro e lista vazia; painel lateral com confirmação de
 
 ## Decisões aplicadas
 
-As [decisões de acesso e contas](2026-12-19-decisoes-acesso-contas.md) prevalecem sobre o desenho onde os dois divergem:
+As [decisões de acesso e contas](../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md) prevalecem sobre o desenho onde os dois divergem:
 
 - CPF mascarado em todas as telas e modais; inteiro só enquanto é digitado no cadastro novo. A API simulada nunca devolve o CPF completo.
 - Convite por e-mail e "Esqueci minha senha" por link, sem senha temporária. A resposta de redefinição é igual para qualquer e-mail.
@@ -36,7 +36,7 @@ Ajustes próprios da implementação, a confirmar com o design:
 - Uma só foto no login das duas contas; o desenho tem uma por tipo de conta.
 - O botão "Entrar" fica desabilitado até a página hidratar, para não perder o que foi digitado em PoCs com SSR.
 
-Ficaram fora por não terem desenho: contas da Equipe Pertin em "Usuários" e a tela de criar senha pelo convite (itens da [BO-02](../../../epics.md#tarefas-do-backoffice) e da [lista de ajustes ao design](2026-12-19-decisoes-acesso-contas.md#ajustes-pedidos-ao-design-bo-02)).
+Ficaram fora por não terem desenho: contas da Equipe Pertin em "Usuários" e a tela de criar senha pelo convite (itens da [BO-02](../andamento.md#tarefas-do-backoffice) e da [lista de ajustes ao design](../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md#ajustes-pedidos-ao-design-bo-02)).
 
 ## Como cada framework foi usado
 
@@ -64,7 +64,7 @@ Não houve auditoria completa de acessibilidade nem teste contra o backend real.
 
 A integração com a pertin-backend foi feita na [BO-04](2026-12-19-integracao-backend-pocs.md), que lista o que o backend já atende e o que ainda falta.
 
-Além das já listadas nas [decisões de acesso e contas](2026-12-19-decisoes-acesso-contas.md#necessidades-de-integração-com-o-backend), as telas assumem:
+Além das já listadas nas [decisões de acesso e contas](../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md#necessidades-de-integração-com-o-backend), as telas assumem:
 
 - Contagens do menu: cadastros em análise e sugestões novas, no escopo da conta.
 - Lista de unidades para filtros e formulários, já limitada ao condomínio do administrador.

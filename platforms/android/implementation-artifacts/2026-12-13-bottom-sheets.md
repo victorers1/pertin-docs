@@ -1,6 +1,6 @@
 # DS-10 — Cantos e fechamento dos bottom sheets
 
-**Estado:** concluída em 2026-12-13 no escopo de UI. [Andamento](../../../epics.md#tarefas-de-apoio-e-design-system) · [Contrato de BottomSheet](../../../design-system/components/BottomSheet/README.md).
+**Estado:** concluída em 2026-12-13 no escopo de UI. [Andamento](../../../andamento.md#tarefas-de-apoio-e-design-system) · [Contrato de BottomSheet](../../../design-system/components/BottomSheet/README.md).
 
 ## Implementação
 

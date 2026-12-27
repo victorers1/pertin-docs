@@ -44,4 +44,4 @@ Os campos monetários apresentam reais ao administrador do condomínio; os regis
 
 Os dados são fictícios. Publicar aviso não envia comunicação externa; recarga não cobra valores; PDV não emite credencial real; visitas não acionam a porta; monitoramento não consulta infraestrutura. Não foram implementados gateway real, e-mail, controladora, câmeras, página externa de status ou backend de produção.
 
-Esta entrega não encerra histórias integradas E1–E9 nem reexecuta o gate de [readiness](../../../implementation-readiness.md). As decisões RDY-04 a RDY-11 e hospedagem continuam com seus estados anteriores. O acompanhamento está centralizado nos [épicos](../../../epics.md#tarefas-do-backoffice).
+Esta entrega não encerra histórias integradas E1–E9 nem reexecuta o gate de [readiness](2026-12-12-prontidao-de-implementacao.md). As decisões RDY-04 a RDY-11 e hospedagem continuam com seus estados anteriores. O acompanhamento está centralizado nos [épicos](../andamento.md#tarefas-do-backoffice).

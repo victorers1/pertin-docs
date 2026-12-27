@@ -1,6 +1,6 @@
 # DS-09 — Espaçamento das barras do sistema Android
 
-**Estado:** concluída em 2026-12-13 no escopo de UI. [Andamento centralizado](../../../epics.md#tarefas-de-apoio-e-design-system) · [Contrato visual](../../../design-system/DESIGN.md#barras-do-sistema-android).
+**Estado:** concluída em 2026-12-13 no escopo de UI. [Andamento centralizado](../../../andamento.md#tarefas-de-apoio-e-design-system) · [Contrato visual](../../../design-system/DESIGN.md#barras-do-sistema-android).
 
 ## Alteração
 

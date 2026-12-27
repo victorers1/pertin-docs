@@ -4,7 +4,7 @@ Data: 2026-12-27. Escopo: repositório `pertin-backoffice`. Não conclui histór
 
 ## Decisão
 
-O responsável pelo produto escolheu, em 27/12, **React Router em modo framework como SPA** (`ssr: false`). A escolha encerra a parte de framework e renderização web da [RDY-11](../../../implementation-readiness.md). As alternativas eram TanStack Start e Next.js.
+O responsável pelo produto escolheu, em 27/12, **React Router em modo framework como SPA** (`ssr: false`). A escolha encerra a parte de framework e renderização web da [RDY-11](../../../decisoes.md). As alternativas eram TanStack Start e Next.js.
 
 - O backoffice é autenticado e consome a API compartilhada, sem necessidade identificada de SEO ou renderização no servidor.
 - O build gera só arquivos estáticos, sem um segundo servidor de aplicação para operar.
@@ -24,7 +24,7 @@ Typecheck, build de produção, 8 testes da API simulada e 2 fluxos Playwright (
 
 ## O que a integração já cobre
 
-A [BO-04](2026-12-19-integracao-backend-pocs.md) listava necessidades do backend. A pertin-backend entregou a maior parte em 22/12 ([`bb43e45`](https://github.com/EricksonMoura45/pertin-backend/commit/bb43e451c3ba90d5abe6e458e41a0ff77098ac72)), e o backoffice passou a usá-las em 23/12 ([`d19b977`](https://github.com/victorers1/pertin-backoffice/commit/d19b977fc1b02bc1a5ad72704044b801a7d76821)): convite e redefinição por e-mail, portais de login separados, cadastro, edição, exclusão e reativação de moradores com a origem da exclusão, dados das unidades e totem, painel de Início, métricas e aviso a quem sugeriu o produto. O contrato está no [guia de integração](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md).
+A [BO-04](../../../historico/2026-12-19-integracao-backend-pocs.md) listava necessidades do backend. A pertin-backend entregou a maior parte em 22/12 ([`bb43e45`](https://github.com/EricksonMoura45/pertin-backend/commit/bb43e451c3ba90d5abe6e458e41a0ff77098ac72)), e o backoffice passou a usá-las em 23/12 ([`d19b977`](https://github.com/victorers1/pertin-backoffice/commit/d19b977fc1b02bc1a5ad72704044b801a7d76821)): convite e redefinição por e-mail, portais de login separados, cadastro, edição, exclusão e reativação de moradores com a origem da exclusão, dados das unidades e totem, painel de Início, métricas e aviso a quem sugeriu o produto. O contrato está no [guia de integração](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md).
 
 ## Pendências
 

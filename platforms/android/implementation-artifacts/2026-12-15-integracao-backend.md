@@ -1,7 +1,7 @@
 # Integração das telas do morador com o backend — Android
 
 - **Data:** 15/12/2026
-- **Tarefa:** INT-01 ([andamento](../../../epics.md#andamento-das-tasks))
+- **Tarefa:** INT-01 ([andamento](../../../andamento.md))
 - **Código:** [pertin-android `fa36c14`](https://github.com/victorers1/pertin-android/tree/fa36c14), com as correções desta data ainda não versionadas
 - **Contrato:** `pertin-backend/openapi/v1.json` na revisão `a32684dbc241940e8403c4141d23ee9d0cbd96bb`, fixada pelo gerador `openapi/generate.mjs`
 

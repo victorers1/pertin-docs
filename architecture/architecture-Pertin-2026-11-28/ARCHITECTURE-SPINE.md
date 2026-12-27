@@ -18,7 +18,7 @@ companions: [stack-tecnica.md, acesso-backoffice.md, carrinho-pdv.md, hospedagem
 
 # Arquitetura central do Pertin
 
-Em 2026-12-13, o responsável pelo produto confirmou a arquitetura já implementada no backend como referência oficial, encerrando a escolha de stack de RDY-01 no [readiness](../../implementation-readiness.md). As decisões aceitas dos ADRs 0001, 0002 e 0003 do backend substituem as premissas anteriores de Express, Prisma e PostgreSQL/RLS. A seleção de hospedagem e a conformidade integral dos fluxos financeiros têm condições de conclusão próprias, registradas em Deferred.
+Em 2026-12-13, o responsável pelo produto confirmou a arquitetura já implementada no backend como referência oficial, encerrando a escolha de stack de RDY-01 no [registro de decisões](../../decisoes.md). As decisões aceitas dos ADRs 0001, 0002 e 0003 do backend substituem as premissas anteriores de Express, Prisma e PostgreSQL/RLS. A seleção de hospedagem e a conformidade integral dos fluxos financeiros têm condições de conclusão próprias, registradas em Deferred.
 
 ## Design Paradigm
 

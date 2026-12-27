@@ -1,6 +1,6 @@
 # Documentação por plataforma
 
-Consulte a [lista única de andamento das tasks](../epics.md#andamento-das-tasks) para acompanhar histórias, entregas de apoio e pendências de Android e backoffice.
+Consulte a [lista única de andamento das tasks](../andamento.md) para acompanhar histórias, entregas de apoio e pendências de Android e backoffice.
 
 Todo complemento de planejamento, história, sprint e evidência documental BMAD fica neste repositório, separado por plataforma. Código, testes executáveis, capturas, binários e relatórios gerados permanecem nas aplicações.
 
@@ -17,11 +17,11 @@ Os registros de 12/12 foram migrados do app e preservam seu contexto histórico,
 
 ## Backoffice
 
-Complementos web e registros em [backoffice](backoffice/README.md), com os registros em [backoffice/implementation-artifacts](backoffice/implementation-artifacts/):
+Complementos web e registros em [backoffice](backoffice/README.md), com os registros em [backoffice/implementation-artifacts](backoffice/implementation-artifacts/). Os das provas de conceito, já substituídas, estão no [histórico](../historico/README.md):
 
-- **BO-01 (13/12):** [telas da prova de conceito em TanStack](backoffice/implementation-artifacts/2026-12-13-poc-tanstack-completa.md).
-- **BO-03 (19/12):** [telas nas três provas de conceito](backoffice/implementation-artifacts/2026-12-19-telas-backoffice-tres-frameworks.md).
-- **BO-04 (19/12):** [integração das três provas com o backend](backoffice/implementation-artifacts/2026-12-19-integracao-backend-pocs.md).
+- **BO-01 (13/12):** [telas da prova de conceito em TanStack](../historico/2026-12-13-poc-tanstack-completa.md).
+- **BO-03 (19/12):** [telas nas três provas de conceito](../historico/2026-12-19-telas-backoffice-tres-frameworks.md).
+- **BO-04 (19/12):** [integração das três provas com o backend](../historico/2026-12-19-integracao-backend-pocs.md).
 - **BO-02 (19/12):** [decisões de acesso e contas](backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md), com o perfil padrão do administrador do condomínio e os ajustes pedidos ao design.
 - **BO-05 (27/12):** [React Router como projeto definitivo](backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md).
 - **BO-06 (27/12):** [telas que faltavam, ainda sem desenho](backoffice/implementation-artifacts/2026-12-27-telas-sem-desenho.md).
