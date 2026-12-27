@@ -17,11 +17,10 @@ Este é o contrato arquitetural para a implementação do PDV. O backend de refe
 
 ## Finalização e pagamento
 
-- Conforme FR-4.3.5 e a decisão RDY-03 de 2026-12-13, o morador informa seu CPF no totem durante a finalização. O backend vincula o pedido à conta da loja e mantém a tentativa Pix associada ao identificador do pedido; o CPF não precisa ser retornado pelo provedor de pagamento. Pagamento confirmado e atribuição são estados separados. Uma compra paga sem vínculo seguro segue para revisão operacional, sem atribuição por proximidade ou ordem temporal.
-
+- O morador informa seu CPF no totem, e o backend vincula o pedido à conta conforme o [FR-4.3.5](../../prds/prd-Pertin-2026-10-28/prd.md#fr-435-identificação-da-compra-pelo-cpf-informado-no-totem). Pagamento confirmado e atribuição são estados separados.
 - O PDV envia a revisão completa que o cliente viu, mesmo quando há sincronização em andamento. O backend valida o vínculo com o tablet, os itens e os preços. Se o total mudar, o PDV mostra o valor atualizado e coleta confirmação antes de solicitar o Pix.
 - O backend cria o pedido oficial uma única vez por carrinho finalizado. Reenvios da mesma finalização recuperam o resultado já registrado. Atualizações de rascunho que chegarem depois da finalização não reabrem o carrinho nem alteram o pedido.
-- Iniciar a cobrança exige conexão. Se a resposta se perder ou a rede cair após a exibição do QR, o PDV recupera a tentativa existente antes de oferecer nova cobrança. A confirmação do provedor é processada uma única vez pelo backend. A atribuição ao morador é registrada separadamente.
+- Iniciar a cobrança exige conexão. Se a resposta se perder ou a rede cair após a exibição do QR, o PDV recupera a tentativa existente antes de oferecer nova cobrança. A confirmação do provedor é processada uma única vez pelo backend.
 
 ## Cancelamento e inatividade
 
@@ -32,7 +31,7 @@ Este é o contrato arquitetural para a implementação do PDV. O backend de refe
 ## Atribuição e edição no backoffice
 
 - O backend autoriza a alteração pelo papel do administrador do condomínio e pelo acesso ao condomínio da compra. Na atribuição manual, verifica também o vínculo da conta de destino com o mesmo condomínio.
-- A confirmação financeira do provedor e a atribuição ao morador são registradas separadamente. A atribuição manual parte de uma compra paga e requer evidência de correspondência com a transação.
+- A atribuição manual parte de uma compra paga e requer evidência de correspondência com a transação.
 - O backend protege produtos, quantidades, preços unitários e total contra edição após a finalização. Registra cada alteração permitida e sua auditoria na mesma transação, com o responsável, a data, o motivo e valores anteriores e novos.
 
 ## Relatos de compra

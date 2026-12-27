@@ -100,7 +100,7 @@ A decomposição em Pix e cartão segue o [fluxo da Carteira no Figma](https://w
 - Usar contas individuais de Equipe Pertin e de administrador do condomínio, convite por e-mail para definir a própria senha, redefinição por link, permissões vigentes por loja e revogação de sessões. Auditar administração e preservar ao menos uma conta ativa da Equipe Pertin.
 - Vincular a ativação de uso único a tablet e loja. Persistir localmente o carrinho e a revisão antes de exibir a alteração. Recuperar após reinício, sincronizar a última revisão e lidar com repetições, mensagens fora de ordem, cancelamento e inatividade.
 - Finalizar a revisão exibida no PDV. Pedir nova confirmação se o total mudar e recuperar pedido e cobrança após falha ou perda de resposta. Preservar os valores e itens do pedido finalizado e separar confirmação financeira de atribuição.
-- O [registro de hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) define o Google Cloud (Cloud Run e Cloud SQL para MySQL) como hospedagem de produção desde 21/12; a proposta AWS do backend não foi adotada. Dimensionamento, metas de recuperação, retenção e provedor de e-mail dependem da preparação da infraestrutura. Em 27/12, o responsável pelo produto adiou essa contratação: enquanto não houver clientes, o Pertin usa um servidor próprio, preparado pelo desenvolvedor do backend.
+- O [registro de hospedagem](architecture/architecture-Pertin-2026-11-28/hospedagem.md) define um servidor próprio enquanto não houver clientes, com o Google Cloud (Cloud Run e Cloud SQL para MySQL) adiado desde 27/12; a proposta AWS do backend não foi adotada. Dimensionamento, metas de recuperação, retenção e provedor de e-mail dependem da preparação da infraestrutura.
 
 ## Requisitos de UX
 
