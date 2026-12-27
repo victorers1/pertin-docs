@@ -13,7 +13,7 @@ sources:
   - ../../prds/prd-Pertin-2026-10-28/prd.md
   - ../../epics.md
   - https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr
-companions: [stack-tecnica.md, acesso-backoffice.md, carrinho-pdv.md, hospedagem.md, monitoramento.md, integracoes-v1.md]
+companions: [stack-tecnica.md, acesso-backoffice.md, carrinho-pdv.md, hospedagem.md, monitoramento.md, integracoes-v1.md, compra-app.md]
 ---
 
 # Arquitetura central do Pertin
