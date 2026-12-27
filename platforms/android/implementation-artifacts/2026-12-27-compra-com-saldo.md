@@ -1,7 +1,8 @@
 # Compra pelo app com saldo — Android
 
 - **Data:** 27/12/2026
-- **Escopo:** E6.1, E6.2 e a parte de E6.3 paga com saldo; DS-05, DS-06 e o item do carrinho de DS-07
+- **Escopo:** E6.1, a parte de E6.2 paga com saldo e o comprovante de E6.3; DS-05, DS-06 e o item do carrinho de DS-07
+- **Código:** [pertin-android#2](https://github.com/victorers1/pertin-android/pull/2)
 - **Contrato:** [compra-app.md](../../../architecture/architecture-Pertin-2026-11-28/compra-app.md), proposto e ainda sem rotas no backend
 - **Protótipo:** `pertin-design/telas/Compra.dc.html`
 
