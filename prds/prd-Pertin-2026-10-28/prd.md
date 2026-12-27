@@ -2,7 +2,7 @@
 title: "PRD: Pertin — Mini-Mercado Autônomo Condominial"
 status: final
 created: 2026-10-28
-updated: 2026-12-14
+updated: 2026-12-27
 ---
 
 ## 1. Visão
@@ -200,7 +200,7 @@ O morador (pendente ou aprovado) pode listar os produtos da loja vinculada ao se
 - O app não inicia finalização da compra, cria carrinho remotamente nem reserva estoque.
 - O catálogo pode mostrar disponibilidade, quantidade restante, indicação de falta e nível de estoque, incluindo os estados disponível, últimas unidades e esgotado.
 - **Níveis de estoque.** Quantidade 0 é **Esgotado**; de 1 a 5 unidades é **Últimas unidades**; acima de 5 é **Disponível**. O limiar de 5 vale para o app e para o backoffice (módulo Estoque, "Estoque para repor" e "Produtos esgotados" do painel). O padrão do backend para novas ofertas passou de 3 para 5; ofertas já criadas mantêm o valor gravado.
-- A fonte dessas informações é o catálogo da loja no backend, que já expõe a quantidade em estoque (`stockQty`). Os dados de demonstração do design não são a fonte de produção.
+- A fonte dessas informações é o catálogo da loja no backend, que guarda a quantidade em estoque. Hoje a API do morador informa só se há estoque e se ele está baixo (`inStock` e `lowStock`); a quantidade (`stockQty`) aparece apenas nas rotas do backoffice. Mostrar a quantidade restante no app depende do backend. Os dados de demonstração do design não são a fonte de produção.
 - O morador também pode enviar um aviso de falta; esse relato não altera automaticamente os dados de estoque publicados.
 
 #### FR-4.1.2: Publicação do catálogo e sincronização instantânea
@@ -547,7 +547,7 @@ A Equipe Pertin cadastra e mantém as unidades (condomínio e loja). O administr
 
 ### 6.2 Fora da MVP
 
-Devolução de produtos está fora do escopo do produto. A possibilidade de reembolso poderá ser avaliada após o MVP.
+Devolução de produtos está fora do escopo do produto. Isso não inclui a devolução assistida de pagamentos, que faz parte do MVP conforme a [política da carteira](#política-da-carteira-no-mvp).
 
 - Aplicativos nativos separados por cliente.
 - Reconhecimento automático de furto por câmera.
@@ -567,7 +567,7 @@ Decisão de 2026-12-13 (RDY-01): a arquitetura de referência é a já implement
 - **Persistência:** MySQL 8.4 com Drizzle ORM, driver mysql2, transações ACID e migrações SQL versionadas. A API usa credencial com privilégios mínimos; migrações usam credencial própria.
 - **Identidade e isolamento:** JWT e refresh rotativo; identidade, situação e permissões recompostas do banco a cada requisição, autorização por ação e loja, filtros de escopo e chaves estrangeiras compostas. O desenho adotado não usa RLS.
 - **Base existente:** composição dos módulos de identidade, catálogo, consultas de pedidos, carteira, suporte, CMS e visitas; infraestrutura de configuração, banco, segurança, logs e auditoria. Essa base não significa que todos os fluxos integrados da V1 estejam concluídos.
-- **Pendências preservadas:** `payments` e `pos` estão a implementar; a carteira usa `FakePaymentGateway`. Provedor real, controladora, terminal, e-mail e infraestrutura de produção dependem das entregas correspondentes. A hospedagem de produção é o Google Cloud (decidida em 2026-12-21), sem implantação comprovada; a proposta AWS do backend não foi adotada.
+- **Pendências preservadas:** `payments` e `pos` estão a implementar; a carteira usa `FakePaymentGateway`. Provedor real, controladora, terminal, e-mail e infraestrutura de produção dependem das entregas correspondentes. Enquanto não houver clientes, o Pertin usa um servidor próprio, preparado pelo desenvolvedor do backend; o Google Cloud foi adiado. Consulte o [registro de hospedagem](../../architecture/architecture-Pertin-2026-11-28/hospedagem.md).
 
 Fontes: [ADRs aceitos do backend](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr), [composição implementada](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/main/container.ts) e [stack oficial](../../architecture/architecture-Pertin-2026-11-28/stack-tecnica.md).
 
@@ -607,13 +607,13 @@ Fontes: [ADRs aceitos do backend](https://github.com/EricksonMoura45/pertin-back
 ### RNF-06 · Monitoramento e logs persistentes
 
 - Registre eventos operacionais, falhas, mudanças de estado e ações auditáveis em logs estruturados e persistentes. Aplique as regras de sigilo de RNF-01.
-- O backoffice exibe a saúde dos servidores e serviços relevantes à operação, incluindo componentes online, degradados, offline ou sem informação recente. Administradores do condomínio consultam os PDVs e as ocorrências das lojas autorizadas. Administradores têm visão geral dos ambientes e serviços monitorados.
+- O backoffice exibe a saúde dos servidores e serviços relevantes à operação, incluindo componentes online, degradados, offline ou sem informação recente. Administradores do condomínio consultam os PDVs e as ocorrências das lojas autorizadas. A Equipe Pertin tem visão geral dos ambientes e serviços monitorados.
 - A equipe do Pertin recebe alertas sobre indisponibilidade da API, falhas de backup e cobranças Pix pendentes além do prazo esperado. O backoffice exibe o último contato dos PDVs e as compras que precisam de revisão.
 - Os administradores do condomínio podem consultar a disponibilidade da API e do backoffice em uma página externa de status, inclusive durante uma indisponibilidade do Pertin.
 
 ## 8.1 Privacidade e LGPD
 
 - O Pertin minimiza a coleta de dados pessoais.
-- **Retenção de imagens das câmeras:** As imagens das câmeras de vigilância serão retidas por um período de **6 meses a 1 ano** conforme as diretrizes da Lei Geral de Proteção de Dados (LGPD).
+- **Retenção de imagens das câmeras:** As imagens das câmeras de vigilância serão retidas por um período de **6 meses a 1 ano**. Esse prazo é uma escolha do Pertin: a Lei Geral de Proteção de Dados (LGPD) não fixa um período e exige que a retenção se limite ao necessário para a finalidade. A justificativa do prazo ainda precisa de validação jurídica.
 - **Exclusão de conta e anonimização.** O morador solicita exclusão pelo app e dispõe de 15 dias para cancelá-la. Após esse prazo, o cadastro é excluído, e as compras antigas são anonimizadas para fins contábeis do administrador do condomínio. A retenção financeira e os protocolos de devolução seguem FR-4.0.4.
 - O acesso à identidade do morador e às imagens segue permissões por perfil.
