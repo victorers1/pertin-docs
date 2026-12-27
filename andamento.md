@@ -5,7 +5,7 @@ Atualizado em **2026-12-27**. Esta é a lista única do andamento de Android, ba
 | Grupo | Concluídas | Em andamento | Pendentes | Pendentes de definição |
 | --- | --- | --- | --- | --- |
 | Histórias da V1 (36) | 0 | 14 | 2 | 20 |
-| Design system e app (13) | 10 | 2 | 1 | 0 |
+| Design system e app (14) | 10 | 3 | 1 | 0 |
 | Backoffice (6) | 4, mais 1 substituída | 0 | 1 | 0 |
 
 **Próxima tarefa local sugerida: DS-07.** Falta aplicar o truncamento em ProductCard. O contrato visual já está definido, e a alteração não depende de provedor ou hardware. É uma sugestão, não uma sprint aprovada.
