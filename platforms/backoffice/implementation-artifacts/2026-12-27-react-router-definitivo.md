@@ -12,7 +12,7 @@ O responsável pelo produto escolheu, em 27/12, **React Router em modo framework
 
 ## Entrega
 
-[PR 2 do backoffice](https://github.com/victorers1/pertin-backoffice/pull/2), revisão [`4994fa7`](https://github.com/victorers1/pertin-backoffice/tree/4994fa7f9b6957aac4a0e5709826290c6beed787), em revisão:
+[PR 2 do backoffice](https://github.com/victorers1/pertin-backoffice/pull/2), mesclado em 27/12 na revisão [`4a4f2d3`](https://github.com/victorers1/pertin-backoffice/tree/4a4f2d3a8691bbf6a0fdc4d49e2a487fcf2b4525):
 
 - A prova de conceito em React Router passa a ser o projeto (`app/`), com os pacotes em `packages/`. TanStack Start e Next.js saem do repositório.
 - O app usa a porta 5173, a mesma que o `.env.example` da pertin-backend libera em `CORS_ORIGINS` e `BACKOFFICE_URL`.
