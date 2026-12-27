@@ -28,7 +28,7 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 | DS-10 | Cantos e saída dos bottom sheets | **Concluída** | Cantos inferiores retos e saída animada, com repetição bloqueada. [Registro](platforms/android/implementation-artifacts/2026-12-13-bottom-sheets.md) |
 | DS-11 | Margens laterais dos avisos modais | **Concluída** | Margem mínima de 16 dp por lado. A checagem com fonte a 200% só passou na janela grande. [Registro e pendência do ambiente](platforms/android/implementation-artifacts/2026-12-13-margens-avisos.md) |
 | INT-01 | Integrar as telas do morador à API | **Concluída** | 15/12: as telas consomem a API local. Faltam o provedor real, o push e a controladora, nas histórias. [Registro][I] |
-| INT-02 | Criar as telas do morador que faltavam e integrá-las à API | **Em andamento** | 27/12: nova senha e convite por link, histórico, notificações, permissão, tutorial e erros gerais em revisão no [pertin-android#3](https://github.com/victorers1/pertin-android/pull/3). Falta testar em emulador ou aparelho. [Registro][I2] |
+| INT-02 | Criar as telas do morador que faltavam e integrá-las à API | **Em andamento** | 27/12: nova senha e convite por link, histórico, notificações, permissão, tutorial e erros gerais mesclados no [pertin-android#3](https://github.com/victorers1/pertin-android/pull/3). Falta testar em emulador ou aparelho. [Registro][I2] |
 
 ## Tarefas do backoffice
 
