@@ -12,7 +12,7 @@ A comparação usou o índice e as notas do artefato de design, as rotas do back
 
 ## Entrega
 
-[PR 3 do backoffice](https://github.com/victorers1/pertin-backoffice/pull/3), revisão [`08b4ced`](https://github.com/victorers1/pertin-backoffice/tree/08b4ced9bc371e77fe9f24a32290d0ee251afb50), em revisão:
+[PR 3 do backoffice](https://github.com/victorers1/pertin-backoffice/pull/3), revisão [`08b4ced`](https://github.com/victorers1/pertin-backoffice/tree/08b4ced9bc371e77fe9f24a32290d0ee251afb50), mesclada em 27/12:
 
 - Rotas `/compras`, `/relatos`, `/entradas`, `/avisos`, `/conteudo` e `/auditoria`. As duas últimas são só da Equipe Pertin.
 - Usuários cria contas da Equipe Pertin e de desenvolvedor e define as permissões do administrador do condomínio.
