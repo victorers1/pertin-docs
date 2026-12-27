@@ -7,7 +7,7 @@ paradigm: "Monólito modular com arquitetura hexagonal por módulo"
 scope: "Reconciliação da base técnica e das invariantes compartilhadas entre backend, Android, PDV e backoffice"
 status: draft
 created: 2026-12-12
-updated: 2026-12-21
+updated: 2026-12-27
 binds: [RNF-01, RNF-03, RNF-04, RNF-06]
 sources:
   - ../../prds/prd-Pertin-2026-10-28/prd.md
@@ -18,7 +18,7 @@ companions: [stack-tecnica.md, acesso-backoffice.md, carrinho-pdv.md, hospedagem
 
 # Arquitetura central do Pertin
 
-Em 2026-12-13, o responsável pelo produto confirmou a arquitetura já implementada no backend como referência oficial, encerrando a escolha de stack de RDY-01 no [registro de decisões](../../decisoes.md). As decisões aceitas dos ADRs 0001, 0002 e 0003 do backend substituem as premissas anteriores de Express, Prisma e PostgreSQL/RLS. A seleção de hospedagem e a conformidade integral dos fluxos financeiros têm condições de conclusão próprias, registradas em Deferred.
+Este documento guarda as regras que backend, Android, PDV e backoffice precisam seguir para continuar compatíveis. A referência é a arquitetura já implementada no backend, adotada em 2026-12-13 ([RDY-01](../../decisoes.md#rdy-01--arquitetura-do-backend-adotada)). Detalhes de ferramentas ficam na [stack](stack-tecnica.md) e o que ainda não está pronto fica em [Deferred](#deferred).
 
 ## Design Paradigm
 
@@ -47,7 +47,7 @@ flowchart LR
 
 - **Binds:** consultas e mutações de identidade, catálogo, compras, carteira, suporte, CMS e visitas; RNF-03.
 - **Prevents:** autorização baseada somente em claims antigas do token, acesso por identificador sem verificação e confusão entre grants de tabela e isolamento por tenant.
-- **Rule:** o backend recompõe o `Principal` do banco por requisição e verifica situação, aprovação, loja e permissão vigente. A operação deriva seu escopo desse principal ou de autorização explícita sobre a loja; identificadores do cliente não concedem acesso. FKs compostas mantêm loja e condomínio coerentes. A API usa DML mínimo por tabela; auditoria aceita somente inserção e leitura. Operações globais da Equipe Pertin são explícitas e auditadas; o administrador do condomínio nunca as alcança, mesmo que a interface as esconda ([acesso ao backoffice](acesso-backoffice.md)). Testes no MySQL real verificam acesso autorizado, rejeição entre lojas/contas e privilégios da aplicação. Esta decisão substitui a premissa anterior de PostgreSQL/RLS.
+- **Rule:** o backend recompõe o `Principal` do banco por requisição e verifica situação, aprovação, loja e permissão vigente. A operação deriva seu escopo desse principal ou de autorização explícita sobre a loja; identificadores do cliente não concedem acesso. FKs compostas mantêm loja e condomínio coerentes. A API usa DML mínimo por tabela; auditoria aceita somente inserção e leitura. Operações globais da Equipe Pertin são explícitas e auditadas; o administrador do condomínio nunca as alcança, mesmo que a interface as esconda ([acesso ao backoffice](acesso-backoffice.md)). Testes no MySQL real verificam acesso autorizado, rejeição entre lojas/contas e privilégios da aplicação. O isolamento não usa RLS.
 
 ### AD-3 — Atomicidade e efeitos externos [ADOPTED]
 
@@ -71,9 +71,7 @@ flowchart LR
 
 - **Binds:** Android, PDV, backoffice e documentação oficial.
 - **Prevents:** cópias divergentes do planejamento, builds dependentes de arquivos de documentação e novas bases Android independentes por público.
-- **Rule:** a base Android compartilhada atende cliente, backoffice Android e PDV por product flavors e source sets específicos quando implementados, preservando código comum. A entrada permanece em uma única MainActivity, com telas como destinos Compose internos. Clientes e backend podem ser publicados independentemente dentro dos contratos suportados. Recursos de execução e código ficam em suas aplicações; diretrizes e tokens de referência ficam em `pertin-docs/design-system`. Os artefatos de `pertin-design`, incluindo seus guias, permanecem somente leitura. A UX do morador não define automaticamente a UX web do operador.
-
-Nesta revisão, a implementação do usuário se limita ao app e ao backoffice. O backend permanece somente para consulta, sob responsabilidade de outro desenvolvedor; necessidades de mudança são registradas para alinhamento, sem alteração desse repositório.
+- **Rule:** a base Android compartilhada atende cliente, backoffice Android e PDV por product flavors e source sets específicos quando implementados, preservando código comum. A entrada permanece em uma única MainActivity, com telas como destinos Compose internos. Clientes e backend podem ser publicados independentemente dentro dos contratos suportados. Recursos de execução e código ficam em suas aplicações; diretrizes e tokens de referência ficam em `pertin-docs/design-system`. Os artefatos de `pertin-design`, incluindo seus guias, permanecem somente leitura. A UX do morador não define automaticamente a UX web do backoffice. O backend tem um desenvolvedor responsável; mudanças necessárias nele são registradas para alinhamento.
 
 ### AD-7 — Persistência e recuperação da compra pelo app
 
@@ -109,7 +107,7 @@ Nesta revisão, a implementação do usuário se limita ao app e ao backoffice. 
 
 ## Stack
 
-Retrato do `package-lock.json` do backend em `a32684d`; versões de runtime/banco observadas nos arquivos de build. A reprodução usa esses arquivos do repositório, sem interpretar esta tabela como uma solicitação de atualização. Em 2026-12-21, o HEAD do backend (`3d21b23`) mantém as mesmas versões, os mesmos ADRs e o mesmo Dockerfile; os dois commits posteriores a `a32684d` acrescentam ambientes locais dev/homolog/prod e o limiar padrão de 5 para estoque baixo.
+Versões do backend, conferidas no `package-lock.json` e nos arquivos de build em `a32684d` e mantidas em `0fc13c9` (27/12). A tabela é um retrato, não um pedido de atualização.
 
 | Name | Version |
 | --- | --- |
@@ -125,13 +123,14 @@ Retrato do `package-lock.json` do backend em `a32684d`; versões de runtime/banc
 
 ## Structural Seed
 
-Em 2026-12-27, o backend está em `0fc13c9` e mantém as versões da tabela acima. Desde `a32684d`, ele ganhou o módulo `analytics` (painel de Início e métricas) e os ADRs [0008](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0008-google-cloud.md) (Google Cloud), [0009](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0009-contas-backoffice-portais-desenvolvedor.md) (contas do backoffice), [0010](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0010-analytics-metricas.md) (métricas) e [0011](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0011-logs-grafana-loki.md) (logs).
+Módulos e tabelas detalhados pertencem ao código do backend:
 
-Módulos e tabelas detalhados pertencem ao código. As fontes verificadas são os [ADRs](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr), as [regras de dependência](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/.dependency-cruiser.cjs), a [composição](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/main/container.ts), os [grants](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/db/grants.ts) e a [unidade de trabalho](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/db/unit-of-work.ts).
+- [ADRs](https://github.com/EricksonMoura45/pertin-backend/tree/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr), incluindo os quatro mais recentes: [0008](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0008-google-cloud.md) (Google Cloud), [0009](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0009-contas-backoffice-portais-desenvolvedor.md) (contas do backoffice), [0010](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0010-analytics-metricas.md) (métricas) e [0011](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/adr/0011-logs-grafana-loki.md) (logs).
+- [Regras de dependência](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/.dependency-cruiser.cjs), [composição](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/main/container.ts), [grants](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/db/grants.ts) e [unidade de trabalho](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/src/platform/db/unit-of-work.ts).
 
-O Dockerfile permite executar a API em contêiner e o ambiente local usa MySQL. A hospedagem de produção é o Google Cloud (Cloud Run e Cloud SQL para MySQL), decidida em 2026-12-21; a proposta AWS do ADR 0006 do backend não foi adotada. Nada disso comprova implantação, e os arquivos do repositório não a indicam. Saúde e prontidão têm endpoints próprios, fora de `/v1`; a topologia final e os parâmetros do provedor seguem [hospedagem](hospedagem.md). Em 27/12, o responsável pelo produto adiou essa contratação: enquanto não houver clientes, o Pertin usa um servidor próprio, preparado pelo desenvolvedor do backend.
+Desde `a32684d`, o backend ganhou o módulo `analytics` (painel de Início e métricas). Saúde e prontidão têm endpoints próprios, fora de `/v1`. A situação da infraestrutura está em [hospedagem](hospedagem.md).
 
-O app já tem flavors de ambiente (`dev`, `homolog` e `prod`), com `applicationId` e API próprios; eles não são os product flavors de AD-6. A diretriz Android de AD-6 herda as instruções do working tree da aplicação, já presentes antes desta revisão e registradas no [log de decisões](.memlog.md). Ela mantém as variantes futuras na mesma base; não acrescenta uma entrega dessas variantes à V1.
+O app já tem flavors de ambiente (`dev`, `homolog` e `prod`), com `applicationId` e API próprios. Eles não são os product flavors de AD-6, que mantém as variantes futuras na mesma base sem acrescentá-las à V1.
 
 ## Capability → Architecture Map
 
@@ -142,17 +141,18 @@ O app já tem flavors de ambiente (`dev`, `homolog` e `prod`), com `applicationI
 | Entrada e visita | Módulo visits e adaptador da controladora | AD-1, AD-2, AD-4 e AD-9 |
 | Pedido, pagamento e carteira | Módulos orders/wallet e futuras integrações payments/pos | AD-1 a AD-4 e AD-7 a AD-9 |
 | Atendimento e incidentes | Módulo support e backoffice | AD-1, AD-2, AD-3 |
+| Painel de Início e métricas | Módulo analytics e backoffice | AD-1, AD-2 e AD-4 |
 | Ambientes e operação | Composição, migrações, jobs e observabilidade | AD-3, AD-5, [hospedagem](hospedagem.md) e [monitoramento](monitoramento.md) |
 | Clientes e design system | Bases Android/web e documentação central | AD-4, AD-6 |
 
 ## Deferred
 
-- **Hospedagem:** o provedor está decidido (Google Cloud). Faltam validar o serviço, a região e a versão do Cloud SQL para MySQL, desenhar a topologia e o pipeline e escolher o provedor de e-mail, que o ADR 0006 previa como Amazon SES. O backend registrou a decisão no ADR 0008, que supera o ADR 0006. Isso deve estar pronto antes de preparar os ambientes gerenciados; esta revisão não provisiona recursos.
-- **Integração financeira:** AD-8 fixa a representação monetária da V1 e o fluxo de estorno. O contrato versionado, as garantias dos adaptadores, a operação de devoluções pelo provedor e a homologação financeira seguem em RDY-06.
+Decisões de produto em aberto ficam em [decisões e bloqueios](../../decisoes.md). Do lado técnico, falta:
+
+- **Hospedagem e operação de produção:** topologia, dimensionamento, backup, pipeline e provedor de e-mail, em [hospedagem](hospedagem.md).
+- **Integração financeira:** contrato versionado, garantias dos adaptadores, operação de devoluções pelo provedor e homologação, em RDY-06.
 - **Transações entre módulos financeiros:** explicitar os contratos públicos que permitam a única transação de AD-3, sem acesso direto aos repositórios privados. Resolver ao detalhar a primeira história que combine débito, pedido e confirmação.
-- **Cobertura multicliente:** o ADR 0007 estabelece clientes web de equipe e transporte de refresh por plataforma; a comprovação de todas as rotas afetadas ainda depende de validação integrada. Tratar cabeçalhos como metadados e validar a autorização no servidor, conforme AD-2. Resolver a cobertura antes do aceite das histórias de autenticação web.
-- **Entrega do contrato:** o CI observado executa validações e build, mas a publicação de revisões identificáveis, a comparação de compatibilidade e a geração/pinagem dos clientes ainda precisam de implementação e evidência. Resolver antes da primeira publicação coordenada que dependa desse mecanismo. Coexistência de versões e atualização obrigatória são requisitos de evolução, sem comprovação nesta revisão.
-- **Porta, terminal e pagamentos reais:** executar as entregas de bancada e homologação de AD-9. Os modelos da controladora e da maquineta, o provedor contratado e a revisão integrada da API aguardam evidência. [Entregas de integração](integracoes-v1.md#entregas-de-integração-e-homologação)
-- **Web e produtos Android futuros:** o backoffice usa React Router em modo framework como SPA, sem servidor próprio (decidido em 27/12, RDY-11). Falta preparar os product flavors antes das histórias das respectivas variantes. A base atual do Android continua sendo a interface do cliente.
-- **Políticas de produto e UX:** o PRD registra estoque no catálogo, CPF informado no totem, ciclo do rascunho e da sessão e política financeira do MVP (RDY-02 a RDY-05). RDY-09 definiu o tutorial na ordem do design e as notificações por tipo, sem mensagem de manutenção por ora; lembrança de e-mail e biometria seguem em RDY-07.
-- **Operação de produção:** fechar dimensionamento, versões/digests das imagens e do mecanismo gerenciado, retenção, RTO/RPO, política de backup e restauração e adaptador de e-mail antes do deploy operacional.
+- **Cobertura multicliente:** o ADR 0007 define os clientes web de equipe e o transporte de refresh por plataforma. Falta a validação integrada de todas as rotas afetadas, antes do aceite das histórias de autenticação web.
+- **Entrega do contrato:** o CI executa validações e build. Faltam publicar revisões identificáveis, comparar a compatibilidade e gerar e fixar os clientes, antes da primeira publicação coordenada que dependa disso.
+- **Porta, terminal e pagamentos reais:** executar as [entregas de bancada e homologação](integracoes-v1.md#entregas-de-integração-e-homologação) de AD-9.
+- **Produtos Android futuros:** preparar os product flavors antes das histórias das respectivas variantes. A base atual continua sendo a interface do cliente.

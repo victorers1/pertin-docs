@@ -2,7 +2,7 @@
 
 As escolhas abaixo orientam o MVP. Os requisitos de qualidade e os critérios de validação estão nos [requisitos não funcionais do PRD](../../prds/prd-Pertin-2026-10-28/prd.md#7-requisitos-não-funcionais).
 
-Revisão de 2026-12-12: os ADRs aceitos do [backend a32684d](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr) e o código existente substituem as referências anteriores a Express, Prisma e PostgreSQL/RLS. As invariantes compartilhadas estão na [arquitetura central](ARCHITECTURE-SPINE.md); o lockfile e os schemas do backend mantêm as versões e o contrato executável.
+A base verificada é o [backend em `a32684d`](https://github.com/EricksonMoura45/pertin-backend/tree/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr). As regras compartilhadas estão na [arquitetura central](ARCHITECTURE-SPINE.md), e o lockfile e os schemas do backend mantêm as versões e o contrato executável.
 
 | Área | Direção técnica | Decisões em aberto |
 | --- | --- | --- |
@@ -16,12 +16,13 @@ Revisão de 2026-12-12: os ADRs aceitos do [backend a32684d](https://github.com/
 
 ## Organização interna do backend
 
-- O backend é um monólito modular Fastify, publicado como uma unidade. Cada módulo separa `domain`, `application`, `infrastructure` e `http`. O domínio não depende de framework ou banco; a aplicação usa portas; os adaptadores implementam essas portas. A composição fica em `src/main/container.ts`, e as dependências são verificadas pelo dependency-cruiser.
-- Cada módulo controla as gravações dos dados sob sua responsabilidade. Um fluxo entre módulos chama suas interfaces internas. Para a integração de produção, pagamentos deve validar e registrar a confirmação Pix e compras deve atualizar o pedido com a atomicidade exigida.
-- Na revisão inspecionada, `payments` e `pos` são módulos a implementar, `orders` oferece consultas e `wallet` usa `FakePaymentGateway`. Os contratos de produção desta seção não comprovam esses fluxos implementados nem homologados.
-- Módulos se comunicam pela API pública de `index.ts`, preservando o encapsulamento dos repositórios. A plataforma não depende dos módulos.
-- Cada fato de negócio tem um proprietário canônico único. Tabelas reexportadas para FKs não podem ser usadas por outro módulo para consultar ou gravar esses fatos; use os serviços públicos do proprietário. Projeções e snapshots permanecem derivados, inclusive os itens congelados de um pedido.
-- Quando alterações de negócio precisarem ser atômicas, o fluxo deve coordená-las em uma única transação MySQL. A porta `UnitOfWork` mantém a aplicação independente de Drizzle. Repetições de transações não podem repetir efeitos externos; chamadas a provedores ficam nos adaptadores, fora da função repetível. A implementação dos fluxos financeiros futuros continua sujeita aos contratos e às políticas de produto pendentes.
+As regras de fronteira, propriedade dos dados e transações estão em [AD-1](ARCHITECTURE-SPINE.md#ad-1--fronteiras-e-propriedade-dos-dados-adopted) e [AD-3](ARCHITECTURE-SPINE.md#ad-3--atomicidade-e-efeitos-externos-adopted). Na prática:
+
+- O backend é publicado como uma unidade. Cada módulo separa `domain`, `application`, `infrastructure` e `http`, e o dependency-cruiser verifica as dependências.
+- Módulos se comunicam pela API pública de `index.ts`. A composição fica em `src/main/container.ts`.
+- A porta `UnitOfWork` mantém a aplicação independente de Drizzle. Chamadas a provedores ficam nos adaptadores, fora da função repetível da transação.
+- Os itens congelados de um pedido são um snapshot derivado e não substituem o fato original.
+- Na confirmação Pix, pagamentos valida e registra, e compras atualiza o pedido com a atomicidade exigida. `payments` e `pos` ainda estão a implementar, `orders` só oferece consultas e `wallet` usa `FakePaymentGateway`.
 
 ## Contrato oficial da API
 
@@ -46,20 +47,16 @@ Esta é a política de evolução aprovada. O backend inspecionado registra `/v1
 - A versão anterior permanece disponível após o deploy do backend. A janela de um mês para atualização começa quando o app compatível com a nova versão está disponível na loja.
 - Ao fim da janela, desative as operações da versão anterior. O roteamento continua reconhecendo a versão encerrada e retorna o código estável de atualização obrigatória. O app do morador reconhece esse código desde a V1 e oferece uma ação para abrir a loja. Falhas de rede e erros genéricos seguem o fluxo habitual de erro.
 - Após a desativação, remova a implementação específica do contrato encerrado quando ela deixar de ser necessária para rollback. Mantenha o tratamento genérico para rotas encerradas enquanto os clientes antigos precisarem receber o aviso de atualização.
-
 - O PDV é um equipamento gerenciado. O fluxo operacional prevê atualizar os tablets para o app compatível com a nova API após o deploy do backend e antes do encerramento do contrato anterior. A tela de atualização obrigatória descrita acima é requisito do app do morador.
 - As atualizações do backoffice ocorrem de madrugada, fora do horário de uso. Se uma aba aberta receber o código de atualização obrigatória, exibe **Atualizar página** para carregar a versão vigente e avisa sobre alterações de formulário ainda pendentes antes de recarregar.
 
 ## Isolamento no MySQL
 
-- Conforme o [ADR 0002 aceito](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0002-mysql-sem-rls.md), o isolamento não depende de RLS. O backend recompõe o `Principal` a cada requisição e verifica papel, situação da conta, aprovação e permissões vigentes.
-- Toda consulta ou mutação aplica o escopo autorizado da conta e da loja. Um identificador fornecido pelo cliente nunca concede autorização por si só. Operações globais da Equipe Pertin exigem caso de uso autorizado e auditoria; não tornam globais as consultas comuns dos administradores do condomínio ou moradores.
-- FKs compostas preservam a coerência de loja e condomínio. A credencial `pertin_app` recebe DML mínimo por tabela, sem DDL; a auditoria permite somente inserção e leitura. Esses privilégios protegem operações por tabela e não filtram linhas por tenant.
-- Migrações e CLIs administrativas usam `pertin_migrator` com privilégios próprios. Toda tabela entra na política central de privilégios, e os testes verificam a rejeição de acesso cruzado por loja/conta com a credencial da aplicação no MySQL real.
+A regra está em [AD-2](ARCHITECTURE-SPINE.md#ad-2--escopo-autorizado-em-cada-operação-adopted) e no [ADR 0002](https://github.com/EricksonMoura45/pertin-backend/blob/a32684dbc241940e8403c4141d23ee9d0cbd96bb/docs/adr/0002-mysql-sem-rls.md), que não usa RLS. Na persistência:
 
-## Hospedagem de produção
-
-- A hospedagem de produção é o Google Cloud (Cloud Run e Cloud SQL para MySQL, São Paulo), decidida em 2026-12-21. A adoção de MySQL substitui a premissa do PostgreSQL do registro anterior, e a proposta AWS do ADR 0006 do backend não foi adotada. A decisão não comprova implantação. Consulte o [registro de hospedagem](hospedagem.md) antes de preparar os ambientes. Em 27/12, o responsável pelo produto adiou essa contratação: enquanto não houver clientes, o Pertin usa um servidor próprio, preparado pelo desenvolvedor do backend.
+- Toda consulta ou mutação aplica o escopo autorizado da conta e da loja. Operações globais da Equipe Pertin exigem caso de uso autorizado e auditoria, e não tornam globais as consultas comuns.
+- A credencial `pertin_app` recebe DML mínimo por tabela, sem DDL; a auditoria permite somente inserção e leitura. Esses privilégios protegem operações por tabela e não filtram linhas por loja.
+- Migrações e CLIs administrativas usam `pertin_migrator`. Toda tabela entra na política central de privilégios, e os testes verificam a rejeição de acesso cruzado no MySQL real.
 
 ## Ambientes e dados de homologação
 
@@ -72,7 +69,7 @@ Esta é a política de evolução aprovada. O backend inspecionado registra `/v1
 
 - O banco de produção tem backups automáticos e recuperação para um ponto no tempo. A equipe testa periodicamente a restauração em ambiente isolado e valida a integridade dos dados restaurados.
 - Após restaurar o banco, mantenha a criação de cobranças suspensa até conciliar com o provedor Pix o período afetado. A conciliação recupera confirmações ausentes, aplica cada evento uma única vez e sinaliza divergências para análise antes da retomada.
-- Defina com a preparação da hospedagem o tempo máximo para recuperar o serviço e o intervalo de perda de dados tolerável. Use essas metas para definir a retenção e a frequência dos testes de restauração.
+- Defina, na preparação da [hospedagem](hospedagem.md), o tempo máximo para recuperar o serviço e o intervalo de perda de dados tolerável. Use essas metas para definir a retenção e a frequência dos testes de restauração.
 
 ## Migrações compatíveis
 

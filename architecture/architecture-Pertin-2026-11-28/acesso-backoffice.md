@@ -53,8 +53,6 @@ Perfil usado nas telas do design. As permissões de cada conta continuam por aç
 - O script cria a conta sem senha e envia o convite de definição de senha ao e-mail informado. Nenhuma senha passa pelo script, pelo código ou pela auditoria.
 - O script grava a criação e seu registro de auditoria na mesma transação, com identificação do responsável, da conta criada, da data e do motivo da recuperação.
 
-## Dependências no backend (somente referência)
+## Situação no backend
 
-Desde 22/12 o backend atende a essas necessidades ([guia de integração](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md)); falta o provedor de e-mail. O registro abaixo é histórico.
-
-Em `openapi/v1.json` (revisão `a32684d`), o backoffice criava contas de equipe com senha temporária exibida uma única vez, emitia nova senha temporária e não tinha convite nem redefinição por e-mail para a equipe. O backend também não tinha exclusão nem reativação de moradores pela equipe. O backend também não guardava a origem da exclusão. Essas necessidades estão registradas em [necessidades de integração](../../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md#necessidades-de-integração-com-o-backend) e dependem do responsável pelo backend.
+O backend atende a estas regras desde 22/12 ([guia de integração](https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md)). Falta o provedor de e-mail. As lacunas que existiam antes estão no [registro de 19/12](../../platforms/backoffice/implementation-artifacts/2026-12-19-decisoes-acesso-contas.md#necessidades-de-integração-com-o-backend).
