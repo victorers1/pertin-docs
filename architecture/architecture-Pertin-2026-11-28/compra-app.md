@@ -1,6 +1,6 @@
 # Contrato da compra pelo app
 
-**Estado:** proposto em 27/12/2026. O Android já implementa este contrato. As rotas ainda não existem em `pertin-backend` (revisão conferida: `0fc13c9`), e a decisão final sobre elas é de quem mantém o backend.
+**Estado:** proposto em 27/12/2026. O Android já implementa este contrato. As rotas ainda não existem em `pertin-backend` (revisão conferida em 29/12: `3e96dc2`), e a decisão final sobre elas é de quem mantém o backend.
 
 Este documento detalha AD-7, AD-8 e a visita de [Contratos de integração da V1](integracoes-v1.md) para as telas de E6. Cobre a compra paga com o **saldo do app**. O Pix entra depois no mesmo recurso de pagamentos.
 
