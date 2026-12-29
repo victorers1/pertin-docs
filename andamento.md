@@ -77,6 +77,9 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 - **BO-06 — Criar as telas que faltavam e o backend já atende** · **Concluída**
   - 27/12: compras, relatos, entradas, avisos, conteúdo, auditoria, permissões e movimentações de estoque no [pertin-backoffice#3](https://github.com/victorers1/pertin-backoffice/pull/3). Falta a revisão de design. [Registro][BO6]
 
+- **BO-07 — Usar os endpoints do backend que ainda não tinham tela** · **Em andamento**
+  - 29/12: catálogo global no cadastro de produto, motivos de estoque e de decisões, logs operacionais, auditoria por pessoa e acesso pelo ngrok no [pertin-backoffice#5](https://github.com/victorers1/pertin-backoffice/pull/5). Falta mesclar e a revisão de design. [Registro][BO7]
+
 ## Histórias da V1
 
 **[API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) local** quer dizer que a tela já consome a pertin-backend em desenvolvimento ([registro][I]); isso não comprova aceite em produção. Uma história com telas e API integradas continua em andamento até a validação de ponta a ponta.
@@ -257,6 +260,7 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 [BO4]: historico/2026-12-19-integracao-backend-pocs.md
 [BO5]: platforms/backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md
 [BO6]: platforms/backoffice/implementation-artifacts/2026-12-27-telas-sem-desenho.md
+[BO7]: platforms/backoffice/implementation-artifacts/2026-12-29-endpoints-restantes.md
 [BG]: https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md
 [I]: platforms/android/implementation-artifacts/2026-12-15-integracao-backend.md
 [I2]: platforms/android/implementation-artifacts/2026-12-27-telas-restantes.md
