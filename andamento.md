@@ -54,6 +54,9 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 - **INT-02 — Criar as telas do morador que faltavam e integrá-las à API** · **Em andamento**
   - 27/12: nova senha e convite por link, histórico, notificações, permissão, tutorial e erros gerais mesclados no [pertin-android#3](https://github.com/victorers1/pertin-android/pull/3). Falta testar em emulador ou aparelho. [Registro][I2]
 
+- **INT-03 — Consultar a situação do Pix no endpoint próprio** · **Em andamento**
+  - 29/12: a recarga usa `GET resident/wallet/pix/{id}` no [pertin-android#7](https://github.com/victorers1/pertin-android/pull/7), que aguarda merge. Falta testar em emulador ou aparelho. [Registro](platforms/android/implementation-artifacts/2026-12-29-situacao-do-pix.md)
+
 ## Tarefas do backoffice
 
 - **BO-01 — Telas da [PoC](https://pt.wikipedia.org/wiki/Prova_de_conceito) TanStack** · **Substituída**
