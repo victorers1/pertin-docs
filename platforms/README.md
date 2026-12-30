@@ -29,5 +29,6 @@ Complementos web e registros em [backoffice](backoffice/README.md), com os regis
 - **BO-05 (27/12):** [React Router como projeto definitivo](backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md).
 - **BO-06 (27/12):** [telas que faltavam, ainda sem desenho](backoffice/implementation-artifacts/2026-12-27-telas-sem-desenho.md).
 - **BO-07 (29/12):** [endpoints do backend que ainda não tinham tela](backoffice/implementation-artifacts/2026-12-29-endpoints-restantes.md).
+- **BO-08 (29/12):** [escopo de telas, avisos e conteúdo do app](backoffice/implementation-artifacts/2026-12-29-escopo-telas-avisos-conteudo.md).
 
 A [UX](https://pt.wikipedia.org/wiki/Experiência_do_usuário) Android é referência de produto, mas não define a UX web.

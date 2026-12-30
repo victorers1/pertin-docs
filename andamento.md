@@ -79,6 +79,7 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 
 - **BO-07 — Usar os endpoints do backend que ainda não tinham tela** · **Em andamento**
   - 29/12: catálogo global no cadastro de produto, motivos de estoque e de decisões, logs operacionais, auditoria por pessoa e acesso pelo ngrok no [pertin-backoffice#5](https://github.com/victorers1/pertin-backoffice/pull/5). Falta mesclar e a revisão de design. [Registro][BO7]
+  - 29/12: telas de Auditoria, Entradas e Relatos retiradas do backoffice por enquanto, e escopo definido para avisos e conteúdo por condomínio. Falta o suporte no backend. [Registro][BO8]
 
 ## Histórias da V1
 
@@ -221,7 +222,7 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
   - Falta: Desenho da tela; verificar edição, rascunho, publicação e aplicação no app da loja.
 
 - **E9.2 — Isolar administração e auditar publicação** (Backoffice/CMS + API) · **Pendente definição**
-  - Pronto: Consulta de auditoria no [backend][BG] e no [backoffice][BO6], sem desenho do designer.
+  - Pronto: Consulta de auditoria no [backend][BG]. A tela do backoffice foi [retirada por enquanto][BO8].
   - Falta: Verificar o isolamento de dados, imagens e configurações e a auditoria de cada publicação por autor, condomínio e versão.
 
 - **E9.3 — Gerenciar unidades** (Backoffice + API) · **Em andamento**
@@ -261,6 +262,7 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 [BO5]: platforms/backoffice/implementation-artifacts/2026-12-27-react-router-definitivo.md
 [BO6]: platforms/backoffice/implementation-artifacts/2026-12-27-telas-sem-desenho.md
 [BO7]: platforms/backoffice/implementation-artifacts/2026-12-29-endpoints-restantes.md
+[BO8]: platforms/backoffice/implementation-artifacts/2026-12-29-escopo-telas-avisos-conteudo.md
 [BG]: https://github.com/EricksonMoura45/pertin-backend/blob/0fc13c9548a126b4770d06f9d2a0a7e254da5a3d/docs/backoffice-integration.md
 [I]: platforms/android/implementation-artifacts/2026-12-15-integracao-backend.md
 [I2]: platforms/android/implementation-artifacts/2026-12-27-telas-restantes.md
