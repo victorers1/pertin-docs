@@ -244,7 +244,7 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
 
 - As linhas do Android vêm da leitura do código em `b409e4b` (13/12) e dos registros posteriores. As do backoffice foram revistas em 27/12, lendo a pertin-backend em `0fc13c9` e o backoffice em `fbe7a5a`, sem executar os dois juntos.
 - O backend, o [PDV](https://en.wikipedia.org/wiki/Point_of_sale) e a produção não passaram por auditoria completa. As pendências de integração precisam ser alinhadas com os responsáveis.
-- O build `debug` do app usa a [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) local, e o modo de demonstração usa `-Ppertin.auth.demo=true`. O backoffice usa a API simulada por padrão e a pertin-backend com `PERTIN_API=backend`.
+- No app, DEV usa a [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) remota de desenvolvimento, cujo endereço é segredo e fica fora do Git, ou a local com `-Ppertin.api.local=true`. HOMOLOG e PROD usam a local nos builds `debug` até terem um backend remoto. O modo de demonstração usa `-Ppertin.auth.demo=true`. O backoffice usa a API simulada por padrão e a pertin-backend com `PERTIN_API=backend`.
 - O [resumo de testes do protótipo][T] é histórico; para os 44 componentes, use o [registro de 13/12][H]. As comparações das [PoCs](https://pt.wikipedia.org/wiki/Prova_de_conceito) web estão no [repositório do backoffice][B].
 - Uma nota antiga, só no histórico git (`8438691`), punha cartão no [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo) 2. Ela foi superada: a recarga por cartão está na [V1](epics.md#carteira-na-v1).
 - Esta lista não é um planejamento de sprint e não concede PASS à prontidão integrada.
