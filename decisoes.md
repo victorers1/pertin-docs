@@ -43,11 +43,11 @@ O responsável pelo produto orientou adotar **o que for mais fácil de implement
 
 ### RDY-04 — Ciclo do rascunho, sessão e recuperação de pagamento
 
-- **Vale:** antes do pagamento, o rascunho pode ser retomado por 15 minutos em segundo plano. Novo login só é pedido se a sessão estiver inválida. A Home mostra **Ver pagamento** para retomar a mesma compra, e a confirmação tardia aparece no histórico **Pelo app**. A recuperação não cria outra cobrança enquanto o resultado anterior for incerto. [FR-4.3.7](prds/prd-Pertin-2026-10-28/prd.md#fr-437-leitura-de-produtos-e-pedido-pelo-app) · [AD-7](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md#ad-7--persistência-e-recuperação-da-compra-pelo-app) · [E6](epics.md#e6--compra-presencial-pelo-app)
+- **Vale:** antes do pagamento, o rascunho pode ser retomado por 15 minutos em segundo plano. Novo login só é pedido se a sessão estiver inválida. Desde 30/12 a Home não tem atalho de retomada, por não estar no design, e a confirmação tardia aparece no histórico **Pelo app**. A recuperação não cria outra cobrança enquanto o resultado anterior for incerto. [FR-4.3.7](prds/prd-Pertin-2026-10-28/prd.md#fr-437-leitura-de-produtos-e-pedido-pelo-app) · [AD-7](architecture/architecture-Pertin-2026-11-28/ARCHITECTURE-SPINE.md#ad-7--persistência-e-recuperação-da-compra-pelo-app) · [E6](epics.md#e6--compra-presencial-pelo-app)
 
 ### RDY-05 — Política financeira da carteira e do checkout
 
-- **Recarga:** de R$ 5,00 a R$ 1.000,00 por operação, por Pix ou cartão em uma parcela. O saldo vale na loja vinculada.
+- **Recarga:** de R$ 10,00 a R$ 500,00 por operação (mudou em 30/12, para seguir o design), por Pix ou cartão em uma parcela. O saldo vale na loja vinculada.
 - **Saldo residual:** é perdido na exclusão definitiva, ao fim dos 15 dias, com aviso antes da confirmação. Aplicar a regra a valores reais depende de RDY-06.
 - **Conciliação:** a primeira confirmação válida conclui a compra, e repetições têm efeito único. A equipe financeira conduz as devoluções pelo meio original, quando elegível.
 - **Dinheiro na [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações):** os campos `*Cents` são centavos inteiros de [BRL](https://pt.wikipedia.org/wiki/Real_%28moeda_brasileira%29). [Representação de dinheiro](architecture/architecture-Pertin-2026-11-28/stack-tecnica.md#representação-de-dinheiro)

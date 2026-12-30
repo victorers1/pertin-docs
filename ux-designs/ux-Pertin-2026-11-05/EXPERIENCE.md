@@ -111,13 +111,13 @@ Em cada fluxo, use as recomendações Android para classes de tamanho de janela,
 2. Com a visita registrada, os dois caminhos levam ao leitor de produtos quando Ana inicia uma compra. Ela lê os produtos, revisa os itens e o total e escolhe pagar com saldo ou Pix. No piloto, o app orienta Ana a iniciar outra visita se os 30 minutos de validade já tiverem passado. [Contrato de entrada e visita](../../architecture/architecture-Pertin-2026-11-28/integracoes-v1.md#qr-controladora-e-visita)
 3. Após a confirmação, Ana vê e pode compartilhar o comprovante. A compra aparece no histórico em **Pelo app**, e a saída continua pelo botão físico. [PRD final](../../prds/prd-Pertin-2026-10-28/prd.md)
 
-Se Ana voltar ao leitor antes de iniciar o pagamento, recupera os itens do rascunho da visita quando passou menos de 15 minutos em segundo plano. Se reabrir na Home, pode tocar em **Retomar compra**. O app confere a validade ao retomar. Se o prazo passou, informa que o rascunho expirou e abre o leitor vazio quando a compra estiver autorizada. O login aparece se a sessão estiver inválida.
+Se Ana voltar ao leitor antes de iniciar o pagamento, recupera os itens do rascunho da visita quando passou menos de 15 minutos em segundo plano. A Home não tem atalho de retomada: Ana registra a entrada de novo. Se o prazo passou, informa que o rascunho expirou e abre o leitor vazio quando a compra estiver autorizada. O login aparece se a sessão estiver inválida.
 
-Se Ana voltar com uma compra em recuperação, a Home mostra **Ver pagamento**. A ação abre a mesma compra e consulta o estado no servidor. Se Ana ainda estiver na tela de pagamento ao voltar, o app atualiza o estado ali. Se o pagamento for confirmado durante sua ausência, o comprovante fica no detalhe da compra no histórico **Pelo app**. O [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo) usa essas telas e ações de consulta para acompanhar o resultado. [RDY-04](../../decisoes.md#rdy-04--ciclo-do-rascunho-sessão-e-recuperação-de-pagamento)
+Se Ana voltar à compra com um pagamento em aberto, o app consulta o estado no servidor. A Home não tem atalho para isso. Se Ana ainda estiver na tela de pagamento ao voltar, o app atualiza o estado ali. Se o pagamento for confirmado durante sua ausência, o comprovante fica no detalhe da compra no histórico **Pelo app**. O [MVP](https://pt.wikipedia.org/wiki/Produto_viável_mínimo) usa essas telas e ações de consulta para acompanhar o resultado. [RDY-04](../../decisoes.md#rdy-04--ciclo-do-rascunho-sessão-e-recuperação-de-pagamento)
 
 ### Recargas, devoluções e exclusão
 
-O formulário de recarga informa a faixa de **R$ 5,00 a R$ 1.000,00** por Pix ou cartão em uma parcela. O extrato mostra o crédito da recarga e os estornos efetivados como movimentos distintos. A [FAQ](https://pt.wikipedia.org/wiki/FAQ) apresenta o uso de saldo na loja vinculada e o canal de atendimento para devoluções.
+O formulário de recarga informa a faixa de **R$ 10,00 a R$ 500,00** por Pix ou cartão em uma parcela. O extrato mostra o crédito da recarga e os estornos efetivados como movimentos distintos. A [FAQ](https://pt.wikipedia.org/wiki/FAQ) apresenta o uso de saldo na loja vinculada e o canal de atendimento para devoluções.
 
 | Resultado verificado no servidor | Estado apresentado na compra |
 | --- | --- |
@@ -189,7 +189,7 @@ Na coluna de telas, o segundo número é o do administrador do condomínio.
 - Homologar os estados de pagamento e devolução com o provedor em RDY-06.
 - O identificador do morador no totem está definido: [CPF](https://pt.wikipedia.org/wiki/Cadastro_de_Pessoas_Físicas) informado no equipamento (RDY-03). Falta homologar o contrato do pedido e da tentativa Pix (RDY-06); compras pagas sem vínculo seguro seguem para revisão operacional e ficam fora do histórico até a atribuição.
 - Reconciliar a lembrança do e-mail, a biometria e a apresentação do [PIN](https://pt.wikipedia.org/wiki/Número_de_identificação_pessoal) (RDY-07). O canvas do app mostra só "Lembrar e-mail", não tem tela de biometria e nunca exibe os números da senha; o texto desta especificação e os épicos (UX-04) preveem biometria e a opção de exibir ou ocultar.
-- Confirmar a faixa de recarga. O canvas usa R$ 10 a R$ 500 e marca como "a confirmar"; a regra vigente é R$ 5,00 a R$ 1.000,00 (RDY-05).
+- Faixa de recarga: desde 30/12 vale a do canvas, R$ 10 a R$ 500.
 - Pagamento duplicado: o canvas diz que vale o primeiro pagamento e que o último é desconsiderado. A regra vigente mostra o valor adicional e o estado da devolução, conforme o servidor (RDY-05).
 - Confirmar a validade do link de nova senha (o canvas usa 30 minutos, uso único, "a confirmar com o time") e a do código Pix (10 minutos).
 - Ligar o tutorial ao protótipo completo. RDY-09 já definiu a ordem do design (pedido de notificações depois do primeiro login ou cadastro e tutorial antes da Home) e que o backend é considerado sempre disponível; por isso a tela de manutenção programada do canvas fica sem requisito até nova decisão.

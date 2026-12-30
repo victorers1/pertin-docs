@@ -2,7 +2,7 @@
 title: "PRD: Pertin — Mini-Mercado Autônomo Condominial"
 status: final
 created: 2026-10-28
-updated: 2026-12-27
+updated: 2026-12-30
 ---
 
 ## 1. Visão
@@ -51,10 +51,10 @@ A V1 não é voltada a entregadores, visitantes, funcionários como usuários re
   - Ela compara o histórico de compras do morador, os produtos registrados, o horário da visita e as imagens das câmeras.
   - Ela classifica o caso como confirmado, inconclusivo ou descartado, registra a justificativa e evita comunicação automática de acusação.
 
-- **UJ-5. João, morador, sugere um produto ou informa que está em falta.**
+- **UJ-5. João, morador, sugere um produto ou pede a reposição.**
   - João abre o app vinculado automaticamente ao mercado do seu condomínio.
-  - Ele escolhe entre sugerir um novo produto ou informar falta de um produto já existente.
-  - O app envia a solicitação à loja correspondente; João recebe apenas uma confirmação de envio e, quando disponível, uma atualização do status.
+  - Ele toca em **Sugerir um produto** e escreve o que quer encontrar, seja um produto novo ou um que acabou. Não há um caminho separado para falta.
+  - O app envia a sugestão à loja correspondente; João recebe apenas uma confirmação de envio e, quando disponível, uma atualização do status.
   - A administração do condomínio revisa os relatos, sem alterar estoque ou catálogo automaticamente.
 
 - **UJ-6. Camila, administradora do condomínio, aprova moradores e configura o conteúdo.**
@@ -166,6 +166,18 @@ O morador pode solicitar a redefinição de senha a partir da etapa de senha.
 - Após o envio, o app exibe a confirmação "Instruções enviadas" e permite voltar para a etapa de senha.
 - A confirmação é exibida mesmo que o e-mail não esteja cadastrado, para não revelar quais e-mails possuem conta.
 
+#### FR-4.0.10: Entrada com biometria
+
+Em aparelhos com biometria configurada, o morador pode usar a biometria no lugar da senha nos próximos acessos.
+
+**Consequências:**
+
+- Na etapa do e-mail, o morador pode marcar **Usar biometria nas próximas entradas**. A opção só aparece em aparelhos compatíveis.
+- A biometria passa a valer somente depois de uma entrada com senha concluída com sucesso.
+- Nos acessos seguintes, o app oferece **Entrar com biometria**. A senha continua disponível.
+- A verificação biométrica é feita pelo Android; o Pertin não recebe nem guarda dados biométricos.
+- O desenho das telas está pendente com o designer.
+
 #### FR-4.0.9: Acesso ao backoffice
 
 O backoffice tem dois tipos de conta individual: **Equipe Pertin** e **administrador do condomínio**. As regras completas, incluindo a primeira conta, a recuperação do acesso e os ambientes, estão em [acesso ao backoffice](../../architecture/architecture-Pertin-2026-11-28/acesso-backoffice.md).
@@ -195,7 +207,7 @@ O morador (pendente ou aprovado) pode listar os produtos da loja vinculada ao se
 - O catálogo pode mostrar disponibilidade, quantidade restante, indicação de falta e nível de estoque, incluindo os estados disponível, últimas unidades e esgotado.
 - **Níveis de estoque.** Quantidade 0 é **Esgotado**; de 1 a 5 unidades é **Últimas unidades**; acima de 5 é **Disponível**. O limiar de 5 vale para o app e para o backoffice (módulo Estoque, "Estoque para repor" e "Produtos esgotados" do painel). Ofertas criadas quando o padrão do backend era 3 mantêm o valor gravado.
 - A fonte dessas informações é o catálogo da loja no backend, que guarda a quantidade em estoque. Hoje a [API](https://pt.wikipedia.org/wiki/Interface_de_programação_de_aplicações) do morador informa só se há estoque e se ele está baixo (`inStock` e `lowStock`); a quantidade (`stockQty`) aparece apenas nas rotas do backoffice. Mostrar a quantidade restante no app depende do backend.
-- O morador também pode enviar um aviso de falta; esse relato não altera automaticamente os dados de estoque publicados.
+- O morador avisa que um produto acabou pela mesma ação **Sugerir um produto** (FR-4.7.1); a sugestão não altera automaticamente os dados de estoque publicados.
 
 #### FR-4.1.2: Publicação do catálogo e sincronização instantânea
 
@@ -328,8 +340,8 @@ O morador aprovado pode montar um pedido para a loja da visita, após a entrada 
 - O app exibe os itens, as quantidades e o total atualizado. Se o produto não for encontrado, informa o problema e preserva o pedido.
 - O morador pode cancelar a compra mediante confirmação.
 - Antes de iniciar o pagamento, o rascunho expira após 15 minutos em segundo plano. A contagem começa quando o app vai para segundo plano. Com o app aberto, esse prazo não corre.
-- O morador pode retomar o mesmo rascunho dentro do prazo, inclusive após remover o app dos recentes ou após recriação do processo. Se o rascunho tiver expirado, o app informa isso na tentativa de retomar e abre o leitor vazio quando a conta puder comprar na visita atual.
-- A sessão de autenticação segue sua própria validade. Ao voltar ao app, o morador só precisa fazer login novamente se a sessão estiver inválida.
+- Dentro do prazo, o morador volta ao mesmo pedido, inclusive ao registrar de novo a entrada. A Home não mostra um atalho para retomar a compra.
+- Se o prazo passar com o app em segundo plano, o app pede login novamente e o pedido volta vazio.
 
 #### FR-4.3.8: Pagamento pelo app com saldo ou Pix
 
@@ -337,7 +349,7 @@ Ao revisar o total, o morador pode escolher saldo da carteira ou Pix.
 
 - Com saldo suficiente, o app confirma o pagamento e exibe o saldo restante. Se o saldo for insuficiente, informa a situação e permite escolher Pix.
 - Para Pix, o app exibe o valor, o QR code e o código copia e cola. Indica que aguarda pagamento e informa a validade de 10 minutos. Ao expirar o código, o serviço verifica o resultado da tentativa anterior antes de gerar outro para o mesmo pedido.
-- O pedido e a tentativa ficam disponíveis para recuperação quando o morador fecha o app, perde a sessão ou encerra a visita. Na Home, a ação **Ver pagamento** abre a compra em recuperação. O app consulta o resultado no servidor e oferece nova tentativa quando o resultado anterior permitir e a compra ainda estiver autorizada.
+- O pedido e a tentativa ficam disponíveis para recuperação quando o morador fecha o app, perde a sessão ou encerra a visita. Ao voltar à compra, o app consulta o resultado no servidor e oferece nova tentativa quando o resultado anterior permitir e a compra ainda estiver autorizada. A Home não mostra um atalho para o pagamento (pendente de desenho).
 - Depois de iniciar um pagamento, o encerramento da tela preserva as tentativas. O pedido só é cancelado sem efeito financeiro quando todas as tentativas tiverem terminado sem pagamento. Uma confirmação excepcional após esse cancelamento vai para conciliação e devolução assistida. Para uma compra já confirmada, o atendimento trata o pedido de estorno.
 - Ao trocar explicitamente a forma de pagamento, o app informa que o Pix já gerado continua válido até expirar.
 - A primeira confirmação financeira válida registrada pelo servidor conclui o pedido. Uma confirmação repetida da mesma transação mantém um único efeito. Uma segunda transação efetivamente confirmada fica vinculada à compra original para conciliação e devolução assistida pelo financeiro.
@@ -347,7 +359,7 @@ Ao revisar o total, o morador pode escolher saldo da carteira ou Pix.
 #### Política da carteira no MVP
 
 - **Uso.** O morador aprovado recarrega a própria carteira e usa o saldo no checkout presencial pelo app na loja vinculada. O MVP oferece pagamento de compras e devolução assistida. Cartão é meio de recarga.
-- **Recarga.** Pix e cartão em uma parcela aceitam de **R$ 5,00 a R$ 1.000,00 por operação**, inclusive. O app informa a faixa no formulário e o servidor valida o valor. O saldo recebe um crédito por transação confirmada. Uma tentativa encerrada sem pagamento termina sem alteração financeira.
+- **Recarga.** Pix e cartão em uma parcela aceitam de **R$ 10,00 a R$ 500,00 por operação**, inclusive. O app informa a faixa no formulário e o servidor valida o valor. O saldo recebe um crédito por transação confirmada. Uma tentativa encerrada sem pagamento termina sem alteração financeira.
 - **Devolução.** A equipe financeira trata estornos de transações e duplicidades pelo atendimento, com devolução vinculada à transação de origem pelo meio original quando elegível. Casos fora dos recursos do provedor permanecem em atendimento até a resolução. Para compra paga com saldo, o estorno aprovado volta à carteira ativa. Se a conta estiver encerrada, o atendimento mantém o caso em conciliação. Para recarga devolvida, o estorno ajusta o saldo disponível e permanece visível no extrato. O comprovante original registra o valor pago. A devolução registra seu valor e seu estado em separado. [Banco Central, devolução de Pix](https://www.bcb.gov.br/meubc/faqs/p/devolucao-de-dinheiro-com-pix)
 - **Contestação.** Se o valor confirmado da reversão de uma recarga superar o saldo disponível, o financeiro registra a reversão e trata a diferença pelo atendimento. A carteira fica indisponível para novas recargas e pagamentos com saldo até a conciliação. O MVP mantém saldo disponível não negativo e trata a diferença pelo protocolo, sem cobrança automática do morador.
 
@@ -374,6 +386,8 @@ O administrador do condomínio pode buscar compras por loja, morador, transaçã
 - O backend registra o responsável, a data, o motivo e os valores anteriores e novos de cada alteração. Depois de uma atribuição ou correção de vínculo, o histórico exibe a compra somente para a conta atualmente vinculada.
 
 #### FR-4.4.5: Relato de problema na compra
+
+> **Situação em 30/12/2026:** a ação saiu do app Android porque não está no design. O requisito fica suspenso no app até o designer desenhar o fluxo.
 
 - No detalhe de uma compra do próprio histórico, o morador pode escolher **Reportar um problema**, descrever o ocorrido e enviar o relato. O app confirma o envio e mostra o andamento no detalhe da compra.
 - Administradores do condomínio autorizados podem analisar e acompanhar os relatos das suas lojas pelo backoffice. O sistema preserva o relato original e registra as decisões, os motivos, os responsáveis e as datas.
@@ -411,16 +425,11 @@ O morador pode sugerir um produto para a loja vinculada à sua conta e fornecer 
 
 #### FR-4.7.2: Aviso de produto em falta
 
-O morador pode informar que um produto do catálogo está em falta na loja vinculada à sua conta.
-
-**Consequências:**
-
-- O administrador do condomínio pode visualizar produto, quantidade observada quando informada, horário, loja e volume agregado de avisos.
-- Um aviso não altera preço ou estoque automaticamente.
+**Unificado ao FR-4.7.1 em 30/12/2026.** O morador avisa que um produto acabou usando **Sugerir um produto**. Não há ação, formulário nem fila separados para falta; a sugestão não altera preço nem estoque automaticamente.
 
 #### FR-4.7.3: Triagem de sugestões e avisos
 
-O administrador do condomínio pode revisar, agrupar, priorizar, descartar ou responder internamente às sugestões de produto e aos Avisos de falta.
+O administrador do condomínio pode revisar, agrupar, priorizar, descartar ou responder internamente às sugestões de produto.
 
 **Ordem e situações:**
 
