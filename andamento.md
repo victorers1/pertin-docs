@@ -198,12 +198,14 @@ Todas são do Android. Os IDs `DS-*` e `INT-*` são desta lista e não substitue
   - Falta: Desenho da tela e contrato da correção; verificar evidência, motivo, auditoria e bloqueio de itens e valores finalizados.
 
 - **E7.4 — Enviar e acompanhar relato de compra** (Android + backoffice + API) · **Pendente definição**
-  - Pronto: Envio e indicação no [app][F], com API local. Fila no [backoffice][BO6], sem desenho do designer.
+  - Pronto: API local. A fila do backoffice saiu em 29/12.
+  - 30/12: o envio saiu do app Android até haver desenho ([ajustes de design](platforms/android/implementation-artifacts/2026-12-30-ajustes-design.md)).
   - Falta: Detalhar o relato (RDY-08); validar autorização por compra, tratamento e preservação do registro financeiro.
 
 - **E8.1 — Sugerir produto ou avisar falta** (Android + backoffice + API) · **Pendente definição**
   - Pronto: Sugestão com API local e aviso de falta no [app][F].
   - Falta: Detalhar os avisos (RDY-08); validar o recebimento na fila da loja e a manutenção do catálogo só por conta autorizada.
+  - 30/12: o aviso de falta foi unificado à sugestão: "Sugerir um produto" cobre os dois casos (PRD FR-4.7.2). Os botões separados saíram do Android. [Ajustes de design](platforms/android/implementation-artifacts/2026-12-30-ajustes-design.md).
 
 - **E8.2 — Organizar e responder à fila de sugestões** (Backoffice + API) · **Em andamento**
   - Pronto: Fila, descarte, reabertura e inclusão no estoque com aviso a quem sugeriu, no [backoffice][BO5].
